@@ -1,0 +1,57 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrahead %}{{ block.super }}{% if archivo.estado_id == "transcribiendo" %}<script>(() => {
+  // C-60: recarga cada 20 s mientras se transcribe, salvo que se esté escribiendo o algo haya cambiado.
+  let tocado = false
+  document.addEventListener("input", () => { tocado = true })
+  setInterval(() => {
+    const a = document.activeElement
+    if (tocado || (a && a.matches("input, select, textarea"))) return
+    location.reload()
+  }, 20000)
+})()</script>{% endif %}{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a>
+  &rsaquo; <a href="{% url 'admin:entorno_archivopropio_changelist' %}">Archivos propios</a>
+  &rsaquo; {{ archivo.doc_id }}
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <h2>{{ archivo.titulo }}</h2>
+  <p>
+    {{ archivo.medio.nombre }}{% if archivo.medio.es_propio %} <strong>(medio propio)</strong>{% endif %}
+    · Fecha: {{ archivo.fecha|date:"Y-m-d" }} · Tipo: {{ archivo.tipo.nombre }}
+    · Actor principal: {{ archivo.actor_principal.nombre }} · Procedencia: {{ archivo.procedencia.nombre }}
+  </p>
+  <p>
+    Formato: {{ archivo.formato }} ({{ archivo.clase }}) · Estado: <strong>{{ archivo.estado.nombre }}</strong>
+    {% if es_audio %}· Avance: {{ avance }} · Modelo: {{ archivo.modelo|default:"por omisión" }}{% endif %}
+    {% if archivo.url %}· <a href="{{ archivo.url }}" target="_blank" rel="noopener noreferrer">Origen</a>{% endif %}
+  </p>
+  {% if archivo.estado_id == "transcribiendo" %}<p class="help">Se actualiza sola cada 20 segundos mientras se transcribe; el avance se guarda más o menos cada minuto.</p>{% endif %}
+  {% if archivo.error %}<p class="errornote">{{ archivo.error }} (vuelve a subir el archivo)</p>{% endif %}
+  {% if es_audio %}
+  <form method="post">
+    {% csrf_token %}
+    <div class="submit-row">
+      {% if puede.transcribir_ahora %}<button type="submit" name="accion" value="transcribir_ahora" class="default">Transcribir ahora</button>{% endif %}
+      {% if puede.cancelar %}<button type="submit" name="accion" value="cancelar">Cancelar</button>{% endif %}
+    </div>
+  </form>
+  {% if puede_cambiar_modelo %}
+  <form method="post">
+    {% csrf_token %}
+    <label for="id_modelo">Modelo de transcripción</label>
+    <select name="modelo" id="id_modelo">
+      {% for valor, rotulo in modelos %}<option value="{{ valor }}"{% if valor == archivo.modelo %} selected{% endif %}>{{ rotulo }}</option>{% endfor %}
+    </select>
+    <button type="submit" name="accion" value="cambiar_modelo">Guardar modelo</button>
+  </form>
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

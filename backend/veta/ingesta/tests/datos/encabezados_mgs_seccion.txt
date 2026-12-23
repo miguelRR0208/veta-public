@@ -1,0 +1,9 @@
+# Encabezados reales de mgs_32/SECCION.dbf (sin datos; espacios y saltos de línea colapsados)
+id
+entidad
+distrito_f
+distrito_l
+municipio
+seccion
+tipo
+control

@@ -1,0 +1,107 @@
+ambito,clave,nombre
+poblacion,demografia,Demografía
+poblacion,poblacion_indigena_y_afromexicana,Población indígena y afromexicana
+economico,ingresos_de_los_hogares,Ingresos de los hogares
+empleo,participacion_y_ocupacion,Participación y ocupación
+empleo,empleo_formal,Empleo formal
+empleo,salarios,Salarios
+seguridad,desplazamiento,Desplazamiento
+agua,servicios_en_vivienda,Servicios en vivienda
+migracion,remesas,Remesas
+conectividad,internet,Internet
+economico,empresas,Empresas
+economico,actividad_economica,Actividad económica
+seguridad,incidencia_delictiva,Incidencia delictiva
+seguridad,percepcion_de_inseguridad,Percepción de inseguridad
+agua,sequia,Sequía
+agua,acuiferos,Acuíferos
+migracion,intensidad_migratoria,Intensidad migratoria
+campo,produccion_agricola,Producción agrícola
+campo,produccion_ganadera,Producción ganadera
+campo,ejidos,Ejidos
+campo,apoyos,Apoyos
+campo,mano_de_obra,Mano de obra
+campo,problemas_del_campo,Problemas del campo
+conectividad,cobertura_de_telecomunicaciones,Cobertura de telecomunicaciones
+conectividad,carreteras,Carreteras
+finanzas_publicas,finanzas_estatales,Finanzas estatales
+seguridad,victimizacion_de_empresas,Victimización de empresas
+desarrollo_social,pobreza,Pobreza
+salud,acceso_a_servicios_de_salud,Acceso a servicios de salud
+salud,unidades_medicas,Unidades médicas públicas
+educacion,escuelas_y_planteles,Escuelas y planteles
+finanzas_publicas,confianza_en_instituciones,Confianza en instituciones
+finanzas_publicas,percepcion_de_corrupcion,Percepción de corrupción
+finanzas_publicas,satisfaccion_con_servicios_publicos,Satisfacción con servicios públicos
+finanzas_publicas,problemas_percibidos_del_estado,Problemas percibidos del estado
+seguridad,victimizacion_de_personas,Victimización de personas
+educacion,escolaridad,Escolaridad y alfabetización
+educacion,asistencia_escolar,Asistencia escolar
+salud,afiliacion,Afiliación a servicios de salud
+desarrollo_social,programas_sociales,Programas sociales
+desarrollo_social,alimentacion,Alimentación
+desarrollo_social,vivienda,Vivienda
+campo,cultivo_agave,Agave
+campo,cultivo_aguacate,Aguacate
+campo,cultivo_ajo,Ajo
+campo,cultivo_alfalfa_verde,Alfalfa verde
+campo,cultivo_apio,Apio
+campo,cultivo_avena_forrajera_achicalada,Avena forrajera achicalada
+campo,cultivo_avena_forrajera_en_verde,Avena forrajera en verde
+campo,cultivo_avena_grano,Avena grano
+campo,cultivo_brocoli,Brócoli
+campo,cultivo_cacahuate,Cacahuate
+campo,cultivo_calabacita,Calabacita
+campo,cultivo_calabaza_semilla_o_chihua,Calabaza semilla o chihua
+campo,cultivo_camote,Camote
+campo,cultivo_cana_de_azucar_fruta,Caña de azúcar fruta
+campo,cultivo_cebada_forrajera_en_verde,Cebada forrajera en verde
+campo,cultivo_cebada_grano,Cebada grano
+campo,cultivo_cebolla,Cebolla
+campo,cultivo_chabacano,Chabacano
+campo,cultivo_chia,Chía
+campo,cultivo_chicharo,Chícharo
+campo,cultivo_chile_seco,Chile seco
+campo,cultivo_chile_verde,Chile verde
+campo,cultivo_cilantro,Cilantro
+campo,cultivo_ciruela,Ciruela
+campo,cultivo_col_repollo,Col (repollo)
+campo,cultivo_coliflor,Coliflor
+campo,cultivo_durazno,Durazno
+campo,cultivo_ejote,Ejote
+campo,cultivo_fresa,Fresa
+campo,cultivo_frijol,Frijol
+campo,cultivo_girasol_forrajero,Girasol forrajero
+campo,cultivo_granada,Granada
+campo,cultivo_guayaba,Guayaba
+campo,cultivo_lechuga,Lechuga
+campo,cultivo_lima,Lima
+campo,cultivo_limon,Limón
+campo,cultivo_maiz_forrajero_en_verde,Maíz forrajero en verde
+campo,cultivo_maiz_grano,Maíz grano
+campo,cultivo_mango,Mango
+campo,cultivo_manzana,Manzana
+campo,cultivo_melon,Melón
+campo,cultivo_membrillo,Membrillo
+campo,cultivo_nopal_forrajero,Nopal forrajero
+campo,cultivo_nopalitos,Nopalitos
+campo,cultivo_nuez,Nuez
+campo,cultivo_papa,Papa
+campo,cultivo_pastos_y_praderas,Pastos y praderas
+campo,cultivo_pepino,Pepino
+campo,cultivo_pera,Pera
+campo,cultivo_peron,Perón
+campo,cultivo_sandia,Sandía
+campo,cultivo_sorgo_forrajero_en_verde,Sorgo forrajero en verde
+campo,cultivo_sorgo_forrajero_seco,Sorgo forrajero seco
+campo,cultivo_sorgo_grano,Sorgo grano
+campo,cultivo_tomate_rojo_jitomate,Tomate rojo (jitomate)
+campo,cultivo_tomate_verde,Tomate verde
+campo,cultivo_trigo_forrajero_verde,Trigo forrajero verde
+campo,cultivo_trigo_grano,Trigo grano
+campo,cultivo_triticale_forrajero_en_verde,Triticale forrajero en verde
+campo,cultivo_tuna,Tuna
+campo,cultivo_uva,Uva
+campo,cultivo_zanahoria,Zanahoria
+electoral,participacion_electoral,Participación electoral
+electoral,lista_nominal,Lista nominal

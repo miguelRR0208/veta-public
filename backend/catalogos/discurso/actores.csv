@@ -1,0 +1,8 @@
+actor,nombre,rol,partido,patrones,tipo
+lalo,Eduardo «Lalo» Arriaga Fuentes,aspirante,PRI,lalo arriaga|eduardo arriaga|arriaga fuentes|\bnico\b,contendiente
+marisa_ortega,Marisa Ortega Valdez,rival,Morena-PVEM,marisa ortega|ortega valdez|\bnora ortega\b,contendiente
+villegas,Rodrigo Villegas Cano,rival,PAN,rodrigo villegas|rodrigo villegas|villegas cano,contendiente
+renteria,Tomás Rentería Ibarra,rival,MC,renteria ibarra|\bduarte\b,contendiente
+solano,Leticia Solano de la Pena,rival,PT,leticia solano|solano de la pena|\brosalina\b,contendiente
+tono_mora,Antonio «Toño» Mora,rival,MC,tono mora,contendiente
+medina_luna,Ernesto Medina Luna,inactivo,Morena,medina luna,contendiente

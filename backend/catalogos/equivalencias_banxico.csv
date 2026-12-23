@@ -1,0 +1,60 @@
+sistema,clave_externa,territorio_clave,territorio_nombre,vigente_desde,metodo
+banxico,SE29701,32,Zacatecas,2013-01-01,oficial
+banxico,SE43616,32001,Apozol,2013-01-01,por_nombre_revisado
+banxico,SE43617,32002,Apulco,2013-01-01,por_nombre_revisado
+banxico,SE43618,32003,Atolinga,2013-01-01,por_nombre_revisado
+banxico,SE43619,32004,Benito Juárez,2013-01-01,por_nombre_revisado
+banxico,SE43620,32005,Calera,2013-01-01,por_nombre_revisado
+banxico,SE43621,32006,Cañitas de Felipe Pescador,2013-01-01,por_nombre_revisado
+banxico,SE43622,32009,Chalchihuites,2013-01-01,por_nombre_revisado
+banxico,SE43623,32007,Concepción del Oro,2013-01-01,por_nombre_revisado
+banxico,SE43624,32008,Cuauhtémoc,2013-01-01,por_nombre_revisado
+banxico,SE43625,32015,El Plateado de Joaquín Amaro,2013-01-01,por_nombre_revisado
+banxico,SE43626,32041,El Salvador,2013-01-01,por_nombre_revisado
+banxico,SE43627,32010,Fresnillo,2013-01-01,por_nombre_revisado
+banxico,SE43628,32012,Genaro Codina,2013-01-01,por_nombre_revisado
+banxico,SE43629,32013,General Enrique Estrada,2013-01-01,por_nombre_revisado
+banxico,SE43630,32014,General Francisco R. Murguía,2013-01-01,por_nombre_revisado
+banxico,SE43631,32016,General Pánfilo Natera,2013-01-01,por_nombre_revisado
+banxico,SE43632,32017,Guadalupe,2013-01-01,por_nombre_revisado
+banxico,SE43633,32018,Huanusco,2013-01-01,por_nombre_revisado
+banxico,SE43634,32019,Jalpa,2013-01-01,por_nombre_revisado
+banxico,SE43635,32020,Jerez,2013-01-01,por_nombre_revisado
+banxico,SE43636,32021,Jiménez del Teul,2013-01-01,por_nombre_revisado
+banxico,SE43637,32022,Juan Aldama,2013-01-01,por_nombre_revisado
+banxico,SE43638,32023,Juchipila,2013-01-01,por_nombre_revisado
+banxico,SE43639,32024,Loreto,2013-01-01,por_nombre_revisado
+banxico,SE43640,32025,Luis Moya,2013-01-01,por_nombre_revisado
+banxico,SE43641,32026,Mazapil,2013-01-01,por_nombre_revisado
+banxico,SE43642,32027,Melchor Ocampo,2013-01-01,por_nombre_revisado
+banxico,SE43643,32028,Mezquital del Oro,2013-01-01,por_nombre_revisado
+banxico,SE43644,32029,Miguel Auza,2013-01-01,por_nombre_revisado
+banxico,SE43645,32030,Momax,2013-01-01,por_nombre_revisado
+banxico,SE43646,32031,Monte Escobedo,2013-01-01,por_nombre_revisado
+banxico,SE43647,32032,Morelos,2013-01-01,por_nombre_revisado
+banxico,SE43648,32033,Moyahua de Estrada,2013-01-01,por_nombre_revisado
+banxico,SE43649,32034,Nochistlán de Mejía,2013-01-01,por_nombre_revisado
+banxico,SE43650,32035,Noria de Ángeles,2013-01-01,por_nombre_revisado
+banxico,SE43651,32036,Ojocaliente,2013-01-01,por_nombre_revisado
+banxico,SE43652,32037,Pánuco,2013-01-01,por_nombre_revisado
+banxico,SE43653,32038,Pinos,2013-01-01,por_nombre_revisado
+banxico,SE43654,32039,Río Grande,2013-01-01,por_nombre_revisado
+banxico,SE43655,32040,Saín Alto,2013-01-01,por_nombre_revisado
+banxico,SE43656,32058,Santa María de la Paz,2013-01-01,por_nombre_revisado
+banxico,SE43657,32042,Sombrerete,2013-01-01,por_nombre_revisado
+banxico,SE43658,32043,Susticacán,2013-01-01,por_nombre_revisado
+banxico,SE43659,32044,Tabasco,2013-01-01,por_nombre_revisado
+banxico,SE43660,32045,Tepechitlán,2013-01-01,por_nombre_revisado
+banxico,SE43661,32046,Tepetongo,2013-01-01,por_nombre_revisado
+banxico,SE43662,32047,Teúl de González Ortega,2013-01-01,por_nombre_revisado
+banxico,SE43663,32048,Tlaltenango de Sánchez Román,2013-01-01,por_nombre_revisado
+banxico,SE43664,32057,Trancoso,2013-01-01,por_nombre_revisado
+banxico,SE43665,32011,Trinidad García de la Cadena,2013-01-01,por_nombre_revisado
+banxico,SE43666,32049,Valparaíso,2013-01-01,por_nombre_revisado
+banxico,SE43667,32050,Vetagrande,2013-01-01,por_nombre_revisado
+banxico,SE43668,32051,Villa de Cos,2013-01-01,por_nombre_revisado
+banxico,SE43669,32052,Villa García,2013-01-01,por_nombre_revisado
+banxico,SE43670,32053,Villa González Ortega,2013-01-01,por_nombre_revisado
+banxico,SE43671,32054,Villa Hidalgo,2013-01-01,por_nombre_revisado
+banxico,SE43672,32055,Villanueva,2013-01-01,por_nombre_revisado
+banxico,SE43673,32056,Zacatecas,2013-01-01,por_nombre_revisado

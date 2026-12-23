@@ -1,0 +1,4 @@
+﻿parametro,valor,descripcion
+cobertura_valor_min,0.66,Parte mínima de los resultados registrados que las reglas proponen con su actor y su valor
+cobertura_metrica_min,0.62,Parte mínima que además lleva la métrica correcta
+precision_min,0.67,"Parte mínima de lo propuesto que coincide con un resultado registrado. Los tres: primera medición con el paquete 1.1 del 10 nov 2026 (85 y 79 de 127; 85 de 126; sin alias de personas en la semilla), truncada"

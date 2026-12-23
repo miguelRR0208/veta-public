@@ -1,0 +1,220 @@
+/* «Lo que se comenta» (CitasRedes.tsx): citas de redes por grupo o página. Usa los colores del tema (modo oscuro
+   incluido) y las piezas de demanda.css (dem-bloque, dem-sub, dem-mas). */
+.cr h3.cr-subtitulo {
+  margin: 16px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.cr-nota {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--aviso-texto);
+  background: var(--aviso-fondo);
+  border: 1px solid var(--aviso-borde);
+  border-radius: 8px;
+}
+.cr-error {
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--critico);
+  background: var(--critico-fondo);
+  border: 1px solid var(--critico-borde);
+  border-radius: 8px;
+}
+.cr[aria-busy="true"] .cr-citas {
+  opacity: 0.6;
+}
+
+/* --- Filtros */
+.cr-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+.cr-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.cr-filtro label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.cr-filtro select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--tinta);
+  background: var(--tarjeta);
+  border: 1px solid var(--borde-2);
+  border-radius: 10px;
+}
+
+/* --- Fuentes: rejilla en escritorio, carrusel horizontal en el teléfono */
+.cr-fuentes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.cr-fuente {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+  text-align: left;
+  color: var(--tinta);
+  background: var(--lienzo);
+  border: 1px solid var(--borde-2);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.cr-fuente:hover {
+  border-color: var(--marino-2);
+}
+.cr-fuente:focus-visible,
+.cr-expandir:focus-visible,
+.cr-filtro select:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 2px;
+}
+.cr-fuente[aria-pressed="true"] {
+  color: var(--blanco);
+  background: var(--marino);
+  border-color: var(--marino);
+}
+.cr-fuente-nombre {
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.cr-fuente-dato {
+  font-size: 12px;
+}
+.cr-fuente[aria-pressed="false"] .cr-fuente-dato {
+  color: var(--tinta-2);
+}
+
+@media (max-width: 760px) {
+  .cr-fuentes {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+  }
+  .cr-fuente {
+    flex: 0 0 auto;
+    width: min(240px, 72vw);
+    scroll-snap-align: start;
+  }
+}
+
+/* --- Citas */
+.cr-citas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cr-cita {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--lienzo);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+.cr-cita-marcas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+.cr-clase {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid;
+  border-radius: 999px;
+}
+.cr-clase-demanda {
+  color: var(--marino);
+  background: var(--marino-fondo);
+  border-color: var(--marino-2);
+}
+.cr-clase-tono-desfavorable {
+  color: var(--critico);
+  background: var(--critico-fondo);
+  border-color: var(--critico-borde);
+}
+.cr-clase-tono-mixto,
+.cr-clase-tono-sin {
+  color: var(--aviso-texto);
+  background: var(--aviso-fondo);
+  border-color: var(--aviso-borde);
+}
+.cr-clase-tono-favorable {
+  color: var(--tinta);
+  background: var(--tarjeta);
+  border-color: var(--verde);
+}
+.cr-sobre {
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+.cr-texto {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+.cr-expandir {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 4px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--marino-2);
+  text-decoration: underline;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.cr-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 13px;
+}
+.cr-datos dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.cr-datos dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.cr-dato-fuente {
+  grid-column: 1 / -1;
+}

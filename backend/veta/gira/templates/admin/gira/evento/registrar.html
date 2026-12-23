@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<p>Una visita necesita un documento público vigente (nota, video o registro oficial ya cargado en VETA) que la
+respalde. Quien encabeza y los acompañantes son actores del catálogo: no se registran asistentes ni personas del
+público. Si solo se conoce la fecha de la nota, marca la casilla: la fecha debe ser la del documento y se
+rotulará así.</p>
+<form method="post">{% csrf_token %}
+  {% if formulario.non_field_errors %}<ul class="errorlist">{% for e in formulario.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <fieldset class="module aligned">
+  {% for campo in formulario %}
+    <div class="form-row">{{ campo.errors }}{{ campo.label_tag }} {{ campo }}</div>
+  {% endfor %}
+  </fieldset>
+  <div class="submit-row"><input type="submit" class="default" value="Registrar"></div>
+</form>
+{% endblock %}

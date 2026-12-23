@@ -1,0 +1,63 @@
+{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a>
+  &rsaquo; <a href="{% url 'admin:entorno_lecturamanual_changelist' %}">Cola de lectura manual</a>
+  &rsaquo; {{ crudo.doc_id }}
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <h2>{{ crudo.titulo }}</h2>
+  <p>
+    {% if crudo.medio %}{{ crudo.medio.nombre }}{% if crudo.medio.es_propio %} <strong>(medio propio)</strong>{% endif %}{% else %}Medio sin clasificar{% endif %}
+    · Fecha de publicación: {{ crudo.fecha_publicacion|date:"Y-m-d"|default:"sin fecha" }}
+    · Motivo de entrada: {{ crudo.estado_texto_id }}{% if crudo.nota_estado %} ({{ crudo.nota_estado }}){% endif %}
+    {% if crudo.robots_permitido is False %}· robots.txt no lo permite (aviso){% endif %}
+  </p>
+  <p>
+    {% if url %}<a href="{{ url }}" target="_blank" rel="noopener noreferrer">Abrir nota</a> (otra pestaña; VETA no la carga){% else %}Sin enlace{% endif %}
+    · Estado: {{ lectura.estado.nombre }}{% if lectura.motivo_tipo %} — {{ lectura.motivo_tipo.nombre }}{% endif %}{% if lectura.motivo %}: {{ lectura.motivo }}{% endif %}
+  </p>
+
+  {% if pendiente %}
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {{ pegar.non_field_errors }}
+    <fieldset class="module aligned">
+      {% for campo in pegar %}
+        <div class="form-row">
+          {{ campo.errors }}
+          {{ campo.label_tag }} {{ campo }}
+          {% if campo.help_text %}<div class="help">{{ campo.help_text }}</div>{% endif %}
+        </div>
+      {% endfor %}
+    </fieldset>
+    <div class="submit-row">
+      <button type="submit" name="accion" value="guardar" class="default">Guardar</button>
+      <button type="submit" name="accion" value="guardar_siguiente">Guardar y siguiente</button>
+    </div>
+  </form>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ cerrar.non_field_errors }}
+    <fieldset class="module aligned">
+      <h2>Si no se puede o no conviene leerla</h2>
+      {% for campo in cerrar %}
+        <div class="form-row">
+          {{ campo.errors }}
+          {{ campo.label_tag }} {{ campo }}
+        </div>
+      {% endfor %}
+    </fieldset>
+    <div class="submit-row">
+      <button type="submit" name="accion" value="descartar">Descartar</button>
+      <button type="submit" name="accion" value="no_recuperable">No recuperable</button>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

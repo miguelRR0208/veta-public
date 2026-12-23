@@ -1,0 +1,280 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: full
+ * paper: oklch(98.4% 0.003 248) · accent: oklch(41% 0.1 158) · display: Manrope · body: DM Sans
+ * nav: kept · signature: la franja de tres cifras grandes que dice qué atender hoy, cada una enlace a su pantalla · states: cargando, vacío, error, lleno, sin campaña
+ * axes: lienzo frío/Manrope/marino para las cifras · posture: workbench · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, la paleta es la de VETA a propósito; el verde queda solo para la acción de cada columna */
+
+/* Hallmark · waive 3 · .pan-fila, .pan-fila-alerta · la barra fina ámbar de «Lo que se disparó esta semana» marca cada alerta como fila de lista, no como tarjeta con borde lateral decorativo */
+
+/* UI-01 «Panorama general» (E9, sesión 5; rediseño C-50). Marino para las cifras, verde datos solo para la acción
+   principal, ámbar solo para el foco, el aviso y la barra de las alertas. Mínimo 12 px y zonas de toque de 44 px.
+   Clases propias `pan-*`. */
+
+.pan {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.pan :focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 2px;
+}
+.pan-titulo {
+  margin: 8px 0 0;
+  font-family: var(--font-titulo);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tinta);
+}
+.pan-titulo:first-child {
+  margin-top: 0;
+}
+.pan-aviso {
+  margin: 0;
+}
+
+/* --- Franja de cifras */
+.pan-franja {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  background: var(--borde);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+.pan-cifra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 16px 20px;
+  color: var(--tinta);
+  text-decoration: none;
+  background: var(--tarjeta);
+}
+.pan-cifra:hover {
+  background: var(--marino-fondo);
+}
+.pan-cifra:active {
+  background: var(--borde);
+}
+.pan-cifra-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.pan-cifra-num {
+  font-family: var(--font-titulo);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--marino);
+  font-variant-numeric: tabular-nums;
+}
+.pan-cifra-rotulo {
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+.pan-flecha {
+  flex: none;
+  color: var(--tinta-3);
+}
+.pan-cifra:hover .pan-flecha {
+  color: var(--marino);
+}
+
+/* --- Dos columnas */
+.pan-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.pan-columna {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+.pan-columna h3 {
+  margin: 0;
+  font-family: var(--font-titulo);
+  font-size: 16px;
+  font-weight: 700;
+}
+.pan-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+.pan-lista {
+  align-self: stretch;
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pan-fila {
+  margin: 0;
+  padding: 8px 0 8px 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  border-left: 3px solid var(--borde-2);
+  overflow-wrap: anywhere;
+}
+.pan-fila-alerta {
+  border-left-width: 3px;
+  border-left-color: var(--ambar);
+}
+.pan-plazo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0 0 4px;
+}
+.pan-chip {
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--marino);
+  background: var(--marino-fondo);
+  border: 1px solid var(--borde-2);
+  border-radius: 999px;
+}
+.pan-chip[data-urgente="si"] {
+  color: var(--aviso-texto);
+  background: var(--aviso-fondo);
+  border-color: var(--aviso-borde);
+}
+.pan-fecha {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.pan-oracion {
+  margin: 0;
+}
+.pan-vacio {
+  align-self: stretch;
+  margin: 4px 0 0;
+  padding: 16px;
+  font-size: 14px;
+  color: var(--tinta-2);
+  background: var(--lienzo);
+  border: 1px dashed var(--borde-2);
+  border-radius: 8px;
+}
+.pan-mas {
+  margin: 0;
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+.pan-nota {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--tinta-2);
+}
+.pan-accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blanco);
+  text-decoration: none;
+  background: var(--verde);
+  border: 1px solid var(--verde);
+  border-radius: 8px;
+}
+.pan-accion:hover {
+  background: var(--marino);
+  border-color: var(--marino);
+}
+.pan-accion:active {
+  background: var(--marino-2);
+}
+
+/* --- Ir a */
+.pan-mosaicos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.pan-mosaico {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 12px;
+  min-height: 44px;
+  padding: 16px;
+  color: var(--tinta);
+  text-decoration: none;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+.pan-mosaico:hover {
+  background: var(--marino-fondo);
+  border-color: var(--borde-2);
+}
+.pan-mosaico:active {
+  background: var(--borde);
+}
+.pan-icono {
+  grid-row: 1 / span 2;
+  color: var(--marino);
+}
+.pan-mosaico-titulo {
+  font-family: var(--font-titulo);
+  font-size: 16px;
+  font-weight: 700;
+}
+.pan-mosaico-texto {
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+
+@media (max-width: 900px) {
+  .pan-columnas,
+  .pan-mosaicos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .pan-franja {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pan-cifra-num {
+    font-size: 32px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pan-cifra,
+  .pan-mosaico,
+  .pan-accion {
+    transition: background-color 0.12s ease-out, border-color 0.12s ease-out;
+  }
+}
+
+/* Notas de la semana (C-38): conteo automático, en un bloque de ancho completo bajo las dos columnas. */
+.pan-notas p {
+  margin: 0;
+  font-size: 14px;
+}
+.pan-notas .pan-nota {
+  font-size: 12px;
+}

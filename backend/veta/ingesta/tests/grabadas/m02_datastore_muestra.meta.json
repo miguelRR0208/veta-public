@@ -1,0 +1,9 @@
+{
+  "url": "https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=57fbd692-3e5c-4b1b-8621-694cb3a33035&filters=%7B%22Clave_Ent%22%3A%2232%22%7D&limit=3",
+  "codigo": 200,
+  "encabezados": {
+    "content-type": "application/json;charset=utf-8",
+    "content-length": "3971"
+  },
+  "grabada": "2026-11-06"
+}

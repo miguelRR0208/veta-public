@@ -1,0 +1,4 @@
+actor,legislatura,base_url,sufijo,dipt,apellido_gaceta,nombre_gaceta,ids_prototipo,notas
+lalo,LXII,https://sitllxii.diputados.gob.mx/,lxii,401,arriaga,eduardo arriaga,si,Ejemplo ficticio: el registro real está en la carpeta privada (VETA_PRIVADO_DIR)
+renteria,LXIII,https://sitllxiii.diputados.gob.mx/,lxiii,402,renteria,tomas renteria ibarra,no,Ejemplo ficticio: el registro real está en la carpeta privada (VETA_PRIVADO_DIR)
+villegas,LXV,https://sitllxv.diputados.gob.mx/,lxv,403,villegas,rodrigo villegas,no,Ejemplo ficticio: el registro real está en la carpeta privada (VETA_PRIVADO_DIR)

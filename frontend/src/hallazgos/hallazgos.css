@@ -1,0 +1,918 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: full
+ * paper: oklch(98.4% 0.003 248) · accent: oklch(41% 0.1 158) · display: Manrope · body: DM Sans
+ * nav: kept · signature: la mesa de revisión, lista y detalle con el sello de revisado · states: cargando, vacío, sin coincidencias, error, lleno
+ * axes: lienzo frío/Manrope/verde datos · posture: workbench · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, la paleta y las piezas son las de VETA a propósito; la variedad se puso en la composición (dos paneles con desplazamiento propio, celdas del detalle y evidencia desplegable) */
+
+/* Bandeja de hallazgos (UI-10; diseño del 6 nov 2026, rehecho en C-39). Los colores y las tipografías
+   salen de los tokens de estilos/index.css: marino para la estructura (cabecera del detalle, franja de los
+   bloques), grafito y sus grises para la jerarquía del texto, verde datos como único acento (pestaña, elegido,
+   acción principal, sello) y ámbar solo para el foco y los avisos.
+
+   Jerarquía (C-39): la oración del detalle es lo más grande (20 px, Manrope); los títulos de bloque y de
+   sección, 14 a 16 px en negrita; el cuerpo, 14 px; los rótulos de celda, las claves y los metadatos, 12 a
+   13 px en gris (--tinta-2 sobre blanco da 7.6:1; --tinta-3 solo en texto que no es imprescindible, 4.8:1).
+   Las zonas se separan por superficie: lienzo para lo que rodea, blanco para lo que se lee.
+
+   En el escritorio, lista y detalle tienen desplazamiento propio; en el teléfono, el detalle va encima de la
+   lista y la página se desplaza entera. Mínimo 12 px y zonas de toque de 44 px. */
+
+.hal {
+  /* Lo que queda fuera de la bandeja en el armazón: barra superior (64 px) y relleno del contenido (2 × 28 px). */
+  --hal-fuera: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.hal-aviso {
+  margin: 0;
+}
+.hal :focus-visible,
+.hal-confirmar :focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 2px;
+}
+
+/* --- Paneles */
+.hal-lista,
+.hal-detalle {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+.hal-lista-cabeza {
+  padding: 4px 16px 12px;
+  border-bottom: 1px solid var(--borde-2);
+}
+.hal-pestanas {
+  flex-wrap: wrap;
+}
+.hal-pestanas button {
+  min-height: 44px;
+}
+.hal-pestanas button:active {
+  background: var(--marino-fondo);
+}
+.hal-contenido {
+  background: var(--lienzo);
+}
+.hal-lista-pie {
+  margin: 0;
+  padding: 8px 16px 12px;
+  border-top: 1px solid var(--borde);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--tinta-2);
+  background: var(--tarjeta);
+}
+.hal-vacio {
+  margin: 0;
+  padding: 24px 16px;
+}
+.hal-vacio .texto-2 {
+  margin: 0;
+}
+.hal-sin-eleccion {
+  padding: 32px 24px;
+}
+.hal-vacio-titulo {
+  margin: 0 0 4px;
+  font-family: var(--font-titulo);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+/* --- Buscador y filtros */
+.hal-busqueda {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.hal-campo {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.hal-campo label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.hal-campo input,
+.hal-campo select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--borde-2);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--tarjeta);
+  color: var(--tinta);
+}
+.hal-campo input::placeholder {
+  color: var(--tinta-3);
+}
+.hal-campo input:hover,
+.hal-campo select:hover {
+  border-color: var(--tinta-3);
+}
+.hal-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+.hal-filtros label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.hal-filtros input,
+.hal-marca {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--verde);
+}
+.hal-filtros .dis-boton {
+  margin-top: 0;
+}
+.hal-estado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+
+/* --- Bloques plegables por tipo (C-16: franja marino y fondo claro cuando están abiertos) */
+.hal-grupo {
+  border-bottom: 1px solid var(--borde-2);
+  background: var(--tarjeta);
+}
+.hal-grupo-cabeza {
+  display: flex;
+  align-items: center;
+  background: var(--tarjeta);
+  box-shadow: inset 4px 0 0 var(--marino);
+}
+.hal-grupo[data-abierto="si"] .hal-grupo-cabeza {
+  background: var(--marino-fondo);
+}
+.hal-grupo h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.hal-grupo-boton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px 0 20px;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  color: var(--marino);
+  background: transparent;
+}
+.hal-grupo-boton:hover,
+.hal-ayuda-boton:hover {
+  color: var(--marino-2);
+}
+.hal-grupo-boton:active,
+.hal-ayuda-boton:active {
+  background: var(--borde);
+}
+.hal-grupo-boton:focus-visible,
+.hal-ayuda-boton:focus-visible,
+.hal-boton-item:focus-visible,
+.hal-pieza-boton:focus-visible {
+  outline-offset: -3px;
+}
+.hal-flecha {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--marino);
+  border-bottom: 2px solid var(--marino);
+  transform: rotate(-45deg);
+  transition: transform 120ms ease-out;
+}
+.hal-grupo-boton[aria-expanded="true"] .hal-flecha,
+.hal-pieza-boton[aria-expanded="true"] .hal-flecha {
+  transform: rotate(45deg);
+}
+.hal-conteo {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-2);
+}
+.hal-ayuda-boton {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--marino);
+  background: transparent;
+}
+.hal-ayuda-boton[aria-expanded="true"] {
+  color: var(--tarjeta);
+  background: var(--marino);
+}
+.hal-ayuda {
+  margin: 0;
+  padding: 8px 16px 12px 20px;
+  font-size: 13px;
+  color: var(--tinta-2);
+  background: var(--marino-fondo);
+  box-shadow: inset 4px 0 0 var(--marino);
+}
+
+/* --- Tarjeta de la lista: clave y vigencia en gris, la oración en tinta y la confianza debajo. */
+.hal-item {
+  display: flex;
+  align-items: flex-start;
+  border-top: 1px solid var(--borde);
+  /* Que la cabecera fija del bloque no tape al hallazgo que recibe el foco. */
+  scroll-margin-top: 48px;
+}
+.hal-marca {
+  flex: none;
+  margin: 12px 0 12px 16px;
+}
+.hal-boton-item {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 12px 16px 16px 20px;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  color: var(--tinta);
+  background: transparent;
+}
+.hal-marca + .hal-boton-item {
+  padding-left: 12px;
+}
+.hal-boton-item:hover {
+  background: var(--lienzo);
+}
+.hal-boton-item:active {
+  background: var(--marino-fondo);
+}
+.hal-boton-item[aria-current="true"] {
+  background: var(--ok-fondo);
+  box-shadow: inset 4px 0 0 var(--verde);
+}
+.hal-item-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.hal-clave {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-2);
+}
+.hal-vigencia[data-caducado="si"] {
+  font-weight: 600;
+  color: var(--aviso-texto);
+}
+.hal-oracion-corta {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--tinta);
+}
+.hal-boton-item[aria-current="true"] .hal-oracion-corta {
+  font-weight: 600;
+}
+.hal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+
+/* --- Confianza en barras: las llenas son sólidas, las vacías solo contorno; el texto va siempre al lado. */
+.hal-confianza {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.hal-barras {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.hal-barras span {
+  box-sizing: border-box;
+  width: 4px;
+  height: 12px;
+  border: 1px solid var(--tinta-3);
+  border-radius: 1px;
+}
+.hal-barras span:nth-child(1) {
+  height: 4px;
+}
+.hal-barras span:nth-child(2) {
+  height: 8px;
+}
+.hal-barras span[data-llena="si"] {
+  border-color: var(--tinta);
+  background: var(--tinta);
+}
+
+/* --- Detalle: cabecera marino, la oración, las celdas, la zona de evidencia y el pie con las acciones. */
+.hal-detalle-cabeza {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 12px 24px;
+  color: var(--tarjeta);
+  background: var(--marino);
+}
+.hal-volver {
+  display: none;
+}
+.hal-titulo-corto {
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  color: var(--tarjeta);
+}
+.hal-titulo-tipo,
+.hal-titulo-sujeto {
+  display: block;
+}
+.hal-titulo-sujeto {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--marino-texto-2);
+}
+.hal-detalle-clave {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  margin: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--marino-texto-2);
+}
+.hal-detalle-estado {
+  padding: 0 8px;
+  border: 1px solid var(--marino-texto-2);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--tarjeta);
+}
+.hal-detalle-cuerpo {
+  padding: 24px 24px 20px;
+}
+.hal-principal {
+  /* Contiene al sello flotado. */
+  display: flow-root;
+}
+.hal-sello {
+  float: right;
+  margin: 4px 4px 12px 20px;
+  padding: 4px 12px;
+  border: 2px solid var(--verde);
+  border-radius: 4px;
+  outline: 1px solid var(--verde);
+  outline-offset: 2px;
+  font-family: var(--font-titulo);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--verde);
+  transform: rotate(-3deg);
+}
+.hal-sello time {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+.hal-oracion {
+  max-width: 62ch;
+  margin: 0 0 20px;
+  font-family: var(--font-titulo);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  color: var(--tinta);
+}
+.hal-insignias {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: -4px 0 20px;
+}
+.hal-caducado {
+  border-color: var(--aviso-texto);
+  color: var(--aviso-texto);
+  background: var(--aviso-fondo);
+}
+
+/* Celdas: dos columnas con su rótulo en gris arriba y el valor en tinta; una línea las separa. */
+.hal-celdas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: 0;
+}
+.hal-celda {
+  min-width: 0;
+  padding: 12px 0 16px;
+  border-top: 1px solid var(--borde-2);
+}
+.hal-celda dt {
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.hal-celda dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  color: var(--tinta);
+}
+.hal-celda .hal-confianza {
+  font-size: 15px;
+  color: var(--tinta);
+}
+.hal-celda .hal-barras {
+  height: 14px;
+}
+.hal-celda .hal-barras span {
+  width: 5px;
+  height: 14px;
+}
+.hal-celda .hal-barras span:nth-child(1) {
+  height: 5px;
+}
+.hal-celda .hal-barras span:nth-child(2) {
+  height: 9px;
+}
+.hal-celda-nota {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--tinta-2);
+}
+
+.hal-error {
+  margin: 0 0 12px;
+}
+.hal-error-suelto {
+  margin: 0 24px 16px;
+}
+.hal-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hal-acciones .dis-boton,
+.hal-evidencia .dis-boton,
+.hal-vacio .dis-boton {
+  margin-top: 0;
+}
+.hal-acciones .dis-boton:active,
+.hal-evidencia .dis-boton:active {
+  transform: translateY(1px);
+}
+.hal-acciones .dis-boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.hal-descartar {
+  margin-left: auto;
+}
+.hal-vacio .dis-boton {
+  margin-top: 12px;
+}
+
+/* --- Evidencia: una zona en lienzo a todo lo ancho del panel; cada pieza se despliega y se pliega. */
+.hal-zona {
+  margin: 8px -24px 0;
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--borde-2);
+  border-bottom: 1px solid var(--borde-2);
+  background: var(--lienzo);
+}
+.hal-seccion-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: 44px;
+}
+.hal-seccion h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--tinta);
+}
+.hal-sin-evidencia {
+  margin: 4px 0 0;
+}
+.hal-evidencia {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--borde-2);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--tarjeta);
+}
+.hal-pieza + .hal-pieza {
+  border-top: 1px solid var(--borde);
+}
+.hal-pieza-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 8px;
+}
+.hal-pieza[data-abierta="si"] .hal-pieza-cabeza {
+  background: var(--marino-fondo);
+}
+.hal-pieza-boton {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 4px 8px 4px 16px;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  text-align: left;
+  color: var(--tinta);
+  background: transparent;
+}
+.hal-pieza-boton:hover {
+  color: var(--marino-2);
+}
+.hal-pieza-boton:active {
+  background: var(--borde);
+}
+.hal-pieza-tipo {
+  font-weight: 600;
+}
+.hal-pieza-clave {
+  min-width: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: var(--tinta-2);
+}
+.hal-pieza-ver {
+  /* Contiene a su texto solo para lectores de pantalla, que va en posición absoluta. */
+  position: relative;
+  flex: none;
+}
+.hal-pieza-cuerpo {
+  padding: 12px 16px 16px 36px;
+  border-top: 1px solid var(--borde);
+}
+.hal-pieza-estado {
+  margin: 0;
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+.hal-pieza-cita {
+  max-width: 68ch;
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--tinta);
+}
+.hal-pieza-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+}
+.hal-pieza-datos > div {
+  min-width: 0;
+}
+.hal-pieza-datos dt {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.hal-pieza-datos dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: var(--tinta);
+}
+
+.hal-plegable {
+  border-bottom: 1px solid var(--borde);
+  font-size: 14px;
+}
+.hal-plegable summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.hal-plegable summary:hover {
+  color: var(--marino-2);
+}
+.hal-plegable p {
+  color: var(--tinta-2);
+}
+.hal-plegable > :last-child:not(summary) {
+  margin-bottom: 12px;
+}
+.hal-rastro {
+  padding-left: 20px;
+  list-style: decimal;
+  color: var(--tinta-2);
+}
+.hal-enlace {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  color: var(--verde);
+  background: transparent;
+}
+.hal-enlace:hover {
+  text-decoration-thickness: 2px;
+}
+.hal-enlace:active {
+  color: var(--tinta);
+}
+.hal-detalle-pie {
+  padding: 12px 24px 16px;
+  border-top: 1px solid var(--borde-2);
+  background: var(--lienzo);
+}
+.hal-detalle-pie .terr-nota {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.hal-detalle-pie .terr-nota:last-child {
+  margin-bottom: 0;
+}
+.hal-formulario {
+  display: grid;
+  gap: 8px;
+  max-width: 720px;
+  margin: 8px 0 16px;
+  padding: 16px;
+  border: 1px solid var(--borde-2);
+  border-radius: 8px;
+  background: var(--lienzo);
+}
+.hal-formulario label,
+.hal-sustituto {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hal-formulario .terr-nota {
+  margin: 0;
+  color: var(--tinta-2);
+}
+.hal-formulario textarea,
+.hal-formulario select,
+.hal-sustituto select {
+  min-height: 44px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--borde-2);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  background: var(--tarjeta);
+  color: var(--tinta);
+}
+
+/* --- Confirmación (cuadro propio, no alerta del navegador) */
+.hal-confirmar {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 52;
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--tarjeta);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--grafito) 25%, transparent);
+}
+.hal-confirmar h2 {
+  font-size: 18px;
+  text-wrap: balance;
+}
+.hal-confirmar .hal-acciones {
+  margin-top: 16px;
+}
+.hal-sustituto {
+  margin-top: 12px;
+}
+
+/* --- Escritorio: la bandeja ocupa el alto de la ventana y cada panel se desplaza por su cuenta. */
+@media (min-width: 901px) {
+  .hal {
+    height: calc(100dvh - var(--hal-fuera));
+    min-height: 520px;
+  }
+  .hal-cuerpo {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 16px;
+    min-height: 0;
+  }
+  .hal-lista,
+  .hal-detalle,
+  .hal-lista-raiz,
+  .hal-detalle-tarjeta {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .hal-lista-raiz,
+  .hal-detalle-tarjeta {
+    flex: 1;
+  }
+  .hal-lista-cabeza,
+  .hal-lista-pie,
+  .hal-detalle-cabeza,
+  .hal-detalle-pie {
+    flex: none;
+  }
+  .hal-contenido,
+  .hal-detalle-cuerpo {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .hal-contenido[hidden],
+  .hal-contenido[data-state="inactive"] {
+    display: none;
+  }
+  .hal-grupo-cabeza {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}
+
+/* --- Teléfono: una vista a la vez; el detalle va encima de la lista, con «Volver». */
+@media (max-width: 900px) {
+  .hal-cuerpo[data-detalle="si"] .hal-lista,
+  .hal-cuerpo[data-detalle="no"] .hal-detalle {
+    display: none;
+  }
+  .hal-detalle-cabeza {
+    padding: 12px 16px;
+  }
+  .hal-detalle-cuerpo,
+  .hal-detalle-pie {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .hal-zona {
+    margin-right: -16px;
+    margin-left: -16px;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .hal-error-suelto {
+    margin: 0 16px 16px;
+  }
+  .hal-volver {
+    grid-column: 1 / -1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 4px;
+    padding: 0 12px;
+    border: 1px solid var(--marino-texto-2);
+    border-radius: 8px;
+    font-weight: 600;
+    color: var(--tarjeta);
+    background: transparent;
+  }
+  .hal-volver:hover {
+    background: var(--marino-2);
+  }
+  .hal-volver:active {
+    transform: translateY(1px);
+  }
+  .hal-oracion {
+    font-size: 18px;
+  }
+  /* En el teléfono el sello va sobre la oración: flotado le quitaría media columna. */
+  .hal-sello {
+    float: none;
+    display: inline-block;
+    margin: 0 0 16px 4px;
+    transform: rotate(-2deg);
+  }
+}
+@media (max-width: 560px) {
+  .hal-celdas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hal-pieza-cuerpo {
+    padding-left: 16px;
+  }
+  .hal-descartar {
+    margin-left: 0;
+  }
+}
+@media (max-width: 440px) {
+  .hal-busqueda {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hal-flecha {
+    transition: none;
+  }
+  .hal-acciones .dis-boton:active,
+  .hal-evidencia .dis-boton:active,
+  .hal-volver:active {
+    transform: none;
+  }
+}

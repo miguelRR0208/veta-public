@@ -1,0 +1,28 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<p><strong>{{ dicho.actor }}</strong>, {{ dicho.fecha|date:"Y-m-d" }}: «{{ dicho.texto }}»
+{% if not dicho.verificado %}<em>(cita por verificar)</em>{% endif %}</p>
+<p>Elige los registros de su trayectoria que contradicen lo que dijo. Se ligan como «la contradice» y nace un
+hallazgo de inconsistencia en borrador en tus campañas activas; se revisa en la bandeja antes de usarlo.</p>
+<form method="get"><input type="search" name="q" value="{{ buscar }}" placeholder="Buscar en la descripción">
+  <input type="submit" value="Buscar"></form>
+<p>{{ total }} registros{% if total > maximo %}; se muestran los primeros {{ maximo }}: afina la búsqueda{% endif %}.</p>
+<form method="post">{% csrf_token %}
+<div class="results"><table>
+  <thead><tr><th></th><th>Registro</th><th>Fecha</th><th>Tipo</th><th>Descripción</th><th>Voto</th><th>Fuente</th></tr></thead>
+  <tbody>
+  {% for r in registros %}
+    <tr><td><input type="checkbox" name="registro" value="{{ r.registro_id }}"></td><td>{{ r.registro_id }}</td>
+      <td>{{ r.fecha|date:"Y-m-d" }}</td><td>{{ r.tipo.nombre }}</td><td>{{ r.descripcion }}</td>
+      <td>{{ r.sentido_voto.nombre|default:"—" }}</td>
+      <td>{% if r.fuente_oficial_url %}<a href="{{ r.fuente_oficial_url }}" rel="noopener noreferrer" target="_blank">oficial</a>{% else %}pista sin fuente{% endif %}</td></tr>
+  {% empty %}
+    <tr><td colspan="7">Este actor no tiene registros en la trayectoria.</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<div class="submit-row"><input type="submit" class="default" value="Marcar la contradicción"></div>
+</form>
+{% endblock %}

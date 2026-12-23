@@ -1,0 +1,115 @@
+{
+ "html": {
+  "indice_ini": "<a href=\"iniciativas_por_pernplxii.php?iddipt=401&pert=3\">3</a><a href=\"iniciativas_por_pernplxii.php?iddipt=401&pert=1\">1</a><a href=\"iniciativas_por_pernplxii.php?iddipt=401&pert=3\">3</a><a href=\"iniciativas_por_pernplxii.php?iddipt=999&pert=7\">otro</a>",
+  "pagina_ini": "<table><tr><td class='x'>1 Que reforma el art&iacute;culo 275 de la Ley Federal de Derechos Proponente: Dip. A</td><td>Fecha de presentaci&oacute;n: 12-Marzo-2013<br><b> - Hacienda y Cr&eacute;dito P&uacute;blico</b><br></td><td>Crear el Fondo para el Desarrollo Regional Sustentable de municipios mineros.</td><td>Aprobada con fecha 30-Octubre-2013 Publicación en DOF<a href='http://gaceta.diputados.gob.mx/Black/Gaceta/Anteriores/62/2013/mar/20130312-II.html#Iniciativa5'>enlace</a><a href='dictamen_ver.php?id=1'>enlace</a></td></tr><tr><td class='x'>2 Que expide la Ley de Monedas Conmemorativas Adherente: Dip. B</td><td>Fecha de presentaci&oacute;n: 5-Abril-2014<br>Unidas <b> - Hacienda</b><br><b> - Econom&iacute;a</b><br></td><td>Monedas.</td><td>Pendiente</td></tr><tr><td class='x'>3 Con proyecto de decreto en materia agr&iacute;cola Suscribe Dip. C</td><td>Fecha de presentaci&oacute;n: 1-diciembre-2014<br></td><td>Campo.</td><td>Desechada con fecha 2-febrero-2015<a href='http://www.senado.gob.mx/64/gaceta_del_senado/documento/1'>enlace</a></td></tr><tr><td>sin fecha</td><td>a</td><td>b</td><td>c</td></tr></table>",
+  "pagina_pa": "<table><tr><td>7 Por el que se exhorta a la SCT sobre la cobertura de telefon&iacute;a en Zacatecas Proponente: Dip. A</td><td>Fecha de presentaci&oacute;n: 20-Junio-2013<br><b> - Primera Comisi&oacute;n</b></td><td>Exhortar a la SCT.</td><td>Aprobado</td><td>Aprobada con fecha 26-junio-2013 <a href=\"http://gaceta.diputados.gob.mx/Gaceta/62/2013/jun/20130620.html#Proposicion12\">G</a></td></tr></table>",
+  "pagina_votos": "<td class=\"TitulosVerde\"> 12 Marzo 2013 </td><tr><td class=\"smallVerde\">1</td><td class=\"smallVerde\">Dictamen de la Ley Federal de Telecomunicaciones</td><td class=\"smallVerde\">x</td><td class=\"smallVerde\">A favor</td></tr><tr><td class=\"smallVerde\">2</td><td class=\"smallVerde\">Reforma &amp; adici&oacute;n</td><td class=\"smallVerde\">x</td><td class=\"smallVerde\">Ausente</td></tr><td class=\"TitulosVerde\"> 30 Abril 2013 </td><tr><td class=\"smallVerde\">3</td><td class=\"smallVerde\">Ley minera</td><td class=\"smallVerde\">x</td><td class=\"smallVerde\">Abstención</td></tr>",
+  "gaceta": "<html><a name=\"Iniciativa4\"></a><p>Otra pieza que no es</p><a name=\"Iniciativa5\"></a><p>Que reforma el artículo 275 de la Ley Federal de Derechos, a cargo del\n diputado Eduardo Arriaga Fuentes, del Grupo Parlamentario del PRI</p><p>Problemática</p><p>Renglón 0 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 1 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 2 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 3 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 4 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 5 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 6 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 7 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 8 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 9 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 10 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 11 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 12 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 13 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 14 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 15 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 16 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 17 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 18 de la exposición de motivos sobre el fondo minero.</p><p>Renglón 19 de la exposición de motivos sobre el fondo minero.</p><a name=\"Iniciativa6\"></a><p>Siguiente pieza</p></html>",
+  "encabezados": {
+   "a_cargo": "Que reforma la ley, a cargo del diputado Eduardo Arriaga Fuentes, del Grupo Parlamentario del PRI",
+   "suscrita": "Iniciativa suscrita por los diputados Eduardo Arriaga Fuentes y otros integrantes",
+   "otro": "Que reforma la ley, a cargo del diputado Juan Pérez López, y suscrita por diputados del PRI",
+   "suscrita_segundo": "Iniciativa suscrita por los diputados Juan Pérez y Eduardo Arriaga Fuentes"
+  }
+ },
+ "periodos": [
+  "1",
+  "3"
+ ],
+ "fechas": {
+  "12-Marzo-2013": "2013-03-12",
+  "1 diciembre 2014": "2014-12-01",
+  "3-Mayx-2013": "",
+  "": "",
+  "30-Abril-2013": "2013-04-30"
+ },
+ "iniciativas": [
+  {
+   "tipo": "iniciativa",
+   "numero": "1",
+   "rol": "proponente",
+   "fecha": "2013-03-12",
+   "titulo": "Que reforma el artículo 275 de la Ley Federal de Derechos",
+   "comision": "Hacienda y Crédito Público",
+   "sinopsis": "Crear el Fondo para el Desarrollo Regional Sustentable de municipios mineros.",
+   "estatus": "Aprobada",
+   "fecha_estatus": "2013-10-30",
+   "url": "http://gaceta.diputados.gob.mx/Black/Gaceta/Anteriores/62/2013/mar/20130312-II.html#Iniciativa5",
+   "url_dictamen": "https://sitllxii.diputados.gob.mx/dictamen_ver.php?id=1"
+  },
+  {
+   "tipo": "iniciativa",
+   "numero": "2",
+   "rol": "adherente",
+   "fecha": "2014-04-05",
+   "titulo": "Que expide la Ley de Monedas Conmemorativas",
+   "comision": "Unidas: Hacienda ; Economía",
+   "sinopsis": "Monedas.",
+   "estatus": "Pendiente",
+   "fecha_estatus": "",
+   "url": "",
+   "url_dictamen": ""
+  },
+  {
+   "tipo": "iniciativa",
+   "numero": "3",
+   "rol": "proponente",
+   "fecha": "2014-12-01",
+   "titulo": "Con proyecto de decreto en materia agrícola",
+   "comision": "",
+   "sinopsis": "Campo.",
+   "estatus": "Desechada",
+   "fecha_estatus": "2015-02-02",
+   "url": "http://www.senado.gob.mx/64/gaceta_del_senado/documento/1",
+   "url_dictamen": ""
+  }
+ ],
+ "puntos": [
+  {
+   "tipo": "punto_acuerdo",
+   "numero": "7",
+   "rol": "proponente",
+   "fecha": "2013-06-20",
+   "titulo": "Por el que se exhorta a la SCT sobre la cobertura de telefonía en Zacatecas",
+   "comision": "Primera Comisión",
+   "sinopsis": "Exhortar a la SCT.",
+   "estatus": "Aprobada",
+   "fecha_estatus": "2013-06-26",
+   "url": "http://gaceta.diputados.gob.mx/Gaceta/62/2013/jun/20130620.html#Proposicion12",
+   "url_dictamen": ""
+  }
+ ],
+ "votos": [
+  {
+   "fecha": "2013-03-12",
+   "periodo": "5",
+   "numero": "1",
+   "asunto": "Dictamen de la Ley Federal de Telecomunicaciones",
+   "sentido": "A favor"
+  },
+  {
+   "fecha": "2013-03-12",
+   "periodo": "5",
+   "numero": "2",
+   "asunto": "Reforma & adición",
+   "sentido": "Ausente"
+  },
+  {
+   "fecha": "2013-04-30",
+   "periodo": "5",
+   "numero": "3",
+   "asunto": "Ley minera",
+   "sentido": "Abstención"
+  }
+ ],
+ "recorte": "Que reforma el artículo 275 de la Ley Federal de Derechos, a cargo del diputado Eduardo Arriaga Fuentes, del Grupo Parlamentario del PRI\nProblemática\nRenglón 0 de la exposición de motivos sobre el fondo minero.\nRenglón 1 de la exposición de motivos sobre el fondo minero.\nRenglón 2 de la exposición de motivos sobre el fondo minero.\nRenglón 3 de la exposición de motivos sobre el fondo minero.\nRenglón 4 de la exposición de motivos sobre el fondo minero.\nRenglón 5 de la exposición de motivos sobre el fondo minero.\nRenglón 6 de la exposición de motivos sobre el fondo minero.\nRenglón 7 de la exposición de motivos sobre el fondo minero.\nRenglón 8 de la exposición de motivos sobre el fondo minero.\nRenglón 9 de la exposición de motivos sobre el fondo minero.\nRenglón 10 de la exposición de motivos sobre el fondo minero.\nRenglón 11 de la exposición de motivos sobre el fondo minero.\nRenglón 12 de la exposición de motivos sobre el fondo minero.\nRenglón 13 de la exposición de motivos sobre el fondo minero.\nRenglón 14 de la exposición de motivos sobre el fondo minero.\nRenglón 15 de la exposición de motivos sobre el fondo minero.\nRenglón 16 de la exposición de motivos sobre el fondo minero.\nRenglón 17 de la exposición de motivos sobre el fondo minero.\nRenglón 18 de la exposición de motivos sobre el fondo minero.\nRenglón 19 de la exposición de motivos sobre el fondo minero.",
+ "recorte_sin_ancla": "",
+ "autorias": {
+  "a_cargo": "autor",
+  "suscrita": "autor",
+  "otro": "suscriptor",
+  "suscrita_segundo": "suscriptor"
+ },
+ "base_url": "https://sitllxii.diputados.gob.mx/",
+ "dipt": 401
+}

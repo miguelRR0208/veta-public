@@ -1,0 +1,44 @@
+﻿tipo,clave,alcance,actores,frases
+alias,morena_pt_pvem,,,"morena-pt-pvem;morena-pt-verde;morena pt pvem;morena, pt y partido verde;morena, pt y pvem;morena, pt y verde;morena y sus aliados"
+alias,morena,,,morena
+alias,pri,,,pri;tricolor;partido revolucionario institucional
+alias,pan,,,pan;accion nacional
+alias,mc,,,mc;movimiento ciudadano
+alias,pt,,,pt;partido del trabajo
+alias,pvem,,,pvem;partido verde;verde
+alias,prd,,,prd
+alias,panal,,,nueva alianza;nueva alianza zacatecas;panal
+alias,independiente,,,candidatura independiente;independiente
+alias,no_sabe,,,no sabe;no sabe o no contesto;aun no decide;todavia no decide;indecisos;no contesto;no respondio
+alias,ninguno,,,ninguno
+alias,otro,,,otro perfil;opcion distinta;otra opcion;otro
+alias,otro_partido,,,partido distinto;otro partido
+alias,mujer,,,una mujer
+alias,hombre,,,un hombre
+alias,indistinto,,,es indistinto;indistinto
+alias,inseguridad,,,inseguridad
+alias,economia,,,economia
+alias,corrupcion_mal_gobierno,,,corrupcion
+metrica,conocimiento,cerca,,de conocimiento;conocimiento;lo conoce;lo conocen
+metrica,opinion_buena,cerca,,opinion muy buena o buena;buena o muy buena;opinion buena;opinion positiva;positivas
+metrica,opinion_mala,cerca,,mala o muy mala;opinion mala;opinion negativa;negativas
+metrica,desaprobacion,cerca,,desaprobacion;desaprueba;desaprueban
+metrica,aprobacion,cerca,,aprobacion;aprueba;aprueban
+metrica,conformidad_no,cerca,,inconformidad;inconformes;inconforme
+metrica,conformidad_si,cerca,,conformidad;conformes;conforme
+metrica,disposicion_voto_si,cerca,,si votaria;si votarian
+metrica,disposicion_voto_no,cerca,,no votaria;no votarian
+metrica,intencion_efectiva,cerca,,efectiva;preferencia efectiva;votacion efectiva
+metrica,principal_problema,cerca,,principal problema;principales problemas;de menciones
+metrica,saldo_publicado,cerca,,saldo
+metrica,rechazo_partido,parrafo,partido_coalicion,rechazo partidista;nunca votaria;nunca votarian
+metrica,preferencia_partido,parrafo,partido_coalicion;opcion,por partido;por que partido;partidos politicos;sin nombres de aspirantes;fuerzas politicas;por partidos
+metrica,preferencia_genero_gobernante,parrafo,opcion,que gobierne
+metrica,preferencia_alternancia,parrafo,opcion,partido distinto;siga morena;alternancia
+exclusion,-,,,margen de error;margen;nivel de confianza;intervalo de confianza;confianza;tasa de rechazo;tasa;rechazo de;no respuesta;diferencia;ventaja;puntos mas;puntos menos;puntos arriba;puntos abajo;mas que;menos que
+defecto,intencion_bruta,,contendiente,
+defecto,preferencia_partido,,partido_coalicion,
+parametro,ventana_despues,,,60
+parametro,ventana_exclusion_despues,,,20
+parametro,max_valor,,,100
+parametro,min_caracteres_pagina,,,20

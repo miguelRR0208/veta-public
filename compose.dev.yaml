@@ -1,0 +1,60 @@
+# VETA · desarrollo. Se combina con compose.yaml:
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d
+# - web usa el servidor de desarrollo de Django con el código montado (recarga en caliente).
+# - worker usa la imagen dev (con dependencias de desarrollo) y el código montado.
+# - frontend sirve la SPA con Vite en http://127.0.0.1:5173 y reenvía /api, /admin y /static a web; se
+#   entra por http://127.0.0.1:5173/admin/login/ (la SPA reutiliza la sesión del panel).
+# - web y worker leen la SPA compilada de frontend/dist (solo lectura) para las vistas de impresión.
+
+services:
+  migrar:
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      VETA_DB_HOST: db
+      VETA_DB_PORT: "5432"
+      VETA_DB_ROL: owner
+
+  web:
+    image: veta-dev:local
+    build:
+      target: dev
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      VETA_DB_HOST: db
+      VETA_DB_PORT: "5432"
+      # E5: el exportador (y sus pruebas) imprime la SPA compilada con `pnpm build` (frontend/dist).
+      VETA_SPA_DIR: /frontend/dist
+    command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+    volumes:
+      - ./backend:/app
+      - ./frontend:/frontend:ro
+
+  worker:
+    image: veta-dev:local
+    build:
+      target: dev
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      VETA_DB_HOST: db
+      VETA_DB_PORT: "5432"
+      # E5: el exportador (y sus pruebas) imprime la SPA compilada con `pnpm build` (frontend/dist).
+      VETA_SPA_DIR: /frontend/dist
+    volumes:
+      - ./backend:/app
+      - ./frontend:/frontend:ro
+
+  frontend:
+    image: veta-frontend:local
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+    command: ["sh", "-c", "pnpm install --frozen-lockfile && pnpm dev"]
+    environment:
+      VETA_BACKEND: http://web:8000
+    volumes:
+      - ./frontend:/frontend
+      - ./backend/openapi.json:/backend/openapi.json:ro
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - web

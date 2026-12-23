@@ -1,0 +1,11 @@
+# INEGI, Marco Geoestadístico 2025 integrado (capas 00ent, 00mun, 00l, 00lpr), producto 794551163061
+# Solo los nombres de columna, en el orden del original (9 columnas).
+CVEGEO
+CVE_ENT
+NOMGEO
+CVE_MUN
+CVE_LOC
+AMBITO
+CVE_AGEB
+CVE_MZA
+PLANO

@@ -1,0 +1,9 @@
+{
+  "url": "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/1002000001/es/00/true/BISE/2.0/***?type=json",
+  "codigo": 200,
+  "encabezados": {
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "460"
+  },
+  "grabada": "2026-11-06"
+}

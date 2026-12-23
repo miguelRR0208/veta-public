@@ -1,0 +1,9 @@
+{
+  "url": "https://www.datos.gob.mx/api/3/action/resource_show?id=57fbd692-3e5c-4b1b-8621-694cb3a33035",
+  "codigo": 200,
+  "encabezados": {
+    "content-type": "application/json;charset=utf-8",
+    "content-length": "1387"
+  },
+  "grabada": "2026-11-06"
+}

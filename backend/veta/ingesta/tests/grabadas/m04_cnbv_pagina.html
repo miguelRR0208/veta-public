@@ -1,0 +1,638 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+
+<html dir="ltr" class="ms-isBot" lang="es-MX"> 
+    
+    <head><meta http-equiv="X-UA-Compatible" content="IE=Edge" /><meta http-equiv="X-UA-Compatible" content="IE=10" /><meta http-equiv="X-UA-Compatible" content="IE=EmulateIE10" /><meta name="GENERATOR" content="Microsoft SharePoint" /><meta http-equiv="Content-type" content="text/html; charset=utf-8" /><meta http-equiv="Expires" content="0" /><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><meta http-equiv="Content-Script-Type" content="text/javascript" /><meta http-equiv="Content-Style-Type" content="text/css" /><meta http-equiv="Expires" content="0" /><meta name="GENERATOR" content="Microsoft SharePoint" /><meta name="Author" content="Administrador cnbv.gob.mx" /><meta name="description" content="Sitio Oficial de la Comisión Nacional Bancaria y de Valores" /><meta name="keywords" content="gobierno,babatz,bancario,mexico,bursatil,valores,portal gubernamental,mexicano,informacion,bancarios,entidades,datos,administracion" /><meta name="msapplication-TileImage" content="/_layouts/15/images/SharePointMetroAppTile.png" /><meta name="msapplication-TileColor" content="#0072C6" /><title>
+	
+	Bases de Datos de Inclusión Financiera
+
+</title><link rel="stylesheet" type="text/css" href="/_layouts/15/3082/styles/Themable/oslo.css?rev=ImSt3M4ZU8SelrFNz2m8zA%3D%3DTAG0"/>
+<link rel="stylesheet" type="text/css" href="/Style%20Library/CNBV/css/estilo_m.css"/>
+<link rel="stylesheet" type="text/css" href="/Style%20Library/CNBV/css/estilo.css"/>
+<script type="text/javascript" src="/_layouts/15/3082/initstrings.js?rev=VH27cqV0GG4Tm%2FLXObNlKQ%3D%3DTAG0"></script>
+<script type="text/javascript" src="/_layouts/15/init.js?rev=YPuH2sG56FuG1bnyGzRzFQ%3D%3DTAG0"></script>
+<script src="/_layouts/15/init.js?rev=YPuH2sG56FuG1bnyGzRzFQ%3D%3DTAG0"></script>
+<script type="text/javascript" src="/ScriptResource.axd?d=v54M-Yb3fEp852tcHLrh9XK1-OudYQbRSVI1rFD9yLpLZhxwfz0rmyu24Fzcuy0T5D1UW7bXq8RmRWCBgWxKyG94fRwtzfJHDhm5em3yhqg4FnANOPbd3WOTRLoj3aDw406UgnZT3kdJcMqP6WqttqcOYJ4wu7NbRR-GchE5fif4rmj3hXRjkL1MJVYbPWO00&amp;t=fffffffff7f39b88"></script>
+<script type="text/javascript" src="/_layouts/15/blank.js?rev=xLMlyjalEDldDyf8i1bPEg%3D%3DTAG0"></script>
+<script type="text/javascript">RegisterSod("require.js", "\u002f_layouts\u002f15\u002frequire.js?rev=4UhLIF\u00252FezOvmGnh\u00252Fs0LLpA\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("strings.js", "\u002f_layouts\u002f15\u002f3082\u002fstrings.js?rev=L3YO7EIa1vDmCtORuAnTsQ\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("sp.res.resx", "\u002f_layouts\u002f15\u002f3082\u002fsp.res.js?rev=J\u00252BxNHd1ikIXlPBl\u00252FKw\u00252FybQ\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("sp.runtime.js", "\u002f_layouts\u002f15\u002fsp.runtime.js?rev=tWdA2V2hBgic\u00252FT6i\u00252B\u00252FJ2Ew\u00253D\u00253DTAG0");RegisterSodDep("sp.runtime.js", "sp.res.resx");</script>
+<script type="text/javascript">RegisterSod("sp.js", "\u002f_layouts\u002f15\u002fsp.js?rev=CqEPe0htc\u00252FnIVFfms\u00252FIxTw\u00253D\u00253DTAG0");RegisterSodDep("sp.js", "sp.runtime.js");RegisterSodDep("sp.js", "sp.ui.dialog.js");RegisterSodDep("sp.js", "sp.res.resx");</script>
+<script type="text/javascript">RegisterSod("sp.init.js", "\u002f_layouts\u002f15\u002fsp.init.js?rev=clAHmeKFMzku\u00252BqTFs0HHUw\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("sp.ui.dialog.js", "\u002f_layouts\u002f15\u002fsp.ui.dialog.js?rev=HnfeuKjAJSpaMwixLLIEDA\u00253D\u00253DTAG0");RegisterSodDep("sp.ui.dialog.js", "sp.init.js");RegisterSodDep("sp.ui.dialog.js", "sp.res.resx");</script>
+<script type="text/javascript">RegisterSod("core.js", "\u002f_layouts\u002f15\u002fcore.js?rev=oYLuS7oM9VicA6Bp4aBmew\u00253D\u00253DTAG0");RegisterSodDep("core.js", "strings.js");</script>
+<script type="text/javascript">RegisterSod("menu.js", "\u002f_layouts\u002f15\u002fmenu.js?rev=f7Wm9Hx7NnwHn\u00252FjP\u00252FTQp7Q\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("mQuery.js", "\u002f_layouts\u002f15\u002fmquery.js?rev=TfhBhHoCfy1DPEh40\u00252Fp23g\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("callout.js", "\u002f_layouts\u002f15\u002fcallout.js?rev=MljUBny1CFG6spbWcM3lWw\u00253D\u00253DTAG0");RegisterSodDep("callout.js", "strings.js");RegisterSodDep("callout.js", "mQuery.js");RegisterSodDep("callout.js", "core.js");</script>
+<script type="text/javascript">RegisterSod("sp.core.js", "\u002f_layouts\u002f15\u002fsp.core.js?rev=Z44rHB8PffrQPbo6HZC6HQ\u00253D\u00253DTAG0");RegisterSodDep("sp.core.js", "strings.js");RegisterSodDep("sp.core.js", "sp.init.js");RegisterSodDep("sp.core.js", "core.js");</script>
+<script type="text/javascript">RegisterSod("clienttemplates.js", "\u002f_layouts\u002f15\u002fclienttemplates.js?rev=XGrin\u00252BBgSMZ73oisG97QgQ\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("sharing.js", "\u002f_layouts\u002f15\u002fsharing.js?rev=1z7Hb\u00252FJLJPX3Nt\u00252FzWYpfSw\u00253D\u00253DTAG0");RegisterSodDep("sharing.js", "strings.js");RegisterSodDep("sharing.js", "mQuery.js");RegisterSodDep("sharing.js", "clienttemplates.js");RegisterSodDep("sharing.js", "core.js");</script>
+<script type="text/javascript">RegisterSod("suitelinks.js", "\u002f_layouts\u002f15\u002fsuitelinks.js?rev=WaKCIoN7lbKxpgwcaXKJsQ\u00253D\u00253DTAG0");RegisterSodDep("suitelinks.js", "strings.js");RegisterSodDep("suitelinks.js", "core.js");</script>
+<script type="text/javascript">RegisterSod("userprofile", "\u002f_layouts\u002f15\u002fsp.userprofiles.js?rev=cx6U8sP\u00252ByP0OFLjk6ekyIg\u00253D\u00253DTAG0");RegisterSodDep("userprofile", "sp.runtime.js");</script>
+<script type="text/javascript">RegisterSod("followingcommon.js", "\u002f_layouts\u002f15\u002ffollowingcommon.js?rev=KM4oS914egSz2TslqiIzcQ\u00253D\u00253DTAG0");RegisterSodDep("followingcommon.js", "strings.js");RegisterSodDep("followingcommon.js", "sp.js");RegisterSodDep("followingcommon.js", "userprofile");RegisterSodDep("followingcommon.js", "core.js");RegisterSodDep("followingcommon.js", "mQuery.js");</script>
+<script type="text/javascript">RegisterSod("profilebrowserscriptres.resx", "\u002f_layouts\u002f15\u002f3082\u002fprofilebrowserscriptres.js?rev=Q0jeR3lY56raUGvs8iu7RA\u00253D\u00253DTAG0");</script>
+<script type="text/javascript">RegisterSod("sp.ui.mysitecommon.js", "\u002f_layouts\u002f15\u002fsp.ui.mysitecommon.js?rev=FrquuGzUNTjciGnstEuZ6w\u00253D\u00253DTAG0");RegisterSodDep("sp.ui.mysitecommon.js", "sp.init.js");RegisterSodDep("sp.ui.mysitecommon.js", "sp.runtime.js");RegisterSodDep("sp.ui.mysitecommon.js", "userprofile");RegisterSodDep("sp.ui.mysitecommon.js", "profilebrowserscriptres.resx");</script>
+<script type="text/javascript">RegisterSod("browserScript", "\u002f_layouts\u002f15\u002fnon_ie.js?rev=v3ymou3aP9sKV8xFuQ\u00252Bu5Q\u00253D\u00253DTAG0");RegisterSodDep("browserScript", "strings.js");</script>
+<script type="text/javascript">RegisterSod("inplview", "\u002f_layouts\u002f15\u002finplview.js?rev=NftH85thZrEjVQ9PCKWDew\u00253D\u00253DTAG0");RegisterSodDep("inplview", "strings.js");RegisterSodDep("inplview", "core.js");RegisterSodDep("inplview", "clienttemplates.js");RegisterSodDep("inplview", "sp.js");</script>
+<link type="text/xml" rel="alternate" href="/Inclusi%C3%B3n/_vti_bin/spsdisco.aspx" />
+        
+        
+        <link rel="canonical" href="https://www.cnbv.gob.mx:443/Inclusi%C3%B3n/Paginas/Bases-de-Datos.aspx" />
+        
+		
+<!-- APA GOB.MX 
+	
+
+	
+	-->
+	
+	<!-- APA GOB.MX 
+	
+	<link href="https://framework-gb.cdn.gob.mx/favicon.ico" rel="shortcut icon" /><link href="https://framework-gb.cdn.gob.mx/assets/styles/main.css" rel="stylesheet" />-->
+	
+	<!--[if lt IE 9]>
+	<link rel="stylesheet" type="text/css" href="/Style%20Library/css/estilo_IE.css" />
+	<![endif]-->		
+	
+	 
+	
+	
+	<script type="text/javascript" src="/Style%20Library/CNBV/js/jquery-1.10.2.min.js"></script>
+
+	<!-- APA GOB.MX  
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+	<script src="https://framework-gb.cdn.gob.mx/gobmx.js"></script>-->
+
+			 
+	<script type="text/javascript">//<![CDATA[
+        var g_pageLoadAnimationParams = { elementSlideIn : "sideNavBox", elementSlideInPhase2 : "contentBox" };
+        //]]></script>
+	<script type="text/javascript" src="/Style%20Library/cnbv/js/jquery.bpopup.min.js"></script>    
+	  
+	
+	
+	
+	 
+
+  <script type="text/javascript" src="https://framework-gb.cdn.gob.mx/assets/scripts/vendor/modernizr.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,400,300,600,700&amp;subset=latin" media="all" />
+  <script type="text/javascript" src="https://framework-gb.cdn.gob.mx/assets/scripts/vendor/pace.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+	<script src="https://framework-gb.cdn.gob.mx/gobmx.js"></script>
+	
+	<style type="text/css" dir="ltr">
+	 
+	  .navbar-fixed-topp{
+	  	  top:80px;
+}
+	 
+	</style>
+     
+  <link href="https://framework-gb.cdn.gob.mx/favicon.ico" rel="shortcut icon" /><link href="https://framework-gb.cdn.gob.mx/qa/assets/styles/main.css" rel="stylesheet" /></head>
+
+<body onload="javascript:if (typeof(_spBodyOnLoadWrapper) != 'undefined') _spBodyOnLoadWrapper();" onhashchange="if (typeof(_spBodyOnHashChange) != 'undefined') _spBodyOnHashChange();">
+
+<form method="post" action="./Bases-de-Datos.aspx" id="aspnetForm">
+<input type="hidden" name="_wpcmWpid" id="_wpcmWpid" value="" />
+<input type="hidden" name="wpcmVal" id="wpcmVal" value="" />
+<input type="hidden" name="MSOWebPartPage_PostbackSource" id="MSOWebPartPage_PostbackSource" value="" />
+<input type="hidden" name="MSOTlPn_SelectedWpId" id="MSOTlPn_SelectedWpId" value="" />
+<input type="hidden" name="MSOTlPn_View" id="MSOTlPn_View" value="0" />
+<input type="hidden" name="MSOTlPn_ShowSettings" id="MSOTlPn_ShowSettings" value="False" />
+<input type="hidden" name="MSOGallery_SelectedLibrary" id="MSOGallery_SelectedLibrary" value="" />
+<input type="hidden" name="MSOGallery_FilterString" id="MSOGallery_FilterString" value="" />
+<input type="hidden" name="MSOTlPn_Button" id="MSOTlPn_Button" value="none" />
+<input type="hidden" name="__REQUESTDIGEST" id="__REQUESTDIGEST" value="noDigest" />
+<input type="hidden" name="MSOSPWebPartManager_DisplayModeName" id="MSOSPWebPartManager_DisplayModeName" value="Browse" />
+<input type="hidden" name="MSOSPWebPartManager_ExitingDesignMode" id="MSOSPWebPartManager_ExitingDesignMode" value="false" />
+<input type="hidden" name="MSOWebPartPage_Shared" id="MSOWebPartPage_Shared" value="" />
+<input type="hidden" name="MSOLayout_LayoutChanges" id="MSOLayout_LayoutChanges" value="" />
+<input type="hidden" name="MSOLayout_InDesignMode" id="MSOLayout_InDesignMode" value="" />
+<input type="hidden" name="_wpSelected" id="_wpSelected" value="" />
+<input type="hidden" name="_wzSelected" id="_wzSelected" value="" />
+<input type="hidden" name="MSOSPWebPartManager_OldDisplayModeName" id="MSOSPWebPartManager_OldDisplayModeName" value="Browse" />
+<input type="hidden" name="MSOSPWebPartManager_StartWebPartEditingName" id="MSOSPWebPartManager_StartWebPartEditingName" value="false" />
+<input type="hidden" name="MSOSPWebPartManager_EndWebPartEditing" id="MSOSPWebPartManager_EndWebPartEditing" value="false" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUBMA9kFgJmD2QWAgIBD2QWBAIBD2QWBAIQD2QWAmYPZBYCAgEPFgIeE1ByZXZpb3VzQ29udHJvbE1vZGULKYgBTWljcm9zb2Z0LlNoYXJlUG9pbnQuV2ViQ29udHJvbHMuU1BDb250cm9sTW9kZSwgTWljcm9zb2Z0LlNoYXJlUG9pbnQsIFZlcnNpb249MTYuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49NzFlOWJjZTExMWU5NDI5YwFkAhsPZBYCAgMPZBYCZg9kFgJmDzwrAAYAZAIDD2QWBAIHD2QWAgUmZ19mYWE5ZGIzOF9lN2JlXzRmOGFfODY1NV9kYzlkOWJmN2NmOWQPZBYCZg9kFgJmDxYCHglpbm5lcmh0bWwFIcOabHRpbWEgbW9kaWZpY2FjacOzbjogMTUvMDMvMjAxNmQCDQ9kFgQCAQ9kFgICAg9kFgICAQ9kFgICAw8WAh4HVmlzaWJsZWgWAmYPZBYEAgMPZBYGAgEPFgIfAmhkAgMPFgIfAmhkAgUPFgIfAmhkAgQPDxYCHglBY2Nlc3NLZXkFAS9kZAIJD2QWAgICD2QWBAIFDxYCHwALKwQBZAIJDxYCHwALKwQBZGR3GbKPoLfVnIf7YbuaoBznvt5wXqec7LY1pCWIxDAZ8w==" />
+
+
+<script type="text/javascript">
+//<![CDATA[
+var MSOWebPartPageFormName = 'aspnetForm';
+var g_presenceEnabled = true;
+var g_wsaEnabled = false;
+
+var g_correlationId = '0d2c4ca2-2b59-d0c0-d6e8-ae00b9efb107';
+var g_wsaQoSEnabled = false;
+var g_wsaQoSDataPoints = [];
+var g_wsaRUMEnabled = false;
+var g_wsaLCID = 3082;
+var g_wsaListTemplateId = 850;
+var g_wsaSiteTemplateId = 'BLANKINTERNET#2';
+var _fV4UI=true;var _spPageContextInfo = {webServerRelativeUrl: "\u002fInclusi\u00F3n", webAbsoluteUrl: "https:\u002f\u002fwww.cnbv.gob.mx\u002fInclusi\u00F3n", siteAbsoluteUrl: "https:\u002f\u002fwww.cnbv.gob.mx", serverRequestPath: "\u002fInclusi\u00F3n\u002fPaginas\u002fBases-de-Datos.aspx", layoutsUrl: "_layouts\u002f15", webTitle: "Inclusi\u00F3n Financiera", webTemplate: "53", tenantAppVersion: "0", isAppWeb: false, Has2019Era: true, webLogoUrl: "_layouts\u002f15\u002fimages\u002fsiteicon.png", webLanguage: 3082, currentLanguage: 3082, currentUICultureName: "es-ES", currentCultureName: "es-MX", clientServerTimeDelta: new Date("2026-11-06T11:17:31.2174237Z") - new Date(), updateFormDigestPageLoaded: new Date("2026-11-06T11:17:31.2174237Z"), siteClientTag: "780$$16.0.5565.1001", crossDomainPhotosEnabled:false, webUIVersion:15, webPermMasks:{High:16,Low:196673},pageListId:"{dd6b2a7d-cf46-4431-911c-92550e236775}",pageItemId:12, pagePersonalizationScope:1, alertsEnabled:true, customMarkupInCalculatedFieldDisabled: true, siteServerRelativeUrl: "\u002f", allowSilverlightPrompt:'True', isSiteAdmin: false};document.onreadystatechange=fnRemoveAllStatus; function fnRemoveAllStatus(){removeAllStatus(true)};Flighting.ExpFeatures = [480215056,[dato personal retirado],[dato personal retirado],302071836,3212816,69472768,4194310,-[dato personal retirado],268502022,-872284160,1049232,-[dato personal retirado],65536,65536,2097472,917504,-[dato personal retirado],[dato personal retirado],67108882,0,0,-[dato personal retirado],2097152,0,0,32768,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,32768]; (function()
+{
+    if(typeof(window.SP) == "undefined") window.SP = {};
+    if(typeof(window.SP.YammerSwitch) == "undefined") window.SP.YammerSwitch = {};
+
+    var ysObj = window.SP.YammerSwitch;
+    ysObj.IsEnabled = false;
+    ysObj.TargetYammerHostName = "www.yammer.com";
+} )(); var _spWebPartComponents = new Object();//]]>
+</script>
+
+<script src="/_layouts/15/blank.js?rev=xLMlyjalEDldDyf8i1bPEg%3D%3DTAG0" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+(function(){
+
+        if (typeof(_spBodyOnLoadFunctions) === 'undefined' || _spBodyOnLoadFunctions === null) {
+            return;
+        }
+        _spBodyOnLoadFunctions.push(function() {
+            SP.SOD.executeFunc('core.js', 'FollowingDocument', function() { FollowingDocument(); });
+        });
+    })();(function(){
+
+        if (typeof(_spBodyOnLoadFunctions) === 'undefined' || _spBodyOnLoadFunctions === null) {
+            return;
+        }
+        _spBodyOnLoadFunctions.push(function() {
+            SP.SOD.executeFunc('core.js', 'FollowingCallout', function() { FollowingCallout(); });
+        });
+    })();if (typeof(DeferWebFormInitCallback) == 'function') DeferWebFormInitCallback();//]]>
+</script>
+
+<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="BAB98CB3" />
+        
+        <noscript><div class='noindex'>Puede estar intentando tener acceso a este sitio desde un explorador protegido en el servidor. Habilite los scripts y vuelva a cargar la página.</div></noscript>
+        
+        
+        
+        <span id="DeltaDelegateControls">
+        
+        
+        </span>
+        <div id="authWrapper" class=""><div class="ms-belltown-anonShow"><div id="ms-designer-ribbon"><div>
+	
+	<div id="s4-ribbonrow" style="visibility:hidden;display:none"></div>
+
+</div>
+
+</div><span>
+		
+	
+			
+			
+                
+<a id="ctl00_ctl64_ExplicitLogin" class="ms-signInLink" href="https://www.cnbv.gob.mx/Inclusi%c3%b3n/_layouts/15/Authenticate.aspx?Source=%2FInclusi%C3%B3n%2FPaginas%2FBases%2Dde%2DDatos%2Easpx" style="display:inline-block;">Inicio de sesión</a>
+
+            </span></div><div id="s4-workspace"><div id="s4-bodyContainer"><div class="ms-belltown-anonspacer"></div><div id="ms-belltown-table" class="ms-table"><div class="ms-tableRow"><div class="ms-tableCell"><!-- APA gob.mx 
+            <div class="contentwrapper">
+            <div class="ms-table ms-fullWidth"> --><div class="container"><div class="row"><!-- APA gob.mx 
+
+            <div class="ms-tableRow">
+            <div class="ms-tableCell ms-verticalAlignTop">
+            <div id="sideNavBox" class="ms-dialogHidden ms-forceWrap ms-noList">
+            --><div class=""><div class=""><div id="sideNavBox" class=""><a id="startNavigation" name="startNavigation" tabIndex="-1"></a></div></div><!-- APA gob.mx 
+ <div id="contentBox" class="ms-pub-contentLayout" aria-live="polite" aria-relevant="all"> -->
+ <div id="contentBox" class="" aria-live="polite" aria-relevant="all"><a id="mainContent" name="mainContent" tabindex="-1"></a><div id="encabezado"><!-- Barra de Herramientas --><div id="barra_herramientas"><!-- Menú de Herramientas --></div><!-- Fin de la Barra de Herramientas --><!-- Cuerpo del encabezado --><div id="firma_busqueda" style="display:none"><div id="sector"><img alt="Firma Institucional cabeza de sector" src="/Style%20Library/CNBV/imagenes/SHCP-PORTAL.png" /> </div><div id="logo"><a href="/portal/CNBV" title="Inicio"><img alt="Firma Institucional" src="/Style%20Library/CNBV/imagenes/CNBV-PORTAL.png" /> </a></div><!-- Buscador --><div id="buscador" style="display:none"><p><a href="/Paginas/Directorio.aspx" tabindex="3" accesskey="1">DIRECTORIO |</a> <a href="/Paginas/Página-INFO.aspx" tabindex="4" accesskey="2">CONTACTO |</a> <a href="/en" tabindex="8" accesskey="8">ENGLISH</a> </p><div id="searchbox"><div id="gobmx-searchbox-container-cnbv"><script>
+  (function() {
+    var cx = '002640056813620808823:fstz_--dr70';
+    var gcse = document.createElement('script');
+    gcse.type = 'text/javascript';
+    gcse.async = true;
+    gcse.src = (document.location.protocol == 'https:' ? 'https:' : 'http:') +
+        '//www.google.com/cse/cse.js?cx=' + cx;
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(gcse, s);
+  })();
+</script><gcse:search></gcse:search></div></div><!-- xxxxx--></div><!-- Fin del Buscador --></div><!-- Fin del Cuerpo del encabezado -->
+<!-- Menu Principal -->
+
+<nav class="navbar navbar-inverse navbar-fixed-top" role="navigation"><div class="container"><div class="navbar-header"><button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbarMainCollapse"><span class="sr-only">Interruptor de Navegación</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button><a class="navbar-brand" href="https://www.gob.mx/"><img src="https://framework-gb.cdn.gob.mx/landing/img/logoheader.png" width="128" height="48" alt="Página de inicio, Gobierno de México"></a></div><div class="collapse navbar-collapse" id="navbarMainCollapse"><ul class="nav navbar-nav navbar-right"><li><a href="https://www.gob.mx/tramites">Trámites</a></li><li><a href="https://www.gob.mx/gobierno">Gobierno</a></li><li><a href="https://www.gob.mx/busqueda"><span class="sr-only">Búsqueda</span><i class="icon-search"></i></a></li></ul></div></div></nav>
+<!-- APA gob.mx  -->
+<div id="dvMenu" style="display:none">
+<nav class="navbar navbar-inverse sub-navbar navbar-fixed-mide" role ="navigation">
+
+<div class="container">
+	<div class="collapse navbar-collapse"   id="subenlaces"><ul class="nav navbar-nav navbar-right"><li><a  href="/CNBV/Paginas/default.aspx" class="">CNBV</a><ul class="dropdown-menu"></ul></li><li><a  href="/Paginas/Informacion-Estadistica.aspx" class="class_estadistica"> INFORMACIÓN<br />ESTADÍSTICA</a></li><li><a  href="/Paginas/PADRÓN-DE-ENTIDADES-SUPERVISADAS.aspx" class="class_padron">PADRÓN DE ENTIDADES<br />SUPERVISADAS</a></li><li><a  href="/Paginas/NORMATIVIDAD.aspx" class="">Normatividad</a></li><li class="dropdown" ><a  href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"> SECTORES<br />SUPERVISADOS<span class="caret"></span></a><ul class="dropdown-menu"><li ><a href="/SECTORES-SUPERVISADOS/BANCA-MULTIPLE/Paginas/default.aspx">BANCA MÚLTIPLE</a></li><li ><a href="/SECTORES-SUPERVISADOS/BURSÁTIL/Paginas/default.aspx">BURSÁTIL</a></li><li ><a href="/SECTORES-SUPERVISADOS/SOCIEDADES-DE-INVERSION/Paginas/default.aspx">FONDOS DE INVERSIÓN</a></li><li ><a href="/SECTORES-SUPERVISADOS/ASESORES_EN_INVERSIONES/Paginas/default.aspx">ASESORES EN INVERSIONES</a></li><li ><a href="/SECTORES-SUPERVISADOS/BANCA-DE-DESARROLLO/Paginas/default.aspx">BANCA DE DESARROLLO Y ENTIDADES DE FOMENTO</a></li><li ><a href="/SECTORES-SUPERVISADOS/SECTOR-POPULAR/Paginas/default.aspx">SECTOR POPULAR</a></li><li ><a href="/SECTORES-SUPERVISADOS/UNIONES-DE-CREDITO/Paginas/default.aspx">UNIONES DE CRÉDITO</a></li><li ><a href="/SECTORES-SUPERVISADOS/PARTICIPANTES_EN_REDES_DE_MEDIOS_DE_DISPOSICIÓN/Paginas/default.aspx">PARTICIPANTES EN REDES DE MEDIOS DE DISPOSICIÓN</a></li><li ><a href="/SECTORES-SUPERVISADOS/OTROS-SUPERVISADOS/Paginas/default.aspx">OTROS SUPERVISADOS</a></li><li ><a href="/SECTORES-SUPERVISADOS/Fintech/Paginas/default.aspx">Instituciones de Tecnología Financiera</a></li></ul></li><li><a  href="/PRENSA/Paginas/default.aspx" class="">PRENSA</a><ul class="dropdown-menu"></ul></li><li><a  href="/TRANSPARENCIA/Paginas/Transparencia.aspx" class="">TRANSPARENCIA</a><ul class="dropdown-menu"></ul></li><li><a  href="/Fintech/Paginas/default.aspx" class="">Fintech</a><ul class="dropdown-menu"></ul></li><li><a  href="/ProteccionDatos/Paginas/default.aspx" class="">Protección de Datos Personales</a><ul class="dropdown-menu"></ul></li><li><a  href="/Paginas/PortafolioDeInformacion.aspx" class="">Portafolio de Información</a></li><li><a  href="/Paginas/PortafolioDeInformacionDev.aspx" class="">Portafolio de información</a></li><li><a  href="/Paginas/SITI-PLD.aspx" class="">SITI PLD</a></li><li><a  href="/Paginas/SITI-PLD-QA.aspx" class="">SITI PLD QA</a></li><li><a  href="/Paginas/Mantenimiento.aspx" class="">Mantenimiento</a></li><li><a  href="/Paginas/Prueba.aspx" class="">Prueba Normatividad</a></li><li><a  href="/Paginas/Contacto-Foro-de-Ciberseguridad.aspx" class="">Contacto Foro de Ciberseguridad</a></li><li><a  href="/Paginas/Conta.aspx" class="">Conta</a></li><li><a  href="/Paginas/Contacto_copy(1).aspx" class="">Contacto</a></li><li><a  href="/Paginas/encuesta.aspx" class="">encuesta</a></li><li><a  href="/Paginas/Test.aspx" class="">Test</a></li><li ><a href="/Paginas/PortafolioDeInformacionNew.aspx"  class="">Portafolio de Información</a></li></ul></div>
+</div>
+</nav>
+</div>
+
+<!-- Fin del Menu Principal -->
+
+</div>
+
+<div class="page">
+<div class="container">
+
+<div id="DeltaPlaceHolderMain">
+	
+
+													
+											
+							
+												
+                                            
+	<!-- Inicio gob.mx -->
+	<script type='text/javascript'>
+		$gmx(document).ready(function() {
+			//$("a").addClass("test");	
+			  document.getElementById("aPageTitle").href = document.URL;
+		    document.getElementById("aPageTitle").innerHTML = document.title;
+		
+		});
+	</script> 
+	<!-- Fin gob.mx -->
+
+	<div id="cuerpo_interna">
+		<!--Renglón tipo 2-->
+		<div class="container">
+			<!-- APA gob.mx 
+			<ul class="breadcrumb"><li><a href="#"><i class="icon icon-home"></i></a></li><li><a href="/Paginas/default.aspx">Portal Internet</a></li><li><a href="/Inclusión/Paginas/default.aspx">Inclusión Financiera</a></li><li class="active"><a href="/Inclusión/Paginas/Bases-de-Datos.aspx">Bases de Datos de Inclusión Financiera</a></li></ul>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        //APA gob.mx  breadcrumbs
+        var limitWidth = $('.breadcrumb').width();
+        var totalWidth = 0;
+        var breadcrumLi;
+        //APA gob.mx  breadcrumbs
+        $('.breadcrumb li').each(function () {
+            breadcrumLi = $(this);
+            totalWidth += parseInt(breadcrumLi.width());
+        });
+
+        if (totalWidth > (limitWidth - 6)) {
+            breadcrumLi.css("padding-top", "20px");
+        }
+    });
+</script>
+
+
+-->
+			
+	<ul class="breadcrumb">
+		<li><a href="http://www.gob.mx">
+				<i class="icon icon-home"></i>
+			</a>
+		</li>
+		<li>
+			<a href="http://www.gob.mx/cnbv">CNBV</a>
+		</li>
+		<li class="active">
+			<!--<a href="http://cd21fisp1:20501/Paginas/NORMATIVIDAD.aspx">Normatividad</a>-->
+			<a id="aPageTitle"></a>
+		</li>
+	</ul>
+	
+			
+			<div class="cuadro fondo_columna K" style="display:none">
+<!-- APA gob.mx 			
+	<div class="docs-nav"><h4>Portal Internet</h4><ul class="docs-nav"><li class="btn-default  btn-xs"><a href="/CNBV/Paginas/default.aspx">CNBV</a></li><li class="btn-default  btn-xs"><a href="/Paginas/Informacion-Estadistica.aspx">Información Estadística</a></li><li class="btn-default  btn-xs"><a href="/Paginas/PADRÓN-DE-ENTIDADES-SUPERVISADAS.aspx">Padrón de Entidades Supervisadas</a></li><li class="btn-default  btn-xs"><a href="/Paginas/NORMATIVIDAD.aspx">Normatividad</a></li><li class="btn-default  btn-xs"><a href="/SECTORES-SUPERVISADOS/Paginas/default.aspx">SECTORES SUPERVISADOS</a></li><li class="btn-default  btn-xs"><a href="/PRENSA/Paginas/default.aspx">PRENSA</a></li><li class="btn-default  btn-xs"><a href="/TRANSPARENCIA/Paginas/Transparencia.aspx">TRANSPARENCIA</a></li><li class="btn-default  btn-xs"><a href="/Fintech/Paginas/default.aspx">Fintech</a></li><li class="btn-default  btn-xs"><a href="/ProteccionDatos/Paginas/default.aspx">Protección de Datos Personales</a></li><li class="btn-default  btn-xs"><a href="/Paginas/PortafolioDeInformacion.aspx">Portafolio de Información</a></li><li class="btn-default  btn-xs"><a href="/Paginas/PortafolioDeInformacionDev.aspx">Portafolio de información</a></li><li class="btn-default  btn-xs"><a href="/Paginas/SITI-PLD.aspx">SITI PLD</a></li><li class="btn-default  btn-xs"><a href="/Paginas/SITI-PLD-QA.aspx">SITI PLD QA</a></li><li class="btn-default  btn-xs"><a href="/Paginas/Mantenimiento.aspx">Mantenimiento</a></li><li class="btn-default  btn-xs"><a href="/Paginas/Prueba.aspx">Prueba Normatividad</a></li><li class="btn-default  btn-xs"><a href="/Paginas/Contacto-Foro-de-Ciberseguridad.aspx">Contacto Foro de Ciberseguridad</a></li><li class="btn-default  btn-xs"><a href="/Paginas/Conta.aspx">Conta</a></li><li class="btn-default  btn-xs"><a href="/Paginas/Contacto_copy(1).aspx">Contacto</a></li><li class="btn-default  btn-xs"><a href="/Paginas/encuesta.aspx">encuesta</a></li><li class="btn-default  btn-xs"><a href="/Paginas/Test.aspx">Test</a></li><li class="btn-default  btn-xs"><a href="/Paginas/PortafolioDeInformacionNew.aspx">Portafolio de Información</a></li></ul></div>
+	-->	
+
+			</div>
+			<!--<div class="cuadro B margen_izquierdo">-->
+			<div class="">
+				<!--	
+				<div class="addthis_toolbox addthis_default_style herramientas_del_usuario">
+					<a href="http://www.addthis.com/bookmark.php?v=20" onmouseover="return addthis_open (this, '', '[URL]', '[TITLE]')" onmouseout="addthis_close()" onclick="return addthis_sendto()">
+						<img width="125" height="16" src="http://s7.addthis.com/static/btn/lg-share-es.gif" alt="Compartir" style="border: 0pt none;" />
+					</a>
+				</div>
+				-->
+				
+				<h2>
+				Bases de Datos de Inclusión Financiera
+				</h2>
+				
+				
+				<div id="ctl00_PlaceHolderMain_ctl03_label" style='display:none'>Contenido de la página</div><div id="ctl00_PlaceHolderMain_ctl03__ControlWrapper_RichHtmlField" class="ms-rtestate-field" style="display:inline" aria-labelledby="ctl00_PlaceHolderMain_ctl03_label"><p>​​​​​​​&#160;</p><p>La Dirección General para el Acceso a Servicios Financieros pone a disposición del público las Bases de Datos de Inclusión Financiera con estadísticas sobre el acceso y uso de los servicios financieros, con base en la información reportada por las entidades sujetas a la supervisión y regulación de la CNBV, a través de los Reportes Regulatorios. </p><p>Las Bases de Datos de Inclusión Financiera presentan información estadística a nivel nacional y por entidad federativa, tanto del sector Bancario como del sector de Ahorro y Crédito Popular, presentando indicadores de&#58;</p><ul><li><h4>Canales de acceso</h4></li><ul><li><h4>Sucursales</h4></li><li><h4>Corresponsales bancarios</h4></li><li><h4>Cajeros automáticos</h4></li><li><h4>Terminales punto de venta (TPV)</h4></li><li><h4>Contratos de Banca Móvil</h4></li></ul><li><h4>Productos de captación</h4></li><li><h4>Productos de crédito</h4></li></ul><h4>&#160;</h4><div class="ms-rtestate-read ms-rte-wpbox"><div class="ms-rtestate-notify  ms-rtestate-read e371be5b-5f1e-43e7-84ba-77e01087fb95" id="div_e371be5b-5f1e-43e7-84ba-77e01087fb95" unselectable="on"><div id="MSOZoneCell_WebPartctl00_ctl58_g_e371be5b_5f1e_43e7_84ba_77e01087fb95" class="s4-wpcell-plain ms-webpartzone-cell ms-webpart-cell-vertical ms-fullWidth ">
+		<div class="ms-webpart-chrome ms-webpart-chrome-vertical ms-webpart-chrome-fullWidth ">
+	<div WebPartID="0693aebc-bd69-45c0-983e-f1bd40251003" WebPartID2="e371be5b-5f1e-43e7-84ba-77e01087fb95" HasPers="false" id="WebPartctl00_ctl58_g_e371be5b_5f1e_43e7_84ba_77e01087fb95" width="100%" class="ms-WPBody noindex " allowRemove="false" allowDelete="false" allowExport="false" style="" ><div id="ctl00_ctl58_g_e371be5b_5f1e_43e7_84ba_77e01087fb95">
+		
+
+<script type="text/javascript">
+  if (typeof jQuery === 'undefined') {
+      document.write('<script src="../../../../_layouts/15/Cnbv.Webpart.ListView/jquery-1.8.2.min.js" type="text/javascript"><\/script>');
+  }
+</script>
+<script src="../../../../_layouts/15/Cnbv.Webpart.ListView/jquery.dataTables.min.js" type="text/javascript"></script>
+<link href="../../../../_layouts/15/Cnbv.Webpart.ListView/datatables/css/jquery.dataTables.css" rel="Stylesheet" />
+
+<div id="ctl00_ctl58_g_e371be5b_5f1e_43e7_84ba_77e01087fb95_ctl00_listviewContainer">
+  <table></table><span style="display:none;visibility:hidden">aqui no va nada</span>
+</div>
+
+<script type="text/javascript">
+  ;(function ($) {
+    "use strict";
+
+    $.fn.DataTable.ext.oSort['date-pre'] = function(e){
+      if (!e) return Date.parse('01/01/1970 00:00:00');
+      return new Date(e.replace(/(\d{2})\/(\d{2})\/(\d{4})/, "$2/$1/$3"))
+    };
+
+    var jsonData = [["2026","Marzo","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202603.xlsx"],["2026","Marzo","/_layouts/images/icpdf.png","/Inclusión/BasesDeDatos/ReporteTrimestralBDIF_202603.pdf"],["2026","Marzo","/_layouts/images/icpdf.png","/Inclusión/BasesDeDatos/Mapas_Infraestructura_202603.pdf"],["2025","Diciembre","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202512.xlsx"],["2025","Diciembre","/_layouts/images/icpdf.png","/Inclusión/BasesDeDatos/ReporteTrimestralBDIF_202512.pdf"],["2025","Diciembre","/_layouts/images/icpdf.png","/Inclusión/BasesDeDatos/Mapas_Infraestructura_202512.pdf"],["2025","Septiembre","/_layouts/images/icpdf.png","/Inclusión/BasesDeDatos/ReporteTrimestralBDIF_202509.pdf"],["2025","Septiembre","/_layouts/images/icpdf.png","/Inclusión/BasesDeDatos/Mapas_Infraestructura_202509.pdf"],["2025","Septiembre","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202509.xlsx"],["2025","Junio","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202506.xlsx"],["2025","Junio","/_layouts/images/icpdf.png","/Inclusión/BasesDeDatos/ReporteTrimestralBDIF_202506.pdf"],["2025","Junio","/_layouts/images/icpdf.png","/Inclusión/BasesDeDatos/Mapas_Infraestructura_202506.pdf"],["2025","Marzo","/_layouts/images/icpdf.png","/Inclusión/BasesDeDatos/Mapas_Infraestructura_202503.pdf"],["2025","Marzo","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202503.xlsx"],["2025","Marzo","/_layouts/images/icpdf.png","/Inclusión/BasesDeDatos/ReporteTrimestralBDIF_202503.pdf"],["2024","Diciembre","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202412.xlsx"],["2024","Septiembre","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202409.xlsx"],["2024","Junio","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202406.xlsx"],["2024","Marzo","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202403.xlsx"],["2023","Diciembre","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202312.xlsx"],["2023","Septiembre","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202309.xlsx"],["2023","Junio","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202306.xlsx"],["2023","Marzo","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202303.xlsx"],["2022","Diciembre","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202212.xlsx"],["2022","Septiembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202209.xlsm"],["2022","Junio","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202206.xlsm"],["2022","Marzo","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202203.xlsm"],["2021","Diciembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202112.xlsm"],["2021","Septiembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202109.xlsm"],["2021","Junio","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202106.xlsm"],["2021","Marzo","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202103.xlsm"],["2020","Diciembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202012.xlsm"],["2020","Septiembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202009.xlsm"],["2020","Junio","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202006.xlsm"],["2020","Marzo","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202003.xlsm"],["2019","Diciembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201912.xlsm"],["2019","Septiembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201909.xlsm"],["2019","Junio","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201906.xlsm"],["2019","Marzo","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201903.xlsm"],["2018","Diciembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201812.xlsm"],["2018","Septiembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201809.xlsm"],["2018","Junio","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201806.xlsm"],["2018","Marzo","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201803.xlsm"],["2017","Diciembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201712.xlsm"],["2017","Septiembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201709.xlsm"],["2017","Junio","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201706.xlsm"],["2017","Marzo","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201703.xlsm"],["2016","Diciembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201612.xlsm"],["2016","Septiembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201609.xlsm"],["2016","Junio","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201606.xlsm"],["2016","Marzo","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201603.xlsm"],["2015","Diciembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201512.xlsm"],["2015","Septiembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201509.xlsm"],["2015","Junio","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201506.xlsm"],["2015","Marzo","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201503.xlsx"],["2014","Diciembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201412.xlsm"],["2014","Septiembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201409.xlsm"],["2014","Junio","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201406.xlsm"],["2014","Marzo","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201403.xlsm"],["2013","Diciembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201312.xlsm"],["2013","Septiembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201309.xlsm"],["2013","Junio","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201306.xlsm"],["2013","Marzo","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201303.xlsm"],["2012","Diciembre","/_layouts/images/icxlsm.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201212.xlsm"],["2012","Septiembre","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201209.xlsx"],["2012","Junio","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201206.xlsx"],["2012","Marzo","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201203.xlsx"],["2011","Diciembre","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201112.xlsx"],["2011","Septiembre","/_layouts/images/icxls.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201109.xls"],["2011","Junio","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201106.xlsx"],["2011","Marzo","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201103.xlsx"],["2010","Diciembre","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201012.xlsx"],["2010","Septiembre","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201009.xlsx"],["2010","Junio","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201006.xlsx"],["2010","Marzo","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_201003.xlsx"],["2009","Diciembre","/_layouts/images/icxlsx.png","/Inclusión/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_200912.xlsx"]];
+    var columns = ["Año","Mes","DocIcon","Descargar"];
+    var widths = '';
+    var orders = '';
+
+    var columnsObj = $.map(columns, function (eachCol) {
+      return { sTitle: eachCol };
+    });
+
+    var columnsDefinition = [];
+
+    var downloadIdx = $.inArray('Descargar', columns);
+    if (downloadIdx !== -1) {
+      var iconIdx = $.inArray('DocIcon', columns);
+      columnsDefinition = columnsDefinition.concat([
+        {
+          mRender: function (data, type, row) {
+              return '<a target="_blank" href="' + data + '"><img src="' + row[iconIdx] + '"/></a>';
+          },
+          sClass: 'center',
+          aTargets: [downloadIdx]
+        }, {
+          bVisible : false,
+          aTargets: [iconIdx]
+        }
+      ]);
+    }
+
+    if (widths) {
+      var widthDefinitions = $.map(widths.split('|'), function (ea) {
+        var vals = ea.split('@');
+        var idx = $.inArray(vals[0], columns);
+
+        if (idx !== -1) {
+          return { aTargets: [idx], sWidth: vals[1] };
+        }
+      });
+      columnsDefinition = columnsDefinition.concat(widthDefinitions);
+    }
+
+    var orderDefinition = [];
+
+    if (orders) {
+      var ordersMap = $.map(orders.split('|'), function (eachOrder) {
+        var values = eachOrder.split('@');
+        var index = $.inArray(values[0], columns);
+
+        if (index !== -1) {
+          return [ [index, values[1]] ];
+        }
+      });
+      orderDefinition = orderDefinition.concat(ordersMap);
+    }
+
+    $('#ctl00_ctl58_g_e371be5b_5f1e_43e7_84ba_77e01087fb95_ctl00_listviewContainer table').dataTable({
+      aaSorting: orderDefinition,
+      aaData: jsonData,
+      aoColumns: columnsObj,
+      aoColumnDefs: columnsDefinition,
+      
+      aLengthMenu: [1, 5, 10, 25, 50, 100],
+      iDisplayLength: 10,
+
+      oLanguage: {
+        sInfoThousands: ',',
+        sProcessing: 'Procesando...',
+        sLengthMenu: 'Mostrar _MENU_ registros',
+        sZeroRecords: 'No se encontraron resultados',
+        sInfo: 'Mostrando desde _START_ hasta _END_ de _TOTAL_ registros',
+        sInfoEmpty: 'Mostrando desde 0 hasta 0 de 0 registros',
+        sInfoFiltered: '(filtrado de _MAX_ registros en total)',
+        sInfoPostFix: '',
+        sSearch: 'Buscar:',
+        sUrl: '',
+        oPaginate: {
+          sFirst: 'Primero',
+          sPrevious: 'Anterior',
+          sNext: 'Siguiente',
+          sLast: 'Último'
+        },
+        oAria: {
+          sSortAscending: 'Ascendiente',
+          sSortDescending: 'Descendiente'
+        }
+      }
+    });
+  })(jQuery);
+</script>
+
+	</div><div class="ms-clear"></div></div>
+</div>
+	</div></div><div id="vid_e371be5b-5f1e-43e7-84ba-77e01087fb95" unselectable="on" style="display&#58;none;"></div></div><p style="margin-right&#58;0px;">*&#160;&#160; La información se reporta trimestralmente.<br>** En el cuarto trimestre del año se incluye información de seguros, ahorro para el retiro y protección al consumidor, con información de las instituciones que conforman al Consejo Nacional de Inclusión Financiera.​</p><p><br>&#160;&#160;</p><div class="ms-rtestate-read ms-rte-wpbox"><div class="ms-rtestate-notify  ms-rtestate-read faa9db38-e7be-4f8a-8655-dc9d9bf7cf9d" id="div_faa9db38-e7be-4f8a-8655-dc9d9bf7cf9d" unselectable="on"><div id="MSOZoneCell_WebPartctl00_ctl58_g_faa9db38_e7be_4f8a_8655_dc9d9bf7cf9d" class="s4-wpcell-plain ms-webpartzone-cell ms-webpart-cell-vertical ms-fullWidth ">
+		<div class="ms-webpart-chrome ms-webpart-chrome-vertical ms-webpart-chrome-fullWidth ">
+	<div WebPartID="4dbafd53-09be-48e6-b8a9-db57548e4d0d" WebPartID2="faa9db38-e7be-4f8a-8655-dc9d9bf7cf9d" HasPers="false" id="WebPartctl00_ctl58_g_faa9db38_e7be_4f8a_8655_dc9d9bf7cf9d" width="100%" class="ms-WPBody noindex " allowRemove="false" allowDelete="false" allowExport="false" style="" ><div id="ctl00_ctl58_g_faa9db38_e7be_4f8a_8655_dc9d9bf7cf9d">
+		<div id="ctl00_ctl58_g_faa9db38_e7be_4f8a_8655_dc9d9bf7cf9d_ctl00_WPFechaCreacion">Última modificación: 15/03/2016</div>
+
+	</div><div class="ms-clear"></div></div>
+</div>
+	</div></div><div id="vid_faa9db38-e7be-4f8a-8655-dc9d9bf7cf9d" unselectable="on" style="display&#58;none;"></div></div><p>​​<br></p></div>
+			</div>
+			
+			
+		</div>
+		<!-- fin Renglón tipo 2-->
+	</div>
+<div style='display:none' id='hidZone'><div class="ms-webpart-zone ms-fullWidth">
+		<div id="MSOZoneCell_WebPartctl00_ctl58_g_e371be5b_5f1e_43e7_84ba_77e01087fb95" class="s4-wpcell-plain ms-webpartzone-cell ms-webpart-cell-vertical ms-fullWidth ">
+			<div class="ms-PartSpacingVertical"></div>
+		</div><div id="MSOZoneCell_WebPartctl00_ctl58_g_faa9db38_e7be_4f8a_8655_dc9d9bf7cf9d" class="s4-wpcell-plain ms-webpartzone-cell ms-webpart-cell-vertical ms-fullWidth ">
+
+		</div>
+	</div></div>
+                                            
+</div>
+                                            </div>
+</div>
+
+                                            
+                                            <div class="Footer" style="display:none">
+                                            	<div class="menu_footer" style="display:none">
+                                            		<ul>
+                                            			<li><a href="/Paginas/avisos.aspx">AVISOS&nbsp;&nbsp;</a> </li>
+                                            			<li><a href="/Paginas/Politicas-de-Privacidad.aspx">POLÍTICAS DE PRIVACIDAD&nbsp;&nbsp;</a> </li>
+                                            			<li class="ultima"><a href="/Paginas/Sitios-de-Interes.aspx">SITIOS DE INTERÉS</a> </li>
+                                            		</ul>
+                                            	</div>
+                                            <div style="clear: both; width: 100%; border-top: 1px solid #dedede; margin-bottom: 1px;">
+                                            </div>
+                                            <div style="clear:both; display: table; margin-bottom: 1em; margin-right: auto; margin-left: auto; max-width: 1492px;padding-left: 1.5%" class="ms-alignCenter">
+                                            	<div style="float: left; border-top: 1px solid #dedede; border-bottom: 1px solid #dedede; width: 350px; height:1px; margin-top: 38px;">
+                                            	</div>
+                                            	<img alt="logo shcp horizontal" src="/Style%20Library/CNBV/imagenes/logoSHCP_hoz.png" style="float:left; margin: 0px 24px;" /> 
+                                            	<div style="float: left; border-top: 1px solid #dedede; border-bottom: 1px solid #dedede; width: 350px; height:1px; margin-top: 38px;">
+                                            	</div>
+                                            </div>
+                                            <div class="footerAddress">Insurgentes Sur No. 1971, Col. Guadalupe Inn  C.P. 01020<br>México D.F.  Teléfono:14-54-60-00 <br><a target="_parent" href="mailto:[dato personal retirado]">Comentarios sobre este Sitio de Internet</a> <a target="_parent" href="mailto:[dato personal retirado]"><img width="14" height="10" style="border: 0" alt="Comentarios y Sugerencias sobre éste sitio de Internet" src="/Style%20Library/CNBV/imagenes/contacto_webmaster.png" /> </a>
+                                            </div>
+                                            </div>
+                                            
+                                            
+
+                                            
+                                            </div><div class="ms-tableCell ms-verticalAlignTop"><div class="ms-hide"></div></div></div></div>
+                                            </div></div></div></div>
+                                            
+                                             <!-- Start Footer -->
+<div >
+	<div>
+		<footer class="main-footer">
+	<div class="list-info">
+		<div class="container">
+
+				<div class="col-sm-3">
+						<img src="https://framework-gb.cdn.gob.mx/landing/img/logofooter.svg" href="/" alt="logo gobierno de méxico" class="logo_footer" style="max-width: 100%; margin-left: -20%;   margin-top: 27%;">
+						</div>
+				<div class="col-sm-3">
+					<h2>Enlaces</h2>
+					<ul>
+					<li><a href="http://www.participa.gob.mx">Participa</a></li>
+					<li><a href="https://datos.gob.mx/">Datos</a></li>
+						<li><a href="https://www.gob.mx/publicaciones" target="_blank" rel="noopener" title="Enlace abre en ventana nueva">Publicaciones Oficiales</a></li>
+	                            <li><a class="footer" href="http://portaltransparencia.gob.mx/buscador/search/search.do?method=begin&amp;searchBy=0&amp;idDependenciaZoom=06100" id="Transparencia" target="blank" title="Enlace abre en ventana nueva">Portal de Obligaciones de Transparencia</a></li>
+						<li><a class="footer" id="Infomex" href="https://www.infomex.org.mx/gobiernofederal/home.action" target="_blank" rel="noopener" title="Enlace abre en ventana nueva">Sistema Infomex</a></li>
+						<li><a class="footer" id="INAI" href="http://www.inai.org.mx" target="_blank" rel="noopener" title="Enlace abre en ventana nueva">INAI</a></li>
+					</ul>
+				</div>
+				<div class="col-sm-3">
+					<h2>¿Qué es gob.mx?</h2>
+					<p>Es el portal único de trámites, información y participación ciudadana. <a href="/que-es-gobmx">Leer más</a></p>
+					<ul>
+
+						<li><a href="/temas">Temas</a></li>
+							
+						<li><a href="/accesibilidad">Declaración de Accesibilidad</a></li>
+						<li><a href="/privacidadintegral">Aviso de privacidad integral</a></li>
+            			<li><a href="/privacidadsimplificado">Aviso de privacidad simplificado</a></li>
+						<li><a href="/terminos">Términos y Condiciones</a></li>
+						<li><a href="/terminos#medidas-seguridad-informacion">Política de seguridad</a></li>
+						<li><a class="footer" id="Marco Juridico" href="http://www.ordenjuridico.gob.mx" target="_blank" rel="noopener" title="Enlace abre en ventana nueva">Marco Jurídico</a></li>
+						<li><a href="/sitemap">Mapa de sitio</a></li>
+					</ul>
+				</div>
+				<div class="col-sm-3">
+                                  <h2>Contacto</h2>
+				  <p>Dudas e información a<br>
+				    <a href="mailto:[dato personal retirado]"> [dato personal retirado]</a>
+
+				    <!------------------------------------------------------------------------------------------>
+                                    <!-- <a href="mailto:[dato personal retirado]"> [dato personal retirado]</a>        -->
+                                    <!------------------------------------------------------------------------------------------>
+
+				  </p>
+						<h2>Síguenos en</h2>
+					<ul class="list-inline">
+						<li>
+			              <a id="Facebook" href="https://www.facebook.com/gobmexico" target="_blank" rel="noopener" class="sendEst share-info footer" title="enlace a facebook abre en una nueva ventana">
+			                <img alt="Facebook" src="https://framework-gb.cdn.gob.mx/landing/img/facebook.png">
+			              </a>
+			            </li>
+						<li>
+			              <a id="Twitter" href="https://twitter.com/GobiernoMX" target="_blank" rel="noopener" class="sendEst share-info footer" title="Enlace a twitter abre en una nueva ventana">
+			                <img alt="Twitter" src="https://framework-gb.cdn.gob.mx/landing/img/twitter.png">
+			              </a>
+			            </li>
+					</ul>
+				</div>
+			</div>
+
+		</div>
+	
+</footer>
+	</div>
+</div>
+<!-- End Footer --> 
+                                            </div></div></div>
+        
+        
+        
+        
+    <div id="DeltaFormDigest">
+<script type="text/javascript">//<![CDATA[
+        var formDigestElement = document.getElementsByName('__REQUESTDIGEST')[0];
+        if (!((formDigestElement == null) || (formDigestElement.tagName.toLowerCase() != 'input') || (formDigestElement.type.toLowerCase() != 'hidden') ||
+            (formDigestElement.value == null) || (formDigestElement.value.length <= 0)))
+        {
+            formDigestElement.value = '0x04E8A5E0E4FA6C7F2E606E153A984FED21A238A1EF33569D7A6AB783CBE84C0188E84F5E73D4522EA80B91690C2040F15ADE3B55A968A2CB083BCBB356E6D3FA,06 Nov 2026 11:17:31 -0000';_spPageContextInfo.updateFormDigestPageLoaded = new Date();
+        }
+        //]]>
+        </script>
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var _spFormDigestRefreshInterval = 1440000; IsSPSocialSwitchEnabled = function() { return true; };var _fV4UI = true;
+function _RegisterWebPartPageCUI()
+{
+    var initInfo = {editable: false,isEditMode: false,allowWebPartAdder: false,listId: "{dd6b2a7d-cf46-4431-911c-92550e236775}",itemId: 12,recycleBinEnabled: true,enableMinorVersioning: true,enableModeration: true,forceCheckout: true,rootFolderUrl: "\u002fInclusi\u00F3n\u002fPaginas",itemPermissions:{High:16,Low:196673}};
+    SP.Ribbon.WebPartComponent.registerWithPageManager(initInfo);
+    var wpcomp = SP.Ribbon.WebPartComponent.get_instance();
+    var hid;
+    hid = document.getElementById("_wpSelected");
+    if (hid != null)
+    {
+        var wpid = hid.value;
+        if (wpid.length > 0)
+        {
+            var zc = document.getElementById(wpid);
+            if (zc != null)
+                wpcomp.selectWebPart(zc, false);
+        }
+    }
+    hid = document.getElementById("_wzSelected");
+    if (hid != null)
+    {
+        var wzid = hid.value;
+        if (wzid.length > 0)
+        {
+            wpcomp.selectWebPartZone(null, wzid);
+        }
+    }
+};
+function __RegisterWebPartPageCUI() {
+ExecuteOrDelayUntilScriptLoaded(_RegisterWebPartPageCUI, "sp.ribbon.js");}
+_spBodyOnLoadFunctionNames.push("__RegisterWebPartPageCUI");var __wpmExportWarning='This Web Part Page has been personalized. As a result, one or more Web Part properties may contain confidential information. Make sure the properties contain information that is safe for others to read. After exporting this Web Part, view properties in the Web Part description file (.WebPart) by using a text editor such as Microsoft Notepad.';var __wpmCloseProviderWarning='You are about to close this Web Part.  It is currently providing data to other Web Parts, and these connections will be deleted if this Web Part is closed.  To close this Web Part, click OK.  To keep this Web Part, click Cancel.';var __wpmDeleteWarning='You are about to permanently delete this Web Part.  Are you sure you want to do this?  To delete this Web Part, click OK.  To keep this Web Part, click Cancel.';var g_clientIdDeltaPlaceHolderMain = "DeltaPlaceHolderMain";
+var g_clientIdDeltaPlaceHolderUtilityContent = "DeltaPlaceHolderUtilityContent";
+//]]>
+</script>
+</form>
+	
+	
+	
+	
+	
+<span id="DeltaPlaceHolderUtilityContent"></span>
+
+	
+	
+		
+ 
+
+
+	<script type="text/javascript">
+	  var _gaq = _gaq || [];
+	  _gaq.push(['_setAccount', 'UA-10080944-1']);
+	  _gaq.push(['_trackPageview']);
+	
+	  (function() {
+	    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+	    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+	    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+	  })();
+	
+	</script>
+	
+	
+
+	</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "admin/change_list.html" %}
+
+{% block object-tools-items %}
+  <li><a href="{{ inventariar }}" class="addlink">Inventariar SITL</a></li>
+  <li><a href="{{ registrar }}" class="addlink">Registrar trayectoria (IC-06)</a></li>
+{% endblock %}
+
+{% block content_title %}
+  <h1>Trayectoria y registros legislativos</h1>
+  <p>Registros oficiales: llegan con el paquete del prototipo o con un inventario del SITL hecho en VETA
+  («Inventariar SITL»). Para leer una iniciativa o un punto de acuerdo, selecciónalo y usa «Traer el texto de la
+  Gaceta»: el texto entra al siguiente lote de trayectoria y su autoría se lee en el encabezado. Lo del paquete no
+  se cambia aquí. «Registrar trayectoria» da de alta un registro con su fuente oficial o una pista ligada a la
+  afirmación de la que sale (por verificar fuente); «Poner la fuente oficial» completa una pista.</p>
+{% endblock %}

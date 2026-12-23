@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>Resolver valor propuesto</h1>
+<p><strong>{{ valor.get_campo_display|default:valor.campo }}:</strong> «{{ valor.valor }}»</p>
+<p>Afirmación {{ valor.afirmacion.afirmacion_id }}: {{ valor.afirmacion.texto|truncatechars:300 }}</p>
+<p class="help">Un tema nuevo entra al catálogo de temas del discurso; un actor nuevo se da de alta primero en el
+catálogo de actores y después se asigna aquí. Nada de esto guarda nombres de personas del público.</p>
+<form method="post">
+  {% csrf_token %}
+  {{ formulario.non_field_errors }}
+  <fieldset class="module aligned">
+    {% for campo in formulario %}
+      <div class="form-row">
+        {{ campo.errors }}
+        {{ campo.label_tag }} {{ campo }}
+        {% if campo.help_text %}<div class="help">{{ campo.help_text }}</div>{% endif %}
+      </div>
+    {% endfor %}
+  </fieldset>
+  <div class="submit-row"><input type="submit" class="default" value="Guardar"></div>
+</form>
+{% endblock %}

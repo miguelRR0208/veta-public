@@ -1,0 +1,12 @@
+{% extends "admin/change_list.html" %}
+
+{% block object-tools-items %}
+  <li><a href="{{ capturar }}" class="addlink">Capturar anuncio</a></li>
+{% endblock %}
+
+{% block content_title %}
+  <h1>Anuncios de la Biblioteca de Anuncios de Meta</h1>
+  <p>Capturados a mano (M-06): solo lo que la Biblioteca publica del anuncio y un resumen del mensaje. Sin
+  demografía, alcance ni impresiones, ni datos de quienes lo ven (R4, R5). El gasto es el rango publicado para
+  todo el tiempo del anuncio. Para actualizarlo, selecciónalo y usa «Recapturar».</p>
+{% endblock %}

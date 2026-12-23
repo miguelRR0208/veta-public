@@ -1,0 +1,111 @@
+[
+  {
+    "nombre": "m02_banxico_oportuno",
+    "extension": "json",
+    "url": "https://www.banxico.org.mx/SieAPIRest/service/v1/series/SE29701,SE43616,SE43617,SE43618,SE43619,SE43620,SE43621,SE43622,SE43623,SE43624,SE43625,SE43626,SE43627,SE43628,SE43629,SE43630,SE43631,SE43632,SE43633,SE43634/datos/oportuno",
+    "token": "VETA_TOKEN_BANXICO",
+    "encabezados": {
+      "Bmx-Token": "{token}",
+      "Accept": "application/json"
+    },
+    "rutas_registros": [
+      "bmx.series",
+      "bmx.series.datos"
+    ]
+  },
+  {
+    "nombre": "m02_banxico_historico",
+    "extension": "json",
+    "url": "https://www.banxico.org.mx/SieAPIRest/service/v1/series/SE29701,SE43616,SE43617,SE43618,SE43619,SE43620,SE43621,SE43622,SE43623,SE43624,SE43625,SE43626,SE43627,SE43628,SE43629,SE43630,SE43631,SE43632,SE43633,SE43634/datos",
+    "token": "VETA_TOKEN_BANXICO",
+    "encabezados": {
+      "Bmx-Token": "{token}",
+      "Accept": "application/json"
+    },
+    "rutas_registros": [
+      "bmx.series",
+      "bmx.series.datos"
+    ]
+  },
+  {
+    "nombre": "m02_inegi_reciente",
+    "extension": "json",
+    "url": "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/1002000001/es/00/true/BISE/2.0/{token}?type=json",
+    "token": "VETA_TOKEN_INEGI",
+    "rutas_registros": [
+      "Series",
+      "Series.OBSERVATIONS"
+    ]
+  },
+  {
+    "nombre": "m02_inegi_historico",
+    "extension": "json",
+    "url": "https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml/INDICATOR/1002000001/es/00/false/BISE/2.0/{token}?type=json",
+    "token": "VETA_TOKEN_INEGI",
+    "rutas_registros": [
+      "Series",
+      "Series.OBSERVATIONS"
+    ]
+  },
+  {
+    "nombre": "m04_cnbv_pagina",
+    "extension": "html",
+    "url": "https://www.cnbv.gob.mx/Inclusi%C3%B3n/Paginas/Bases-de-Datos.aspx"
+  },
+  {
+    "nombre": "m04_cnbv_xlsx",
+    "extension": "xlsx",
+    "url": "https://www.cnbv.gob.mx/Inclusi%C3%B3n/BasesDeDatos/Base_de_Datos_de_Inclusion_Financiera_202603.xlsx",
+    "solo_absolutas": true,
+    "nota": "Revisado a mano el 6 nov 2026: «Nombre Sector», «Nombre Institución» y «Cuentas ... por celular» son conteos agregados por institución y municipio, no datos de personas."
+  },
+  {
+    "nombre": "m01_sequia",
+    "extension": "xlsx",
+    "url": "https://smn.conagua.gob.mx/tools/RESOURCES/Monitor%20de%20Sequia%20en%20Mexico/MunicipiosSequia.xlsx",
+    "solo_absolutas": true,
+    "nota": "Revisado a mano el 6 nov 2026: «NOMBRE_MUN», «Nombre de municipio» y «Nombre de la entidad federativa» son nombres de territorios, no de personas."
+  },
+  {
+    "nombre": "m02_datastore_recurso",
+    "extension": "json",
+    "url": "https://www.datos.gob.mx/api/3/action/resource_show?id=57fbd692-3e5c-4b1b-8621-694cb3a33035",
+    "rutas_registros": [
+      "result"
+    ]
+  },
+  {
+    "nombre": "m02_datastore_muestra",
+    "extension": "json",
+    "url": "https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=57fbd692-3e5c-4b1b-8621-694cb3a33035&filters=%7B%22Clave_Ent%22%3A%2232%22%7D&limit=3",
+    "rutas_registros": [
+      "result.records"
+    ]
+  },
+  {
+    "nombre": "m02_datastore_zacatecas_1",
+    "extension": "json",
+    "url": "https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=57fbd692-3e5c-4b1b-8621-694cb3a33035&fields=Ano%2CClave_Ent%2CEntidad%2CCve.+Municipio%2CMunicipio%2CBien+juridico+afectado%2CTipo+de+delito%2CSubtipo+de+delito%2CModalidad%2CEnero%2CFebrero%2CMarzo%2CAbril%2CMayo%2CJunio%2CJulio%2CAgosto%2CSeptiembre%2COctubre%2CNoviembre%2CDiciembre&limit=32000&filters=%7B%22Clave_Ent%22%3A%2232%22%7D&offset=0",
+    "rutas_registros": [
+      "result.records"
+    ]
+  },
+  {
+    "nombre": "m02_datastore_zacatecas_2",
+    "extension": "json",
+    "url": "https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=57fbd692-3e5c-4b1b-8621-694cb3a33035&fields=Ano%2CClave_Ent%2CEntidad%2CCve.+Municipio%2CMunicipio%2CBien+juridico+afectado%2CTipo+de+delito%2CSubtipo+de+delito%2CModalidad%2CEnero%2CFebrero%2CMarzo%2CAbril%2CMayo%2CJunio%2CJulio%2CAgosto%2CSeptiembre%2COctubre%2CNoviembre%2CDiciembre&limit=32000&filters=%7B%22Clave_Ent%22%3A%2232%22%7D&offset=32000",
+    "rutas_registros": [
+      "result.records"
+    ]
+  },
+  {
+    "nombre": "m02_denue_cuantificar",
+    "extension": "json",
+    "url": "https://www.inegi.org.mx/app/api/denue/v1/consulta/Cuantificar/111,112/01001,01005/0/{token}",
+    "token": "VETA_TOKEN_DENUE",
+    "rutas_registros": [
+      ""
+    ],
+    "nota": "Ejemplo de la documentación oficial de la API del DENUE (método Cuantificar), no una llamada real: los conteos son de Aguascalientes. Sirve para probar el revisor sin salir a la red; la primera llamada real a Zacatecas la hace la operadora con el token."
+  }
+]

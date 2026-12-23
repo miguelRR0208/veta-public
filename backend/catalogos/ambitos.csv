@@ -1,0 +1,15 @@
+clave,nombre,orden,es_contexto
+poblacion,Población y territorio,1,true
+economico,Económico y financiero,2,false
+empleo,Empleo,3,false
+finanzas_publicas,Finanzas públicas y gobierno,4,false
+seguridad,"Seguridad, justicia y derechos humanos",5,false
+agua,Agua y medio ambiente,6,false
+migracion,Migración,7,false
+campo,Campo,8,false
+mineria_energia,Minería y energía,9,false
+conectividad,Conectividad e infraestructura,10,false
+desarrollo_social,Desarrollo social,11,false
+salud,Salud,12,false
+educacion,Educación,13,false
+electoral,Electoral y político,14,false

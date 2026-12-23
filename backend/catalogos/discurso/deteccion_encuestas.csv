@@ -1,0 +1,5 @@
+﻿parametro,valor,descripcion
+terminos,encuesta;encuestas;sondeo;sondeos;intención de voto;preferencias electorales;preferencia electoral;careo;careos,Términos que hacen sospechar que una nota difunde una encuesta (separados por punto y coma)
+min_porcentajes,3,Sin casa conocida: cuántos porcentajes hacen falta junto a un término
+ventana_dias,21,Días entre la nota y una encuesta ya registrada de la misma casa para sugerir que es la misma
+max_mb_estudio,30,Tamaño máximo del estudio en PDF (MB)

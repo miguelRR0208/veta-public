@@ -1,0 +1,13 @@
+{% extends "admin/change_list.html" %}
+
+{% block object-tools-items %}
+  <li><a href="{{ lanzar }}" class="addlink">Lanzar corrida</a></li>
+  <li><a href="{% url 'admin:entorno_lecturamanual_changelist' %}">Cola de lectura manual</a></li>
+{% endblock %}
+
+{% block content_title %}
+  <h1>Recolección de discurso</h1>
+  <p>Corre sola cada semana en el día y la hora de cada campaña (lunes 5:00 por omisión) y repite los últimos
+  días de la corrida anterior (traslape). Las búsquedas son públicas: lo que ya buscó otra campaña no se repite.
+  Cada corrida queda también como versión de «Recolección de discurso» en el Centro de datos.</p>
+{% endblock %}

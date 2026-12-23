@@ -1,0 +1,9 @@
+medio,dominio,medio_propio,metodo,notas
+B15 Digital,b15.com.mx,si,wp_api,API WordPress abierta (probado 29 oct 2026). robots: use=reference
+Canal 15 Zacatecas,canal15zacatecas.com,si,web,Grupo B15 (dominio por verificar)
+Página 24 Zacatecas,pagina24zacatecas.com.mx,no,wp_api,API WordPress abierta (probado 29 oct 2026)
+La Jornada Zacatecas,ljz.mx,no,bloqueado,Cloudflare; solo Google News + lectura manual
+NTR Zacatecas,ntrzacatecas.com,no,bloqueado,Cloudflare; solo Google News + lectura manual
+En Blanco y Negro,enblancoynegro.com.mx,no,bloqueado,Cloudflare; solo Google News + lectura manual
+Imagen Zacatecas,imagenzac.com.mx,no,web,Next.js; sitemap de noticias por probar
+El Sol de Zacatecas,oem.com.mx/elsoldezacatecas,no,bloqueado,Grupo OEM; responde 403 a lectura automática (29 oct 2026)

@@ -1,0 +1,9 @@
+# Una expresión regular por línea. Si una línea del texto coincide COMPLETA, se elimina.
+# Sirve para quitar restos de publicidad y navegación que el extractor deja pasar.
+\[?publicidad\]?
+(lee|lea|leer) (tambi[eé]n|m[aá]s).*
+te (puede|podr[ií]a) interesar.*
+s[ií]guenos.*
+comparte (esta|la) nota.*
+(foto|fotos|imagen)( ?:.*)?
+suscr[ií]bete.*

@@ -1,0 +1,1201 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: full
+ * paper: oklch(98.4% 0.003 248) · accent: oklch(41% 0.1 158) · display: Manrope · body: DM Sans
+ * nav: kept · signature: la última de cada casa, barras con su margen y, por casa, rangos con la franja de empate técnico · states: cargando, vacío, error, lleno
+ * axes: lienzo frío/Manrope/verde datos · posture: workbench · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: V, la paleta es la de VETA a propósito; las reglas enc-* antiguas se comparten con Entorno y Demanda y no se reescribieron */
+/* Hallmark · waive 24b · las reglas antiguas con prefijo enc usan 6, 10, 14 y 18 px · esta pantalla las comparte con entorno y demanda para no desentonar; las nuevas van en la escala de 4 px */
+
+/* Encuestas (UI-09) y entorno político (UI-08); diseño del 10 nov 2026. Dentro del armazón, con pestañas.
+   Mínimo 12 px y zonas de toque de 44 px. El ámbar de texto es #9A5B0B (el #F28C28 solo como relleno o borde). */
+
+.enc-pestanas {
+  margin-top: 16px;
+}
+.enc-contenido {
+  margin-top: 16px;
+}
+.enc-aviso {
+  margin: 12px 0 0;
+}
+.enc-bloque {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+.enc-bloque h2 {
+  font-size: 18px;
+}
+.enc-selectores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+.enc-selectores label,
+.enc-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tinta-2);
+  min-width: 0;
+}
+.enc-campo {
+  margin-top: 10px;
+}
+.enc-selectores select,
+.enc-campo select,
+.enc-campo input,
+.enc-campo textarea,
+.enc-anotar select,
+.enc-anotar textarea,
+.enc-ya select {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--borde-2);
+  border-radius: 8px;
+  background: var(--tarjeta);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 400;
+  max-width: 100%;
+}
+.enc-actores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 12px;
+  border: 0;
+  padding: 0;
+}
+.enc-actores legend {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tinta-2);
+  margin-bottom: 4px;
+}
+.enc-actores label,
+.enc-casilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.enc-grafica {
+  width: 100%;
+  margin-top: 12px;
+}
+.enc-leyenda {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.enc-leyenda p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 4px;
+}
+.enc-leyenda-titulo {
+  font-weight: 700;
+}
+.enc-leyenda-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.enc-muestra {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.enc-tabla-plegable {
+  margin-top: 10px;
+}
+.enc-tabla-plegable summary,
+.enc-tarjeta > summary,
+.enc-escenario-nuevo summary,
+.enc-paginas summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+.enc-tabla-marco {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+.enc-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.enc-tabla caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 6px 0;
+}
+.enc-tabla th,
+.enc-tabla td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--borde);
+  vertical-align: top;
+}
+.enc-tabla th {
+  color: var(--tinta-2);
+  font-weight: 600;
+}
+.enc-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.enc-ambar {
+  color: var(--aviso-texto);
+  font-weight: 600;
+}
+.enc-enlace {
+  color: var(--verde);
+  text-decoration: underline;
+}
+
+/* Registro: tarjetas desplegables */
+.enc-tarjeta {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 4px 14px;
+  margin-top: 10px;
+}
+.enc-tarjeta > summary {
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 6px 0;
+}
+.enc-tarjeta-titulo {
+  font-family: var(--font-titulo);
+  font-size: 15px;
+}
+.enc-insignias {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-weight: 400;
+}
+.enc-insignia-aviso {
+  color: var(--aviso-texto);
+  border-color: var(--ambar);
+}
+.enc-tarjeta-cuerpo {
+  padding-bottom: 12px;
+}
+.enc-tarjeta-cuerpo h3 {
+  margin-top: 16px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+.enc-avisos {
+  margin-top: 6px;
+  padding: 8px 12px;
+  border-left: 4px solid var(--ambar);
+  background: var(--aviso-fondo);
+  color: var(--aviso-texto);
+  font-size: 13px;
+  list-style: none;
+}
+.enc-hechos {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 14px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.enc-hechos dt {
+  color: var(--tinta-2);
+  font-weight: 600;
+}
+.enc-hechos dd {
+  overflow-wrap: anywhere;
+}
+.enc-otras {
+  margin-top: 6px;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.enc-anotar {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.enc-anotar label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.enc-estudio {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.enc-archivo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.enc-archivo input {
+  min-height: 44px;
+}
+.enc-paginas pre {
+  white-space: pre-wrap;
+  font-size: 12px;
+  background: var(--lienzo);
+  padding: 8px;
+  border-radius: 8px;
+}
+
+/* Captura: panel lateral. Solo el cuerpo se desplaza; la navegación va debajo, fuera del desplazamiento,
+   para que nunca tape un control (antes era sticky y cubría a medias el botón «Quitar» a 390 px). */
+.enc-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 8px;
+}
+.enc-panel-cuerpo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: -20px -18px 0;
+  padding: 20px 18px 4px;
+}
+.enc-pasos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 8px 0 4px;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+.enc-pasos li[aria-current="step"] {
+  color: var(--verde);
+  font-weight: 700;
+}
+.enc-formulario h3 {
+  margin-top: 16px;
+}
+.enc-par {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.enc-fila {
+  margin-top: 12px;
+  padding: 8px 12px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+.enc-fila legend {
+  font-weight: 700;
+  font-size: 13px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.enc-propuestas {
+  margin-top: 8px;
+}
+.enc-bloque-propuesta {
+  border: 1px dashed var(--borde-2);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-top: 10px;
+}
+.enc-bloque-propuesta ul {
+  list-style: none;
+  padding: 0;
+}
+.enc-propuesta {
+  border-top: 1px solid var(--borde);
+  padding: 8px 0;
+  font-size: 13px;
+}
+.enc-propuesta[data-origen="ia"] {
+  border-left: 4px solid var(--ambar);
+  padding-left: 8px;
+}
+.enc-contexto {
+  font-size: 12px;
+  color: var(--tinta-2);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+.enc-boton-archivo {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.enc-errores {
+  margin: 12px 0 0;
+  display: block;
+  padding-left: 28px;
+}
+.enc-navegacion {
+  flex: none;
+  background: var(--tarjeta);
+  border-top: 1px solid var(--borde);
+  padding: 8px 0 0;
+  margin-top: 0;
+}
+.enc-capturadas {
+  list-style: none;
+  padding: 0;
+}
+.enc-capturadas li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--borde);
+  padding: 6px 0;
+}
+
+/* Posibles encuestas */
+.enc-segmentos {
+  display: inline-flex;
+  border: 1px solid var(--borde-2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.enc-segmentos button {
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.enc-segmentos button[aria-pressed="true"] {
+  background: var(--verde);
+  color: var(--blanco);
+}
+.enc-lista-posibles {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+}
+.enc-posible {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.enc-posible-titulo {
+  font-weight: 600;
+}
+.enc-posible .enc-insignias {
+  margin-top: 6px;
+}
+.enc-ya {
+  display: inline-flex;
+  gap: 6px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+/* Entorno político (UI-08) */
+.ent-actor {
+  margin-top: 14px;
+}
+.ent-conteos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ent-tema {
+  margin-top: 10px;
+}
+.ent-indicador {
+  margin-top: 12px;
+}
+.ent-oficial {
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: var(--ok-fondo);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.ent-cifra {
+  border-top: 1px solid var(--borde);
+  padding: 8px 0;
+  font-size: 13px;
+}
+.ent-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+.ent-estado[data-estado="coincide"] {
+  color: var(--ok);
+}
+.ent-estado[data-estado="difiere"],
+.ent-estado[data-estado="inconsistente_consigo_mismo"] {
+  color: var(--critico);
+}
+.ent-estado[data-estado="por_verificar"],
+.ent-estado[data-estado="sin_fuente_oficial"] {
+  color: var(--aviso-texto);
+}
+
+@media (max-width: 700px) {
+  .enc-par {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .enc-hechos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .enc-hechos dd {
+    margin-bottom: 6px;
+  }
+  .enc-bloque {
+    padding: 12px;
+  }
+}
+
+/* ---- UI-09 rediseño (nov 2026): clases nuevas con prefijo enct-, sin tocar las reglas compartidas ---- */
+.enct-pestanas {
+  gap: 8px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px 12px 0 0;
+  padding: 8px 8px 0;
+}
+.enct-pestanas button {
+  min-height: 48px;
+  padding: 0 16px;
+  font-size: 15px;
+  border-radius: 8px 8px 0 0;
+  border-bottom-width: 4px;
+}
+.enct-pestanas button[aria-selected="true"] {
+  background: var(--ok-fondo);
+}
+.enct-pestanas button:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: -3px;
+}
+.enct-nota {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+/* Barras horizontales (franja, resultados y candidato contra partido) */
+.enct-barras,
+.enct-cp,
+.enct-casas,
+.enct-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.enct-barra-fila,
+.enct-cp-barra {
+  display: grid;
+  grid-template-columns: minmax(72px, 28%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  font-size: 14px;
+}
+.enct-barra-nombre {
+  font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.enct-pista {
+  position: relative;
+  display: block;
+  height: 14px;
+  background: var(--lienzo);
+  border-radius: 4px;
+}
+.enct-barra {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+}
+.enct-barra-verde {
+  background: var(--verde);
+}
+.enct-bigote {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  background: var(--tinta);
+  box-shadow: 0 0 0 1px var(--blanco);
+  transform: translateY(-50%);
+}
+.enct-bigote::before,
+.enct-bigote::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 12px;
+  background: var(--tinta);
+  box-shadow: 0 0 0 1px var(--blanco);
+}
+.enct-bigote::before {
+  left: 0;
+}
+.enct-bigote::after {
+  right: 0;
+}
+.enct-barra-valor {
+  font-family: var(--font-titulo);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: right;
+}
+.enct-barra-valor small {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tinta-2);
+}
+
+/* La última de cada casa */
+.enct-ultimas {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.enct-ultimas h2,
+.enc-bloque h2 {
+  text-wrap: balance;
+}
+.enct-ultimas h2 {
+  font-size: 18px;
+}
+.enct-casas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.enct-casa {
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--marino);
+  border-radius: 10px;
+  padding: 12px 16px;
+  min-width: 0;
+}
+.enct-casa-cabecera h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.enct-casa-cabecera p {
+  font-size: 12px;
+  color: var(--tinta-2);
+  margin-bottom: 8px;
+}
+.enct-insignia {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--marino-fondo);
+  color: var(--tinta);
+}
+.enct-insignia[data-tipo="empate"],
+.enct-insignia[data-tipo="sin_margen"] {
+  background: var(--aviso-fondo);
+  color: var(--aviso-texto);
+}
+.enct-insignia[data-tipo="ventaja"] {
+  background: var(--ok-fondo);
+  color: var(--ok);
+}
+
+/* Tendencia: barra de herramientas */
+.enct-barra-herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 20px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: var(--lienzo);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+}
+.enct-selectores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.enct-selectores label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-2);
+  min-width: 0;
+}
+.enct-selectores select {
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--borde-2);
+  border-radius: 8px;
+  background: var(--tarjeta);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  max-width: 100%;
+}
+.enct-actores {
+  margin-top: 0;
+  flex: 1;
+  min-width: 0;
+  gap: 0 12px;
+}
+.enct-actores label {
+  font-size: 13px;
+}
+/* Tope de cinco actores: los demás quedan sin poder marcarse y se ven apagados (además del atributo). */
+.enct-actores input:disabled {
+  cursor: not-allowed;
+}
+.enct-actores label:has(input:disabled) {
+  color: var(--tinta-3);
+}
+.enct-leyenda {
+  font-size: 12px;
+}
+
+/* Candidato contra su partido */
+.enct-cp-fila {
+  display: grid;
+  grid-template-columns: minmax(120px, 22%) minmax(0, 1fr) minmax(130px, 24%);
+  gap: 8px 16px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--borde);
+}
+.enct-cp-quien {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+.enct-cp-quien span {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.enct-cp-dif {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+.enct-cp-grande {
+  font-family: var(--font-titulo);
+  font-size: 32px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-2);
+}
+.enct-cp-fila[data-cuenta="true"] .enct-cp-grande {
+  color: var(--verde);
+}
+
+/* Registro: una encuesta a la vez */
+.enct-registro-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 12px;
+}
+.enct-lista-marco,
+.enct-ficha {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 12px;
+  min-width: 0;
+}
+.enct-filtros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.enct-filtros label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.enct-filtros select {
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--borde-2);
+  border-radius: 8px;
+  background: var(--tarjeta);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 400;
+  min-width: 0;
+}
+.enct-conteo {
+  margin: 8px 0 4px;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.enct-lista {
+  max-height: 520px;
+  overflow-y: auto;
+}
+.enct-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  text-align: left;
+  border-left: 4px solid transparent;
+  border-bottom: 1px solid var(--borde);
+}
+.enct-item:hover {
+  background: var(--lienzo);
+}
+.enct-item:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: -3px;
+}
+.enct-item[aria-current="true"] {
+  background: var(--ok-fondo);
+  border-left-color: var(--verde);
+}
+.enct-item-casa {
+  font-weight: 700;
+}
+.enct-item-fecha {
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+.enct-item-aviso {
+  font-size: 12px;
+  color: var(--aviso-texto);
+}
+.enct-ficha-cabecera h3 {
+  font-family: var(--font-titulo);
+  font-size: 28px;
+  line-height: 1.15;
+}
+.enct-ficha-fecha {
+  font-size: 18px;
+  color: var(--tinta-2);
+  margin-bottom: 8px;
+}
+.enct-sub {
+  margin-top: 16px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tinta-2);
+}
+.enct-escenario {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.enct-celdas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.enct-celda {
+  padding: 8px 12px;
+  background: var(--lienzo);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  min-width: 0;
+}
+.enct-celda dt {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.enct-celda dd {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Selector de botones: casa encuestadora, candidato y escenario */
+.enct-eleccion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.enct-eleccion-etiqueta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tinta-2);
+  margin-right: 4px;
+}
+.enct-eleccion button {
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--tinta);
+  background: var(--tarjeta);
+  border: 1px solid var(--borde-2);
+  border-radius: 22px;
+  cursor: pointer;
+}
+.enct-eleccion button:hover {
+  border-color: var(--marino-2);
+}
+.enct-eleccion button:active {
+  background: var(--marino-fondo);
+}
+.enct-eleccion button[aria-pressed="true"] {
+  font-weight: 700;
+  color: var(--blanco);
+  background: var(--marino);
+  border-color: var(--marino);
+}
+.enct-eleccion button:focus-visible,
+.enct-ver-casa:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 2px;
+}
+.enct-eleccion-n {
+  font-weight: 400;
+  opacity: 0.8;
+}
+.enct-eleccion-chica {
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+.enct-eleccion-chica button {
+  font-size: 13px;
+  padding: 0 12px;
+}
+.enct-ver-casa {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 4px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--marino-2);
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.enct-ver-casa:hover {
+  color: var(--marino);
+}
+
+/* Una casa sola: cada encuesta en su tarjeta con la gráfica de rangos */
+.enct-casas-sola {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+}
+.enct-encuesta .enct-casa-cabecera h3 {
+  font-family: var(--font-titulo);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--marino);
+}
+.enct-casa-tipo {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--tinta-2);
+}
+/* Barras laterales de una casa: lugar, nombre, barra gruesa con su margen y la cifra en grande */
+.enct-lat-filas {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.enct-lat-fila,
+.enct-lat-eje {
+  display: grid;
+  grid-template-columns: 32px minmax(88px, 26%) minmax(0, 1fr) minmax(84px, auto);
+  align-items: center;
+  column-gap: 12px;
+}
+.enct-lat-fila {
+  min-height: 56px;
+  border-radius: 10px;
+}
+.enct-lat-fila[data-primero="si"] {
+  background: var(--marino-fondo);
+}
+.enct-lat-lugar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  font-family: var(--font-titulo);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--marino);
+  border: 2px solid var(--borde-2);
+  border-radius: 50%;
+}
+.enct-lat-fila[data-primero="si"] .enct-lat-lugar {
+  color: var(--blanco);
+  background: var(--marino);
+  border-color: var(--marino);
+}
+.enct-lat-nombre {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.enct-lat-fila[data-primero="si"] .enct-lat-nombre {
+  font-family: var(--font-titulo);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--marino);
+}
+.enct-lat-marca {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--aviso-texto);
+}
+.enct-lat-pista {
+  position: relative;
+  display: block;
+  height: 32px;
+  background-color: var(--lienzo);
+  background-image: repeating-linear-gradient(to right, var(--borde) 0 1px, transparent 1px var(--enct-paso, 20%));
+  border-radius: 8px;
+}
+.enct-lat-barra {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 8px;
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .enct-lat-barra {
+    animation: enct-crecer 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes enct-crecer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.enct-lat-bigote {
+  z-index: 1;
+}
+.enct-lat-corte {
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  z-index: 2;
+  border-left: 2px dashed var(--aviso-texto);
+}
+.enct-lat-valor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 8px;
+  font-family: var(--font-titulo);
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  white-space: nowrap;
+  color: var(--tinta);
+}
+.enct-lat-valor small {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tinta-2);
+}
+.enct-lat-eje {
+  min-height: 24px;
+}
+.enct-lat-marcas {
+  grid-column: 3;
+  position: relative;
+  display: block;
+  height: 20px;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.enct-lat-marcas span {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.enct-lat-marcas span:first-child {
+  transform: none;
+}
+.enct-lat-marcas span:last-child {
+  transform: translateX(-100%);
+}
+.enct-rango-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.enct-rango-leyenda > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.enct-ley-bigote {
+  position: relative;
+  width: 24px;
+  height: 2px;
+  background: var(--tinta);
+}
+.enct-ley-corte {
+  width: 0;
+  height: 16px;
+  border-left: 2px dashed var(--aviso-texto);
+}
+
+/* Filtros de la franja: mes y casa */
+.enct-ultimas-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+.enct-ultimas-filtros .enct-eleccion {
+  margin-top: 0;
+}
+.enct-mes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.enct-mes select {
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 1px solid var(--borde-2);
+  border-radius: 8px;
+  background: var(--tarjeta);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+}
+.enct-mes select:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 2px;
+}
+.enct-sin {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--tinta-2);
+}
+/* Candidato contra su partido: resumen del candidato elegido */
+.enct-cp-resumen {
+  margin: 12px 0 4px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--marino);
+  background: var(--marino-fondo);
+  border-radius: 10px;
+}
+
+@media (max-width: 700px) {
+  .enct-lat-fila,
+  .enct-lat-eje {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    column-gap: 8px;
+    row-gap: 4px;
+    padding: 8px 0;
+  }
+  .enct-lat-pista {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 24px;
+  }
+  .enct-lat-eje {
+    padding: 0;
+  }
+  .enct-lat-marcas {
+    grid-column: 1 / -1;
+  }
+  .enct-lat-valor {
+    font-size: 20px;
+  }
+}
+@media (max-width: 700px) {
+  .enct-registro-cuerpo,
+  .enct-cp-fila {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .enct-lista {
+    max-height: 240px;
+  }
+  .enct-barra-fila,
+  .enct-cp-barra {
+    grid-template-columns: minmax(64px, 30%) minmax(0, 1fr) auto;
+  }
+  .enct-ultimas {
+    padding: 12px;
+  }
+}

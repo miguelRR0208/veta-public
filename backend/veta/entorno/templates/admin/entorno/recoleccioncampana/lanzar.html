@@ -1,0 +1,30 @@
+{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a>
+  &rsaquo; <a href="{% url 'admin:entorno_recoleccioncampana_changelist' %}">Recolección de discurso</a>
+  &rsaquo; Lanzar corrida
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <p>Busca en Google News (tramos de 7 días) y en la API de WordPress de los medios, lee las notas, manda a la
+  cola de lectura manual lo que no se pudo leer y arma lotes. Corre en segundo plano.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ formulario.non_field_errors }}
+    <fieldset class="module aligned">
+      {% for campo in formulario %}
+        <div class="form-row">
+          {{ campo.errors }}
+          {{ campo.label_tag }} {{ campo }}
+          {% if campo.help_text %}<div class="help">{{ campo.help_text }}</div>{% endif %}
+        </div>
+      {% endfor %}
+    </fieldset>
+    <div class="submit-row"><input type="submit" class="default" value="Lanzar corrida"></div>
+  </form>
+</div>
+{% endblock %}

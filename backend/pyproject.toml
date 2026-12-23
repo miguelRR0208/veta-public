@@ -1,0 +1,342 @@
+[project]
+name = "veta"
+version = "0.1.0"
+description = "VETA: inteligencia para campañas con datos públicos agregados"
+requires-python = "==3.13.*"
+# Versiones exactas (ADR-022). El detalle transitivo queda fijo en uv.lock.
+# Bibliotecas de datos (E1): pyogrio y pyproj traen su propio GDAL y PROJ en la rueda; GeoDjango sigue
+# usando los del sistema.
+dependencies = [
+    "django==5.2.18",
+    "django-ninja==1.7.3",
+    "django-otp==1.7.5",
+    "qrcode==8.2",
+    "django-q2==1.11.1",
+    "psycopg[binary]==3.3.6",
+    "gunicorn==26.2.0",
+    "whitenoise==6.12.0",
+    "playwright==1.64.1",
+    "pandas==3.1.0",
+    "geopandas==1.2.0",
+    "pyogrio==0.13.0",
+    "shapely==2.2.0",
+    "pyproj==3.8.0",
+    "pandera[pandas]==0.35.0",
+    # E3: lectura de los cómputos del IEEZ y la estadística del DERFE (xlsx) con pandas.
+    "openpyxl==3.1.5",
+    # E6: M-05, extracción de tablas de PDF con página y tabla de origen (revisión humana, R7).
+    "pdfplumber==0.11.10",
+    # E10: IC-09, extracción del cuerpo de las notas (la misma versión que el prototipo).
+    "trafilatura==2.3.1",
+    # E10 (ADR-034): metadatos, subtítulos de triaje y audio de YouTube. Versión fija; YouTube rompe las
+    # viejas: se actualiza a propósito y se anota en la bitácora (como el prototipo).
+    "yt-dlp==2026.10.21",
+    # Scripts de los retos de YouTube que pide esa versión (EJS 0.8.0); corren con el node de la imagen.
+    "yt-dlp-ejs==0.8.0",
+    # E8: OCR de estudios escaneados e imágenes de encuestas (propuestas de números, revisión humana, R7);
+    # usa el binario tesseract-ocr con el idioma español de la imagen.
+    "pytesseract==0.3.13",
+]
+
+[dependency-groups]
+dev = [
+    "ruff==0.17.3",
+    "mypy==1.19.1",  # django-stubs 5.2.x (Django 5.2 LTS) exige mypy < 1.20
+    "django-stubs[compatible-mypy]==5.2.9",
+    "import-linter==2.15",
+    "pytest==9.2.0",
+    "pytest-django==4.14.0",
+    "hypothesis==6.170.14",
+    "pypdf==6.21.4",  # E5: pruebas del PDF exportado (páginas y marca de uso interno)
+]
+
+# E10: solo la imagen del transcriptor (versiones del prototipo, recoleccion/requirements.txt).
+transcripcion = [
+    "faster-whisper==1.2.1",
+    "ctranslate2==4.8.4",
+    "av==17.1.0",
+]
+
+[tool.uv]
+package = false
+
+# ------------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "RUF"]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # acentos y signos del español en textos
+    "RUF012",  # falso positivo con las clases Meta de Django
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106"]  # contraseñas y códigos sintéticos de prueba
+"conftest.py" = ["S105", "S106"]
+
+# ------------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.13"
+plugins = ["mypy_django_plugin.main"]
+ignore_missing_imports = true
+exclude = ["migrations/"]
+
+# Estricto solo en el dominio y lo compartido (Plan, definición de terminado).
+[[tool.mypy.overrides]]
+module = ["veta.*.dominio", "veta.*.dominio.*", "veta.compartido", "veta.compartido.*"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_calls = true
+disallow_any_generics = true
+warn_return_any = true
+no_implicit_reexport = true
+strict_equality = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.test"
+
+# ----------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+testpaths = ["veta", "tests"]
+python_files = ["test_*.py"]
+addopts = "--strict-markers --reuse-db"
+
+# ---------------------------------------------------------- import-linter
+# Reglas de la arquitectura (Descripción de la arquitectura, «Vista de módulos»; ADR-012):
+# 1. Todos dependen de plataforma; plataforma no depende de nadie.
+# 2. ingesta solo usa plataforma; lo demás va por eventos.
+# 3. hallazgos y entregables leen de los módulos de negocio; ninguno lee de ellos.
+# 4. Sin ciclos: un sentido va por evento.
+# Además, cada módulo tiene sus capas, y el dominio no conoce Django.
+[tool.importlinter]
+root_packages = ["veta"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Módulos: dependencias en un solo sentido (reglas 1 a 4)"
+type = "layers"
+layers = [
+    "veta.entregables",
+    "veta.hallazgos",
+    "veta.gira | veta.entorno",
+    "veta.territorial",
+    "veta.ingesta",
+    "veta.plataforma",
+    "veta.compartido",
+]
+
+[[tool.importlinter.contracts]]
+name = "Capas hexagonales dentro de cada módulo"
+type = "layers"
+containers = [
+    "veta.plataforma",
+    "veta.ingesta",
+    "veta.territorial",
+    "veta.gira",
+    "veta.entorno",
+    "veta.hallazgos",
+    "veta.entregables",
+]
+layers = ["adaptadores", "aplicacion", "puertos", "dominio"]
+exhaustive = false
+
+[[tool.importlinter.contracts]]
+name = "El dominio y lo compartido no conocen Django ni la base"
+type = "forbidden"
+source_modules = [
+    "veta.compartido",
+    "veta.plataforma.dominio",
+    "veta.ingesta.dominio",
+    "veta.territorial.dominio",
+    "veta.gira.dominio",
+    "veta.entorno.dominio",
+    "veta.hallazgos.dominio",
+    "veta.entregables.dominio",
+]
+forbidden_modules = ["django", "ninja", "django_q", "django_otp", "psycopg"]
+
+[[tool.importlinter.contracts]]
+name = "plataforma usa a otros módulos solo por su capa de aplicación"
+type = "forbidden"
+source_modules = ["veta.plataforma"]
+forbidden_modules = [
+    "veta.ingesta.dominio",
+    "veta.ingesta.puertos",
+    "veta.ingesta.adaptadores",
+    "veta.territorial.dominio",
+    "veta.territorial.puertos",
+    "veta.territorial.adaptadores",
+    "veta.gira.dominio",
+    "veta.gira.puertos",
+    "veta.gira.adaptadores",
+    "veta.entorno.dominio",
+    "veta.entorno.puertos",
+    "veta.entorno.adaptadores",
+    "veta.hallazgos.dominio",
+    "veta.hallazgos.puertos",
+    "veta.hallazgos.adaptadores",
+    "veta.entregables.dominio",
+    "veta.entregables.puertos",
+    "veta.entregables.adaptadores",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "ingesta usa a otros módulos solo por su capa de aplicación"
+type = "forbidden"
+source_modules = ["veta.ingesta"]
+forbidden_modules = [
+    "veta.plataforma.dominio",
+    "veta.plataforma.puertos",
+    "veta.plataforma.adaptadores",
+    "veta.territorial.dominio",
+    "veta.territorial.puertos",
+    "veta.territorial.adaptadores",
+    "veta.gira.dominio",
+    "veta.gira.puertos",
+    "veta.gira.adaptadores",
+    "veta.entorno.dominio",
+    "veta.entorno.puertos",
+    "veta.entorno.adaptadores",
+    "veta.hallazgos.dominio",
+    "veta.hallazgos.puertos",
+    "veta.hallazgos.adaptadores",
+    "veta.entregables.dominio",
+    "veta.entregables.puertos",
+    "veta.entregables.adaptadores",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "territorial usa a otros módulos solo por su capa de aplicación"
+type = "forbidden"
+source_modules = ["veta.territorial"]
+forbidden_modules = [
+    "veta.plataforma.dominio",
+    "veta.plataforma.puertos",
+    "veta.plataforma.adaptadores",
+    "veta.ingesta.dominio",
+    "veta.ingesta.puertos",
+    "veta.ingesta.adaptadores",
+    "veta.gira.dominio",
+    "veta.gira.puertos",
+    "veta.gira.adaptadores",
+    "veta.entorno.dominio",
+    "veta.entorno.puertos",
+    "veta.entorno.adaptadores",
+    "veta.hallazgos.dominio",
+    "veta.hallazgos.puertos",
+    "veta.hallazgos.adaptadores",
+    "veta.entregables.dominio",
+    "veta.entregables.puertos",
+    "veta.entregables.adaptadores",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "gira usa a otros módulos solo por su capa de aplicación"
+type = "forbidden"
+source_modules = ["veta.gira"]
+forbidden_modules = [
+    "veta.plataforma.dominio",
+    "veta.plataforma.puertos",
+    "veta.plataforma.adaptadores",
+    "veta.ingesta.dominio",
+    "veta.ingesta.puertos",
+    "veta.ingesta.adaptadores",
+    "veta.territorial.dominio",
+    "veta.territorial.puertos",
+    "veta.territorial.adaptadores",
+    "veta.entorno.dominio",
+    "veta.entorno.puertos",
+    "veta.entorno.adaptadores",
+    "veta.hallazgos.dominio",
+    "veta.hallazgos.puertos",
+    "veta.hallazgos.adaptadores",
+    "veta.entregables.dominio",
+    "veta.entregables.puertos",
+    "veta.entregables.adaptadores",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "entorno usa a otros módulos solo por su capa de aplicación"
+type = "forbidden"
+source_modules = ["veta.entorno"]
+forbidden_modules = [
+    "veta.plataforma.dominio",
+    "veta.plataforma.puertos",
+    "veta.plataforma.adaptadores",
+    "veta.ingesta.dominio",
+    "veta.ingesta.puertos",
+    "veta.ingesta.adaptadores",
+    "veta.territorial.dominio",
+    "veta.territorial.puertos",
+    "veta.territorial.adaptadores",
+    "veta.gira.dominio",
+    "veta.gira.puertos",
+    "veta.gira.adaptadores",
+    "veta.hallazgos.dominio",
+    "veta.hallazgos.puertos",
+    "veta.hallazgos.adaptadores",
+    "veta.entregables.dominio",
+    "veta.entregables.puertos",
+    "veta.entregables.adaptadores",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "hallazgos usa a otros módulos solo por su capa de aplicación"
+type = "forbidden"
+source_modules = ["veta.hallazgos"]
+forbidden_modules = [
+    "veta.plataforma.dominio",
+    "veta.plataforma.puertos",
+    "veta.plataforma.adaptadores",
+    "veta.ingesta.dominio",
+    "veta.ingesta.puertos",
+    "veta.ingesta.adaptadores",
+    "veta.territorial.dominio",
+    "veta.territorial.puertos",
+    "veta.territorial.adaptadores",
+    "veta.gira.dominio",
+    "veta.gira.puertos",
+    "veta.gira.adaptadores",
+    "veta.entorno.dominio",
+    "veta.entorno.puertos",
+    "veta.entorno.adaptadores",
+    "veta.entregables.dominio",
+    "veta.entregables.puertos",
+    "veta.entregables.adaptadores",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "entregables usa a otros módulos solo por su capa de aplicación"
+type = "forbidden"
+source_modules = ["veta.entregables"]
+forbidden_modules = [
+    "veta.plataforma.dominio",
+    "veta.plataforma.puertos",
+    "veta.plataforma.adaptadores",
+    "veta.ingesta.dominio",
+    "veta.ingesta.puertos",
+    "veta.ingesta.adaptadores",
+    "veta.territorial.dominio",
+    "veta.territorial.puertos",
+    "veta.territorial.adaptadores",
+    "veta.gira.dominio",
+    "veta.gira.puertos",
+    "veta.gira.adaptadores",
+    "veta.entorno.dominio",
+    "veta.entorno.puertos",
+    "veta.entorno.adaptadores",
+    "veta.hallazgos.dominio",
+    "veta.hallazgos.puertos",
+    "veta.hallazgos.adaptadores",
+]
+allow_indirect_imports = true

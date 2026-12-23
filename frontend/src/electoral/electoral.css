@@ -1,0 +1,447 @@
+/* Electoral (UI-06): la misma pantalla completa de UI-03 (territorial.css) más el selector de elección y
+   partido, las cifras del resumen, la matriz y la tabla de fuerza (en el teléfono, lista). Mínimo 12 px. */
+.electoral .terr-izquierda {
+  width: 380px;
+}
+.elec-selector {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.elec-selector label,
+.elec-actor {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.elec-selector select,
+.elec-actor select {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tinta);
+  font-size: 14px;
+}
+.elec-ruta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+}
+.elec-volver {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  color: var(--tinta);
+}
+.elec-panel .terr-panel-cuerpo {
+  overflow-y: auto;
+}
+.elec-cifras {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.elec-cifras dt {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.elec-cifras dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+.elec-desplazable {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.elec-matriz,
+.elec-fuerza {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.elec-matriz caption,
+.elec-fuerza caption {
+  text-align: left;
+  font-size: 12px;
+  color: var(--tinta-2);
+  padding-bottom: 4px;
+}
+.elec-matriz th,
+.elec-matriz td,
+.elec-fuerza th,
+.elec-fuerza td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--borde);
+  text-align: right;
+  white-space: nowrap;
+}
+.elec-matriz th[scope="row"],
+.elec-fuerza th[scope="row"],
+.elec-matriz thead th:first-child,
+.elec-fuerza thead th:first-child {
+  text-align: left;
+}
+.elec-fuerza thead button {
+  min-height: 32px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--tinta);
+  text-decoration: underline dotted;
+}
+.elec-modo {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.elec-modo label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.elec-candidaturas {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+.elec-candidaturas li {
+  margin-bottom: 6px;
+}
+.elec-insignia {
+  color: #005a36;
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .electoral .terr-izquierda {
+    width: auto;
+    right: 64px;
+  }
+  /* En el teléfono la fuerza territorial es una lista: cada municipio, un bloque con sus cifras rotuladas. */
+  .elec-fuerza thead {
+    display: none;
+  }
+  .elec-fuerza,
+  .elec-fuerza tbody,
+  .elec-fuerza tr,
+  .elec-fuerza th,
+  .elec-fuerza td {
+    display: block;
+    text-align: left;
+    white-space: normal;
+  }
+  .elec-fuerza tr {
+    padding: 6px 0;
+    border-bottom: 1px solid var(--borde);
+  }
+  .elec-fuerza td {
+    border: 0;
+    padding: 0;
+  }
+  .elec-fuerza td::before {
+    content: attr(data-etiqueta) ": ";
+    color: var(--tinta-2);
+  }
+}
+
+/* Capas de la campaña (E4): notas R10, marcas junto al dato, detalle, formulario de escenarios */
+.camp-nota {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-left: 3px solid #1a222d;
+  background: #f1f5f9;
+  font-size: 12px;
+}
+.camp-aviso {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 1px solid #f28c28;
+  border-radius: 8px;
+  color: #9a5b0b;
+  font-size: 13px;
+}
+.camp-marcas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.camp-marca {
+  padding: 0 6px;
+  border: 1px solid #9a5b0b;
+  border-radius: 999px;
+  color: #9a5b0b;
+  font-size: 12px;
+}
+.camp-etiqueta {
+  font-weight: 700;
+}
+.camp-detalle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  margin: 0 0 8px;
+}
+.camp-detalle dt {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.camp-detalle dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 13px;
+}
+.camp-conteo,
+.camp-notas,
+.camp-ranking {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  display: grid;
+  gap: 4px;
+}
+.camp-conteo {
+  list-style: none;
+  padding-left: 0;
+}
+.camp-ranking li span {
+  margin-right: 4px;
+}
+.camp-marcador {
+  margin: 8px 0;
+  font-size: 15px;
+}
+.camp-elegir,
+.camp-formulario {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.camp-elegir label,
+.camp-formulario label {
+  display: grid;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.camp-formulario input:not([type="checkbox"]):not([type="range"]),
+.camp-formulario select,
+.camp-formulario textarea,
+.camp-elegir select {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 14px;
+}
+.camp-formulario textarea {
+  padding: 8px;
+}
+.camp-formulario fieldset {
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.camp-transferencia {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding-left: 28px;
+}
+.camp-transferencia span {
+  grid-column: 1 / -1;
+}
+.camp-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.camp-primario {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--marca, #c8102e);
+  color: #fff;
+  font-weight: 700;
+}
+.camp-primario:disabled {
+  opacity: 0.6;
+}
+
+/* Accesos directos a la exportación (UI-12; E5, sesión 4). */
+.elec-exportar {
+  margin-top: 10px;
+}
+
+/* Gráficas pequeñas de la matriz y de la fuerza territorial (C-11). */
+.elec-mini {
+  margin: 4px 0 8px;
+}
+.elec-mini figcaption {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-2);
+  margin-bottom: 4px;
+}
+.elec-mini-lienzo {
+  width: 100%;
+}
+.elec-detalle summary {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #1e4e80;
+  cursor: pointer;
+}
+
+/* «Prioritarios sin visita» en lista compacta con barra (C-13). */
+.camp-prioritarios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.camp-prioritario {
+  display: grid;
+  grid-template-columns: 22px 14px minmax(0, 1fr) 72px 34px;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 6px;
+  text-align: left;
+  font-size: 13px;
+  color: var(--tinta);
+  border-radius: 6px;
+}
+button.camp-prioritario:hover,
+button.camp-prioritario:focus-visible {
+  background: #eef2f6;
+}
+.camp-prioritario-lugar {
+  font-weight: 700;
+  color: var(--marino, #1f2f46);
+  text-align: right;
+}
+.camp-prioritario-nombre {
+  display: grid;
+  min-width: 0;
+  font-weight: 600;
+}
+.camp-prioritario-nombre small {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--tinta-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.camp-prioritario-barra {
+  height: 8px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.camp-prioritario-barra > span {
+  display: block;
+  height: 100%;
+  background: var(--marino, #1f2f46);
+}
+.camp-prioritario-indice {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.camp-prioritarios-clave {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+
+/* Migas de dónde se está y pista para bajar a secciones (C-18). */
+.elec-migas {
+  display: grid;
+  gap: 6px;
+}
+.elec-migas ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.elec-migas li + li::before {
+  content: "›";
+  margin: 0 6px;
+  color: var(--tinta-3);
+}
+.elec-miga {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--marino, #1f2f46);
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--marino, #1f2f46);
+}
+.elec-miga:hover {
+  background: #eef2f6;
+}
+.elec-miga-actual {
+  font-weight: 700;
+  color: #000;
+}
+.elec-pista {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--dorado, #e0b04b);
+  background: #fdf6e7;
+  font-size: 12px;
+  color: var(--tinta);
+}
+
+/* C-22 (segunda parte): el selector y las migas van dentro del panel de la capa, en dos columnas. */
+.elec-selector-incrustado {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 -10px 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borde);
+  background: #f8fafc;
+}
+.elec-selector-incrustado > :not(label),
+.elec-selector-incrustado > label:nth-of-type(3) {
+  grid-column: 1 / -1;
+}
+.elec-selector-incrustado label {
+  min-width: 0;
+}
+.elec-selector-incrustado select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+}

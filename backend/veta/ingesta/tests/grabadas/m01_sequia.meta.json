@@ -1,0 +1,11 @@
+{
+  "url": "https://smn.conagua.gob.mx/tools/RESOURCES/Monitor%20de%20Sequia%20en%20Mexico/MunicipiosSequia.xlsx",
+  "codigo": 200,
+  "encabezados": {
+    "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "content-length": "2154580",
+    "last-modified": "Wed, 21 Oct 2026 23:57:31 GMT",
+    "etag": "\"20e054-65e628296f0c0\""
+  },
+  "grabada": "2026-11-06"
+}

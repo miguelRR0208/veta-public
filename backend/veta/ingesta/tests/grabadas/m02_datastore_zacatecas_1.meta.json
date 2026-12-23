@@ -1,0 +1,9 @@
+{
+  "url": "https://www.datos.gob.mx/api/3/action/datastore_search?resource_id=57fbd692-3e5c-4b1b-8621-694cb3a33035&fields=Ano%2CClave_Ent%2CEntidad%2CCve.+Municipio%2CMunicipio%2CBien+juridico+afectado%2CTipo+de+delito%2CSubtipo+de+delito%2CModalidad%2CEnero%2CFebrero%2CMarzo%2CAbril%2CMayo%2CJunio%2CJulio%2CAgosto%2CSeptiembre%2COctubre%2CNoviembre%2CDiciembre&limit=32000&filters=%7B%22Clave_Ent%22%3A%2232%22%7D&offset=0",
+  "codigo": 200,
+  "encabezados": {
+    "content-type": "application/json;charset=utf-8",
+    "content-length": "13840857"
+  },
+  "grabada": "2026-11-06"
+}

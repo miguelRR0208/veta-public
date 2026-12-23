@@ -1,0 +1,61 @@
+indicador_texto,indicador,territorio,agregacion,factor,tolerancia_relativa,tolerancia_absoluta,motivo,nota
+anio_propuesta_fondo_minero,,,unico,1,0,0,sin_registro_publico,Fecha de una iniciativa: se coteja contra la trayectoria (SITL)
+anios_de_inseguridad_en_fresnillo,,,unico,1,0,0,definicion_distinta,Apreciación sin medida oficial
+ataques_explosivos_contra_corporaciones,,,unico,1,0,0,sin_registro_publico,
+compensacion_minera_propuesta,,,unico,1,0,0,sin_registro_publico,Propuesta: no hay dato oficial
+convenio_capital_iluminada,,,unico,1,0,0,fuente_no_cargada,Contrato municipal: no está cargado
+convenios_con_gobierno_pct_ingresos,,,unico,1,0,0,sin_registro_publico,Ingresos de una empresa privada
+costo_extra_reparacion_luminarias,,,unico,1,0,0,fuente_no_cargada,
+costo_segundo_piso,,,unico,1,0,0,fuente_no_cargada,
+deficit_empleo_formal_acumulado,,,unico,1,0,0,definicion_distinta,Contrafactual (empleos que debieron crearse): no hay dato oficial
+desaprobacion_gobernador,,,unico,1,0,0,cifra_de_encuesta,
+empleados_empresas_propias,,,unico,1,0,0,sin_registro_publico,Empresas privadas del aspirante (R8)
+empleo_generado_por_mipymes,,,unico,1,0,0,fuente_no_cargada,
+empleos_formales_no_creados,,,unico,1,0,0,definicion_distinta,Contrafactual: no hay dato oficial
+empleos_formales_perdidos,,32,diferencia,-1,0.05,0,fuente_no_cargada,IMSS cuadro I.1 estatal (autorizado el 9 nov 2026); al cargarlo se pone el indicador. Solo se compara si habla del estado
+escrituras_entregadas,,,unico,1,0,0,fuente_no_cargada,
+escrituras_pendientes,,,unico,1,0,0,fuente_no_cargada,
+fondo_minero_monto_potencial_fresnillo,,,unico,1,0,0,definicion_distinta,Monto potencial (estimación): no hay dato oficial
+fondo_minero_monto_potencial_zacatecas,,,unico,1,0,0,definicion_distinta,Monto potencial (estimación): no hay dato oficial
+fondo_minero_recibido_zacatecas,,,unico,1,0,0,fuente_no_cargada,P-09: solicitud por PNT en curso
+fondo_minero_reparto_estados,,,unico,1,0,0,fuente_no_cargada,Reparto legal (LFD art. 275): no es un indicador cargado
+fondo_minero_reparto_municipios,,,unico,1,0,0,fuente_no_cargada,Reparto legal (LFD art. 275): no es un indicador cargado
+frijol_acopiado,,,unico,1,0,0,fuente_no_cargada,
+ganado_vendido_en_sequia,,,unico,1,0,0,fuente_no_cargada,
+gubernaturas_que_dependieron_del_pt,,,unico,1,0,0,sin_registro_publico,
+homicidios_capital,,32056,unico,1,0,0,fuente_no_cargada,Víctimas de homicidio en la capital: falta el archivo municipal de víctimas del SESNSP; I-040 cuenta carpetas (otra definición)
+intencion_bruta_lalo_sin_renteria,,,unico,1,0,0,cifra_de_encuesta,
+intencion_efectiva_solano_sin_renteria,,,unico,1,0,0,cifra_de_encuesta,
+inversion_infraestructura_escolar_capital,,,unico,1,0,0,fuente_no_cargada,
+inversion_pavimentacion_capital,,,unico,1,0,0,fuente_no_cargada,
+kilometros_de_fibra_empresa_x,,,unico,1,0,0,sin_registro_publico,Empresa de un actor (R8)
+lavado_de_dinero_china_carteles,,,unico,1,0,0,sin_registro_publico,
+localidades_con_red_empresa_x,,,unico,1,0,0,sin_registro_publico,Empresa de un actor (R8)
+longitud_ducto_milpillas,,,unico,1,0,0,fuente_no_cargada,
+lugar_nacional_en_depresion,,,unico,1,0,0,fuente_no_cargada,ENBIARE o ENSANUT no están cargadas
+maestros_que_no_usan_libros_nem,,,unico,1,0,0,sin_registro_publico,
+meta_empleos_formales_anual,,,unico,1,0,0,definicion_distinta,Meta: no hay dato oficial
+municipios_con_obra_del_fondo_minero,,,unico,1,0,0,fuente_no_cargada,P-09
+municipios_con_red_empresa_x,,,unico,1,0,0,sin_registro_publico,Empresa de un actor (R8); no se usan datos de clientes
+municipios_en_convenio_de_concurrencia,,,unico,1,0,0,fuente_no_cargada,
+participacion_autos_chinos_en_mercado,,,unico,1,0,0,fuente_no_cargada,
+participacion_chile_del_tajin_zacatecano,,,unico,1,0,0,fuente_no_cargada,
+participacion_mezcal_oaxaqueno_en_ventas,,,unico,1,0,0,fuente_no_cargada,
+peso_mineria_en_pib_estatal,I-020,32,unico,1,0,1,,Participación de la minería en el valor agregado del estado a precios corrientes; confirmar la clave del valor al cargar el PIBE. Sin año declarado: último año con marca
+peso_turismo_en_pib_estatal,,,unico,1,0,0,fuente_no_cargada,Cuenta Satélite del Turismo no cargada
+plazas_docentes_federalizadas,,,unico,1,0,0,fuente_no_cargada,
+precio_diesel,,,unico,1,0,0,fuente_no_cargada,
+precio_frijol_acopio,,,unico,1,0,0,fuente_no_cargada,
+recaudacion_estatal_propia,,,unico,1,0,0,fuente_no_cargada,Cuenta Pública estatal no cargada
+recaudacion_impuesto_sobre_nomina,,,unico,1,0,0,fuente_no_cargada,Cuenta Pública estatal no cargada; el acuerdo de la Sefin reparte participaciones y no es la recaudación
+rechazo_segundo_piso,,,unico,1,0,0,cifra_de_encuesta,
+recursos_milpillas_no_ejercidos_2019,,,unico,1,0,0,fuente_no_cargada,
+recursos_milpillas_pef_2026,,,unico,1,0,0,fuente_no_cargada,PEF 2026 no está en la carpeta
+reduccion_indices_inseguridad_capital,,,unico,1,0,0,definicion_distinta,No dice qué índice
+remesas_anuales,I-061,32,suma,1,0.05,0,,Banxico CE166: suma de 4 trimestres en millones de dólares (total estatal); confirmar clave y unidad al cargar E7. Sin año declarado: último año completo con marca
+remesas_perdida_por_tipo_de_cambio,,,unico,1,0,0,definicion_distinta,Cálculo del actor: no hay dato oficial
+superficie_desertica_o_semidesertica,,,unico,1,0,0,fuente_no_cargada,
+superficie_temporal_de_frijol_sembrada,,,unico,1,0,0,definicion_distinta,Avance de siembras: I-070 es el cierre del año agrícola
+tasa_derecho_especial_mineria,,,unico,1,0,0,fuente_no_cargada,Tasa legal (LFD): no es un indicador cargado
+tasa_derecho_extraordinario_oro_plata,,,unico,1,0,0,fuente_no_cargada,Tasa legal (LFD): no es un indicador cargado
+zacatecanos_en_estados_unidos,,,unico,1,0,0,fuente_no_cargada,CONAPO o ACS no cargados

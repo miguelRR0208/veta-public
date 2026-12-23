@@ -1,0 +1,12 @@
+{% extends "admin/change_list.html" %}
+
+{% block object-tools-items %}
+  <li><a href="{{ consolidar }}" class="addlink">Consolidar afirmaciones</a></li>
+{% endblock %}
+
+{% block content_title %}
+  <h1>Propuestas</h1>
+  <p>Propuestas de gobierno: las del paquete y las consolidadas en VETA desde afirmaciones de tipo propuesta o
+  compromiso. Mientras una afirmación no se consolida, los temas y los hallazgos la cuentan «por consolidar».
+  Las del paquete se corrigen en su origen; las de VETA se pueden retirar.</p>
+{% endblock %}

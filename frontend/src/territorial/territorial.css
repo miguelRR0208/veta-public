@@ -1,0 +1,1359 @@
+/* Inteligencia territorial (UI-03): pantalla completa como FIGMA y la CRT (guía de diseño, 3 nov).
+   Paneles translúcidos con la paleta de la guía; texto de 12 px como mínimo; en el teléfono, hoja inferior. */
+.territorial {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #eef2f6;
+}
+/* C-30: MapLibre agrega `.maplibregl-map { position: relative }`, con la misma especificidad. Si esta hoja ya
+   estaba cargada por otra pantalla (Hallazgos, Entregables, Encuestas, Entorno), la de MapLibre quedaba después
+   y el lienzo se quedaba con altura 0. Con las dos clases, esta regla gana sin depender del orden de carga. */
+.mapa-lienzo,
+.mapa-lienzo.maplibregl-map {
+  position: absolute;
+  inset: 0;
+}
+.superficie {
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  box-shadow: 0 4px 18px rgb(26 34 45 / 0.1);
+}
+.territorial .aviso {
+  margin: 0;
+}
+.terr-izquierda {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 340px;
+  max-height: calc(100dvh - 190px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 5;
+}
+.terr-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 4px 14px 4px 4px;
+}
+.terr-menu .marca-corta {
+  display: inline;
+  color: var(--tinta);
+  font-size: 24px;
+}
+.terr-menu-boton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  color: var(--tinta-2);
+}
+.terr-menu-boton:hover {
+  background: var(--lienzo);
+}
+.terr-menu-titulo {
+  font-size: 12px;
+  color: var(--tinta-2);
+  border-left: 1px solid var(--borde);
+  padding-left: 12px;
+}
+.terr-menu-lista {
+  background: var(--grafito);
+  width: min(320px, calc(100vw - 32px));
+  max-height: 70dvh;
+  overflow-y: auto;
+  padding: 8px;
+  z-index: 20;
+}
+.terr-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+/* Encabezado verde con letra blanca y flecha (decisión del 3 nov): que se note que se despliega. */
+.terr-panel-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 16px;
+  text-align: left;
+  color: #fff;
+  background: var(--verde);
+}
+.terr-panel-cabeza:hover {
+  background: #004a2c;
+}
+.terr-panel-cabeza > span:nth-child(2) {
+  flex: 1;
+}
+.terr-panel-cabeza strong {
+  display: block;
+  color: #fff;
+  font-size: 15px;
+}
+.terr-panel-cabeza small {
+  display: block;
+  color: #e6f2ec;
+  font-size: 12px;
+}
+.terr-desplegar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.16);
+  transition: transform 0.2s;
+}
+[aria-expanded="true"] > .terr-desplegar {
+  transform: rotate(180deg);
+}
+.terr-panel-cuerpo {
+  overflow-y: auto;
+  padding: 0 10px 12px;
+  border-top: 1px solid var(--borde);
+}
+/* Buscador de indicadores (C-10): fijo arriba del panel mientras se recorre la lista. */
+.terr-panel-busqueda {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -10px 4px;
+  padding: 8px 14px;
+  color: var(--tinta-3);
+  background: rgb(255 255 255 / 0.98);
+  border-bottom: 1px solid var(--borde);
+}
+.terr-panel-busqueda input {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--tinta);
+  font: inherit;
+  font-size: 13px;
+}
+/* Buscador de la ficha (C-27): el mismo campo, arriba de las pestañas. */
+.terr-ficha-busqueda {
+  margin-top: 10px;
+}
+.terr-ficha-ambito {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.terr-resultados-indicador {
+  max-height: none;
+  border-top: 0;
+}
+.terr-resultados-indicador button {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--tinta);
+}
+.terr-resultados-indicador small {
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+.terr-ambito-boton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 6px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--tinta);
+  border-radius: 6px;
+}
+.terr-ambito-boton:hover {
+  background: var(--lienzo);
+}
+.terr-ambito-boton svg {
+  margin-left: auto;
+  color: var(--tinta-3);
+  transition: transform 0.2s;
+}
+.terr-ambito-boton[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.terr-punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2b6cb0;
+}
+.terr-ambito-cuerpo {
+  padding: 0 8px 8px 14px;
+}
+.terr-ambito-cuerpo fieldset {
+  border: 0;
+  margin: 0;
+  padding: 4px 0;
+}
+.terr-ambito-cuerpo legend {
+  font-size: 12px;
+  color: var(--tinta-3);
+  letter-spacing: 0.5px;
+}
+.terr-opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--tinta-2);
+  cursor: pointer;
+}
+.terr-opcion input {
+  margin-top: 3px;
+  accent-color: #2b6cb0;
+}
+.terr-opcion small {
+  margin-left: auto;
+  color: var(--tinta-3);
+  font-size: 12px;
+}
+.terr-acerca {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.terr-herramientas {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 6;
+}
+.terr-herramientas button {
+  display: grid;
+  place-items: center;
+  /* No se encogen cuando la columna no cabe (teléfono con la hoja abierta): la columna se desplaza. */
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  color: var(--tinta-2);
+}
+.terr-herramientas button:hover:not(:disabled),
+.terr-herramientas button[aria-pressed="true"] {
+  color: #1e4e80;
+  background: #e8f0f8;
+}
+.terr-herramientas button:disabled {
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+.terr-buscador {
+  position: absolute;
+  top: 16px;
+  right: 68px;
+  width: min(360px, calc(100vw - 96px));
+  z-index: 7;
+  padding: 6px;
+}
+.terr-buscador-campo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+  color: var(--tinta-3);
+}
+.terr-buscador-campo input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font: inherit;
+}
+.terr-buscador-campo button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+.terr-resultados {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 4px 0 0;
+  border-top: 1px solid var(--borde);
+  max-height: 50dvh;
+  overflow-y: auto;
+}
+.terr-resultados button {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  text-align: left;
+  border-radius: 6px;
+}
+.terr-resultados button:hover {
+  background: var(--lienzo);
+}
+/* Abajo a la derecha, junto a los botones: no choca con el panel ni con la ficha abierta. */
+.terr-abajo {
+  position: absolute;
+  left: 380px;
+  right: 72px;
+  bottom: 32px;
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 4;
+}
+.terr-abajo > * {
+  pointer-events: auto;
+}
+.terr-leyenda {
+  max-width: 320px;
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.terr-leyenda-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  text-align: left;
+}
+.terr-leyenda-cabeza strong {
+  flex: 1;
+  color: var(--tinta);
+  font-size: 13px;
+}
+.terr-leyenda-cabeza .terr-desplegar {
+  width: 24px;
+  height: 24px;
+  color: var(--tinta-2);
+  background: var(--lienzo);
+}
+.terr-leyenda ul {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+}
+.terr-leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+.terr-muestra {
+  width: 22px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgb(26 34 45 / 0.25);
+  flex-shrink: 0;
+}
+.terr-muestra-vacia {
+  border-style: dashed;
+}
+.terr-sentido {
+  font-weight: 600;
+  color: var(--tinta);
+}
+.terr-fuente {
+  margin-top: 6px;
+  color: var(--tinta-3);
+  font-size: 12px;
+}
+.terr-creditos {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  max-width: calc(100vw - 16px);
+  padding: 2px 8px;
+  font-size: 12px;
+  color: var(--tinta-2);
+  background: rgb(255 255 255 / 0.85);
+  border-radius: 4px;
+  z-index: 4;
+}
+.terr-ventana {
+  position: absolute;
+  width: 290px;
+  /* Dentro de la pantalla aunque traiga mucho (C-17): lo que sobre se desplaza dentro de la ventana. */
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  padding: 16px 18px;
+  z-index: 8;
+  transform: translate(-50%, calc(-100% - 14px));
+}
+.terr-ventana[data-anclada="false"] {
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.terr-ventana h2 {
+  font-size: 22px;
+  margin-top: 4px;
+}
+.terr-ventana-ceja {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--tinta-3);
+}
+.terr-ventana-cerrar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  color: var(--tinta-3);
+}
+.terr-ventana-indicador {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--borde);
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.terr-ventana-valor {
+  font-family: var(--font-titulo);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--tinta);
+}
+.terr-marcas {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  color: var(--aviso-texto);
+  font-size: 12px;
+}
+.terr-tabla {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(720px, calc(100vw - 32px));
+  max-height: 85dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  z-index: 30;
+  background: var(--tarjeta);
+}
+.terr-tabla h2 {
+  font-size: 18px;
+}
+.terr-tabla h3 {
+  font-size: 14px;
+  margin-top: 14px;
+}
+.terr-tabla .boton-cerrar {
+  align-self: flex-end;
+  color: var(--tinta);
+  border-color: var(--borde-2);
+}
+.terr-tabla-desplazable {
+  overflow: auto;
+  margin-top: 10px;
+}
+.terr-tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.terr-tabla caption {
+  text-align: left;
+  color: var(--tinta-2);
+  padding-bottom: 8px;
+}
+.terr-tabla th,
+.terr-tabla td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--borde);
+}
+
+/* --- Ficha del municipio (UI-04, commit 15): el panel se ensancha a 440 px mientras está abierta. */
+.terr-izquierda:has(.terr-panel[data-ficha="true"]) {
+  width: 440px;
+}
+.terr-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--verde);
+  font-weight: 600;
+}
+.terr-volver:hover {
+  background: var(--ok-fondo);
+}
+.terr-ver-ficha {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--verde);
+  font-weight: 600;
+}
+.terr-ver-ficha:hover {
+  background: #004a2c;
+}
+.terr-ficha {
+  padding: 4px 6px 8px;
+}
+.terr-ficha h2 {
+  font-size: 22px;
+}
+.terr-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.terr-resumen > div {
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--lienzo);
+}
+.terr-resumen dt {
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+.terr-resumen dd {
+  margin: 2px 0 0;
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  color: var(--tinta);
+}
+.terr-pestanas {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--borde);
+  scrollbar-width: thin;
+}
+.terr-pestanas button {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--tinta-2);
+  border-bottom: 3px solid transparent;
+  font-weight: 600;
+}
+.terr-pestanas button[aria-selected="true"] {
+  color: var(--verde);
+  border-bottom-color: var(--verde);
+}
+.terr-pestana h3 {
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+.terr-cifra {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--tarjeta);
+}
+.terr-cifra header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.terr-cifra h4 {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+.terr-cifra-valor {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.terr-cifra-valor strong {
+  font-family: var(--font-titulo);
+  font-size: 24px;
+  color: var(--tinta);
+}
+.terr-cifra-valor span,
+.terr-cifra-detalle {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.terr-franja-grafica {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin-top: 6px;
+}
+.terr-franja-clave {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+.terr-clave-punto,
+.terr-clave-gris {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c8102e;
+}
+.terr-clave-gris {
+  margin-left: 6px;
+  background: rgb(100 116 139 / 0.45);
+}
+.terr-clave-linea {
+  display: inline-block;
+  width: 0;
+  height: 12px;
+  margin-left: 6px;
+  border-left: 1.5px dashed var(--grafito);
+}
+.terr-nota {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--tinta-3);
+}
+.terr-origen-boton {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--tinta-2);
+}
+.terr-origen-boton:hover {
+  background: var(--lienzo);
+}
+.terr-origen {
+  position: relative;
+  width: min(340px, calc(100vw - 24px));
+  padding: 14px 16px;
+  z-index: 40;
+  font-size: 12px;
+  background: var(--tarjeta);
+}
+.terr-origen h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.terr-origen dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  margin: 0;
+}
+.terr-origen dt {
+  color: var(--tinta-3);
+}
+.terr-origen dd {
+  margin: 0;
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .terr-izquierda:has(.terr-panel[data-ficha="true"]) {
+    width: auto;
+  }
+  /* La hoja inferior queda por encima de la columna de botones. */
+  .terr-izquierda {
+    z-index: 10;
+  }
+  .terr-resumen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .terr-izquierda {
+    top: 12px;
+    left: 12px;
+    right: 64px;
+    width: auto;
+    max-height: none;
+  }
+  .terr-menu-titulo {
+    display: none;
+  }
+  /* El panel de ámbitos se vuelve hoja inferior. */
+  /* La hoja sube al abrirse: cerrada, la flecha apunta hacia arriba; abierta, hacia abajo. */
+  .terr-panel-cabeza[aria-expanded="false"] > .terr-desplegar {
+    transform: rotate(180deg);
+  }
+  .terr-panel-cabeza[aria-expanded="true"] > .terr-desplegar {
+    transform: none;
+  }
+  .terr-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 60dvh;
+    border-radius: 16px 16px 0 0;
+    z-index: 9;
+  }
+  .terr-herramientas {
+    top: 12px;
+    right: 12px;
+  }
+  .terr-buscador {
+    top: 72px;
+    left: 12px;
+    right: 64px;
+    width: auto;
+  }
+  .terr-abajo {
+    left: 12px;
+    right: 64px;
+    bottom: 92px;
+  }
+  .terr-leyenda {
+    max-width: 100%;
+  }
+  /* Los créditos (OpenStreetMap, INEGI, NASA) siguen visibles sobre la hoja inferior. */
+  .terr-creditos {
+    left: 12px;
+    right: auto;
+    bottom: 62px;
+    max-width: calc(100vw - 88px);
+  }
+  .terr-ventana,
+  .terr-ventana[data-anclada="false"] {
+    position: fixed;
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 92px;
+    width: auto;
+    transform: none;
+  }
+}
+
+/* Selector de capa del mapa único (decisión del 5 nov) */
+.terr-capas {
+  margin: 0;
+  padding: 8px 12px 10px;
+  border: 0;
+  display: grid;
+  gap: 6px;
+}
+.terr-capas legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-family: Manrope, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+}
+.terr-capas-grupo {
+  display: grid;
+  gap: 2px;
+}
+.terr-capas-grupo small {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.terr-capas-grupo > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.terr-capa {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.terr-capa input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.terr-capa[data-activa="true"] {
+  border-color: #005a36;
+  background: #005a36;
+  color: #fff;
+  font-weight: 700;
+}
+.terr-capa:has(input:focus-visible) {
+  outline: 2px solid #1a222d;
+  outline-offset: 2px;
+}
+.terr-campana {
+  margin: 0;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.terr-muestra[data-trama="si"] {
+  background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.8) 0 2px, transparent 2px 6px) !important;
+}
+
+/* Teléfono: el selector de capa va en una sola fila desplazable para no tapar el mapa ni el buscador. */
+@media (max-width: 767px) {
+  .terr-capas {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 6px 8px;
+    overflow-x: auto;
+  }
+  .terr-capas legend,
+  .terr-capas-grupo small {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .terr-capas-grupo,
+  .terr-capas-grupo > div {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .terr-capa {
+    flex: none;
+    min-height: 32px;
+  }
+  .terr-campana {
+    flex: none;
+    white-space: nowrap;
+  }
+  .terr-buscador {
+    top: 124px;
+    z-index: 11;
+  }
+}
+
+/* Teléfono: con la hoja inferior abierta, la columna de botones cabe en el espacio libre de arriba (se
+   desplaza si no alcanza), para que ningún botón quede tapado a medias por la hoja. */
+@media (max-width: 767px) {
+  .terr-panel[data-abierto="true"] {
+    height: 60dvh;
+  }
+  .territorial:has(.terr-panel[data-abierto="true"]) .terr-herramientas {
+    max-height: calc(40dvh - 24px);
+    overflow-y: auto;
+  }
+}
+
+/* «Lo que destaca» en la ficha (E5, sesión 4; diseño del 6 nov): bloque bajo el resumen. */
+.terr-resumen-informativo {
+  margin: 0 0 4px;
+}
+.terr-destaca {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--marca);
+  border-radius: 8px;
+  background: var(--tarjeta);
+}
+.terr-destaca h3 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+.terr-destaca .terr-nota {
+  margin-top: 6px;
+}
+.terr-destaca-lista li + li {
+  border-top: 1px solid var(--borde);
+}
+.terr-destaca-boton,
+.terr-destaca-texto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 0;
+  text-align: left;
+  color: var(--tinta);
+}
+.terr-destaca-boton:hover {
+  background: var(--lienzo);
+}
+.terr-destaca-boton > span:first-child {
+  flex: 1 1 220px;
+}
+.terr-destaca-flecha {
+  margin-left: auto;
+  color: var(--verde);
+  font-weight: 700;
+}
+
+
+/* Comparador (UI-05, E7 Sesión 4): tarjetas una debajo de otra, a 390 px (RT-17). */
+.comp {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.comp-ayuda {
+  margin: 0;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.comp-elegir {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.comp-elegir > label {
+  font-weight: 700;
+  font-size: 12px;
+}
+.comp-elegidos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.comp-elegidos li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--lienzo);
+  font-size: 12px;
+}
+.comp-elegidos button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.comp-indicadores {
+  padding: 12px;
+}
+.comp-indicadores summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+.comp-indicadores fieldset {
+  border: 0;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.comp-indicadores legend {
+  font-weight: 700;
+  font-size: 12px;
+  padding: 0;
+}
+.comp-acciones {
+  display: flex;
+  justify-content: flex-end;
+}
+.comp-exportar {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #c8102e;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+.comp-exportar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.comp-tarjetas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.comp-tarjeta {
+  padding: 12px;
+}
+.comp-tarjeta-cabeza {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.comp-tarjeta-cabeza h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.comp-nivel {
+  font-size: 12px;
+  color: var(--tinta-suave, #64748b);
+}
+.comp-filas {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.comp-fila {
+  padding: 10px 0;
+  border-top: 1px solid var(--borde);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.comp-fila-nombre {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.comp-fila-nombre small {
+  font-weight: 400;
+  white-space: nowrap;
+}
+.comp-fila-valor {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.comp-fila p {
+  margin: 0;
+}
+.comp-insignia {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  font-size: 12px;
+}
+.comp-insignia[data-presentacion="estatal"] {
+  border-color: #005a36;
+  color: #005a36;
+}
+.comp-insignia[data-presentacion="sin_dato"] {
+  border-color: #9a5b0b;
+  color: #9a5b0b;
+}
+
+/* Panel de capas (UI-03, E7 Sesión 4): un botón lo abre; el panel es un diálogo. */
+.capas-panel,
+.capas-ficha {
+  width: min(92vw, 480px);
+  max-height: 85dvh;
+  overflow: auto;
+  padding: 16px;
+}
+.capas-panel h3 {
+  margin: 12px 0 4px;
+  font-size: 14px;
+}
+.capas-grupo ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.capas-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--borde);
+}
+.capas-interruptor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.capas-interruptor input {
+  width: 20px;
+  height: 20px;
+}
+.capas-opacidad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 12px;
+}
+.capas-opacidad input[type="range"] {
+  width: 110px;
+}
+.capas-info {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--verde, #005a36);
+  cursor: pointer;
+}
+.capas-ficha p {
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------------------------------------------------------
+   Contraste de los seleccionables (C-16, 13 nov 2026; maqueta «Marino completo» aprobada por el usuario):
+   - «Ver en el mapa» y las cabeceras de los paneles: fondo marino mate, texto blanco.
+   - Las capas: botones blancos con texto negro; la elegida, marino claro con texto blanco y borde dorado.
+   - Los desplegables (ámbitos y piezas de los paneles): franja marino a la izquierda, texto negro.
+   --------------------------------------------------------------------------------------------------------- */
+.terr-capas.superficie {
+  background: var(--marino);
+  border-color: var(--marino);
+  color: #fff;
+}
+.terr-capas legend {
+  color: #fff;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.terr-capas-grupo small {
+  color: var(--marino-texto-2);
+}
+.terr-capa {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+}
+.terr-capa:hover {
+  background: #eef2f6;
+}
+.terr-capa[data-activa="true"] {
+  border: 2px solid var(--dorado);
+  background: var(--marino-2);
+  color: #fff;
+}
+.terr-capa:has(input:focus-visible) {
+  outline: 2px solid var(--dorado);
+}
+.terr-campana {
+  color: var(--marino-texto-2);
+}
+.terr-campana b {
+  color: #fff;
+}
+.terr-panel-cabeza {
+  background: var(--marino);
+}
+.terr-panel-cabeza:hover {
+  background: var(--marino-2);
+}
+.terr-panel-cabeza small {
+  color: var(--marino-texto-2);
+}
+.terr-ambito-boton {
+  margin-top: 4px;
+  padding-left: 12px;
+  color: #000;
+  box-shadow: inset 4px 0 0 var(--marino);
+  border-radius: 0 6px 6px 0;
+}
+.terr-ambito-boton:hover {
+  background: #eef2f6;
+}
+.terr-ambito-boton[aria-expanded="true"] {
+  background: #eef2f6;
+}
+.terr-ambito-boton svg {
+  color: var(--marino);
+}
+
+/* «Ver en el mapa» en dos listas desplegables (C-20). */
+.terr-capas-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 2px 0;
+  text-align: left;
+  font-size: 12px;
+  color: var(--marino-texto-2);
+}
+.terr-capas-cabeza:hover {
+  color: #fff;
+}
+.terr-capas-cabeza b {
+  padding: 1px 8px;
+  border: 1px solid var(--dorado);
+  border-radius: 999px;
+  font-size: 12px;
+  color: #fff;
+}
+.terr-capas-cabeza svg {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+.terr-capas-cabeza[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.terr-capas-cabeza:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 2px;
+}
+.terr-capas-grupo > div[hidden] {
+  display: none;
+}
+@media (max-width: 767px) {
+  .terr-capas-cabeza {
+    flex: none;
+    width: auto;
+    padding: 0 8px;
+    border: 1px solid var(--marino-texto-2);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+}
+
+/* Línea roja bajo «Ver en el mapa» (13 nov 2026): #E8364A contrasta 3.3:1 con el marino. */
+.terr-capas legend {
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+  border-bottom: 3px solid #e8364a;
+}
+@media (max-width: 767px) {
+  .terr-capas.superficie {
+    border-bottom: 3px solid #e8364a;
+  }
+}
+
+/* «Zacatecas en cifras» (C-09): desde C-26 es una ventana aparte, centrada, con borde marino a la izquierda. */
+.terr-ventana.terr-cifras {
+  width: min(380px, calc(100% - 32px));
+  border-left: 4px solid var(--marino);
+}
+.terr-cifras-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+.terr-cifras-lista li {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #eef2f6;
+}
+.terr-cifras-lista b {
+  font-family: var(--font-titulo);
+  font-size: 18px;
+  color: #000;
+}
+.terr-cifras-lista span {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--tinta);
+}
+.terr-cifras-lista small {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+
+/* Cifra aproximada bajo el porcentaje (C-07). */
+.terr-aproximado {
+  margin: 2px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+
+/* C-22 (13 nov 2026): el panel de la capa ya no se aplasta. Arriba se apilan el menú, «Ver en el mapa», el selector de
+   elección con sus migas y «Zacatecas en cifras»; con la altura fija de la columna, el panel quedaba de unos
+   cuantos píxeles y los desplegables «no abrían». Ahora el panel guarda una altura mínima y, si no cabe todo, la
+   columna entera se desplaza. */
+@media (min-width: 768px) {
+  .terr-izquierda {
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .terr-izquierda > * {
+    flex-shrink: 0;
+  }
+  /* El panel ocupa todo lo que queda abajo del selector de capa; su cuerpo es el único que se desplaza. */
+  .terr-izquierda > .terr-panel {
+    flex: 1 1 auto;
+    min-height: min(360px, calc(100dvh - 120px));
+  }
+}

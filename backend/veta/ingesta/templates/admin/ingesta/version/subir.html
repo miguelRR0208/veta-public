@@ -1,0 +1,37 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a>
+  &rsaquo; <a href="{% url 'admin:ingesta_version_changelist' %}">Versiones</a>
+  &rsaquo; Subir paquete
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <p>
+    Sube el archivo (un ZIP o un libro de Excel) desde tu navegador, sin copiar nada a ninguna carpeta. Se registra al momento: antes
+    revisa el permiso del conjunto y que no traiga columnas de datos personales. Después el sistema lo procesa
+    solo; si la campaña activa tiene activada la opción «Recibir los hallazgos del paquete de discurso», sus
+    hallazgos entran en borrador. Tamaño máximo: {{ maximo_kb }} KB; lo más grande se deja en la carpeta de entrada.
+  </p>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {{ formulario.non_field_errors }}
+    <fieldset class="module aligned">
+      {% for campo in formulario %}
+        <div class="form-row">
+          {{ campo.errors }}
+          {{ campo.label_tag }} {{ campo }}
+          {% if campo.help_text %}<div class="help">{{ campo.help_text }}</div>{% endif %}
+        </div>
+      {% endfor %}
+    </fieldset>
+    <div class="submit-row">
+      <input type="submit" class="default" value="Subir paquete">
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "admin/change_list.html" %}
+
+{% block extrahead %}{{ block.super }}{% if recargar %}<script>(() => {
+  // C-60: recarga cada 20 s mientras se transcribe, salvo que se esté escribiendo o algo haya cambiado.
+  let tocado = false
+  document.addEventListener("input", () => { tocado = true })
+  setInterval(() => {
+    const a = document.activeElement
+    if (tocado || (a && a.matches("input, select, textarea"))) return
+    location.reload()
+  }, 20000)
+})()</script>{% endif %}{% endblock %}
+
+{% block content %}
+<div class="module" style="padding: 0.5rem 1rem;">
+  <p>
+    Ventana de transcripción: <strong>{{ ventana }}</strong> (de uno en uno) ·
+    En cola: <strong>{{ en_cola }}</strong> videos{% if audios %} y <strong>{{ audios|length }}</strong> audios propios{% endif %} ·
+    <strong>{{ horas_audio }}</strong> h de audio · unas <strong>{{ noches }}</strong> noches
+    {% if sin_duracion %}(sin contar {{ sin_duracion }} audios propios de duración desconocida){% endif %}
+  </p>
+  {% if en_cola or audios %}
+  <form method="post" action="{% url 'admin:entorno_videocola_transcribir_cola' %}" style="margin-bottom: 0.75rem;">
+    {% csrf_token %}
+    <button type="submit" class="default">Transcribir la cola ahora</button>
+    <span class="help">Videos y audios propios, de uno en uno, sin esperar la ventana. Ocupa el procesador mientras dura.</span>
+  </form>
+  {% endif %}
+  {% if recargar %}<p class="help">Se actualiza sola cada 20 segundos mientras se transcribe.</p>{% endif %}
+  <form method="post" action="{% url 'admin:entorno_videocola_agregar' %}" class="aligned">
+    {% csrf_token %}
+    {% for campo in alta %}
+      <span style="display: inline-block; margin: 0 1rem 0.5rem 0;">{{ campo.label_tag }} {{ campo }}</span>
+    {% endfor %}
+    <button type="submit" class="default">Agregar</button>
+    <div class="help">Un solo video de YouTube por URL; las listas de reproducción y los canales no se aceptan.</div>
+  </form>
+  {% if audios %}
+  <h3>Audios propios en la misma cola</h3>
+  <ul>
+    {% for a in audios %}
+      <li><a href="{% url 'admin:entorno_archivopropio_ficha' a.pk %}">{{ a.titulo }}</a> · {{ a.estado.nombre }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{{ block.super }}
+{% endblock %}

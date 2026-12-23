@@ -1,0 +1,80 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrahead %}{{ block.super }}{% if video.estado_id == "descargando" or video.estado_id == "transcribiendo" %}<script>(() => {
+  // C-60: recarga cada 20 s mientras se transcribe, salvo que se esté escribiendo o algo haya cambiado.
+  let tocado = false
+  document.addEventListener("input", () => { tocado = true })
+  setInterval(() => {
+    const a = document.activeElement
+    if (tocado || (a && a.matches("input, select, textarea"))) return
+    location.reload()
+  }, 20000)
+})()</script>{% endif %}{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a>
+  &rsaquo; <a href="{% url 'admin:entorno_videocola_changelist' %}">Bandeja de videos</a>
+  &rsaquo; {{ video.video_id }}
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <h2>{{ video.titulo|default:video.video_id }}</h2>
+  <p>
+    {% if video.medio %}{{ video.medio.nombre }}{% if video.medio.es_propio %} <strong>(medio propio)</strong>{% endif %}{% else %}{{ video.canal|default:"Canal sin datos" }}{% endif %}
+    · Fecha de publicación: {{ video.fecha_publicacion|date:"Y-m-d"|default:"sin fecha" }}
+    · Duración: {{ duracion }} · Tipo: {{ video.tipo.nombre }} · Prioridad: {{ video.prioridad.nombre }}
+  </p>
+  <p>
+    <a href="{{ video.url }}" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a> (otra pestaña; VETA no lo carga)
+    · Estado: <strong>{{ video.estado.nombre }}</strong> · Avance: {{ avance }}
+    {% if video.modelo %}· Modelo: {{ video.modelo }}{% endif %}
+    {% if video.intentos %}· Intentos: {{ video.intentos }}{% endif %}
+  </p>
+  {% if video.error %}<p class="errornote">{{ video.error }}</p>{% endif %}
+  {% if video.descarte_motivo %}<p>Descartado: {{ video.descarte_motivo }}{% if video.descarte_texto %} — {{ video.descarte_texto }}{% endif %}</p>{% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="submit-row">
+      {% if puede.transcribir_ahora %}<button type="submit" name="accion" value="transcribir_ahora" class="default">Transcribir ahora</button>{% endif %}
+      {% if puede.cancelar %}<button type="submit" name="accion" value="cancelar">Cancelar</button>{% endif %}
+      {% if puede.reintentar %}<button type="submit" name="accion" value="reintentar">Reintentar</button>{% endif %}
+      <button type="submit" name="accion" value="subtitulos">Traer subtítulos (solo triaje)</button>
+    </div>
+  </form>
+
+  {% if puede.cambiar %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <fieldset class="module aligned">
+      <h2>Prioridad y modelo</h2>
+      {% for campo in cambio %}<div class="form-row">{{ campo.errors }}{{ campo.label_tag }} {{ campo }}</div>{% endfor %}
+    </fieldset>
+    <div class="submit-row"><button type="submit" name="accion" value="cambiar">Guardar cambios</button></div>
+  </form>
+  {% endif %}
+
+  {% if puede.descartar %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <fieldset class="module aligned">
+      <h2>Descartar</h2>
+      {% for campo in descarte %}<div class="form-row">{{ campo.errors }}{{ campo.label_tag }} {{ campo }}</div>{% endfor %}
+    </fieldset>
+    <div class="submit-row"><button type="submit" name="accion" value="descartar">Descartar</button></div>
+  </form>
+  {% endif %}
+
+  {% if subtitulos %}
+  <details class="module">
+    <summary>Subtítulos automáticos (solo para el triaje; no son la fuente del texto)</summary>
+    <pre style="white-space: pre-wrap;">{{ subtitulos }}</pre>
+  </details>
+  {% elif video.subtitulos_triaje is False %}
+  <p>Sin subtítulos automáticos: decide por título, canal, fecha y duración.</p>
+  {% endif %}
+</div>
+{% endblock %}

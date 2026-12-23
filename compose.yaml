@@ -1,0 +1,164 @@
+# VETA · demostración local y servidor (ADR-020)
+# Uso:  docker compose up -d        (db, migrar, web, worker)
+# Secretos: ${HOME}/.config/veta/.env (fuera del repositorio; ver .env.example)
+# Puertos: solo en 127.0.0.1 (RT-06).
+
+name: veta
+
+x-app: &app
+  env_file:
+    - ${VETA_ENV_FILE:-${HOME}/.config/veta/.env}
+  environment:
+    DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE:-config.settings.demo}
+    VETA_DB_HOST: db
+    VETA_DB_PORT: "5432"
+    # Cierre de E8: semillas con datos reales de actores, fuera del repositorio (ver `privado` abajo).
+    VETA_PRIVADO_DIR: /privado
+  restart: unless-stopped
+
+services:
+  db:
+    # PostgreSQL 18.6 + PostGIS 3.6, fijada por huella (ADR-022)
+    image: postgis/postgis:18-3.6@sha256:4a43e3c3e5d55b9208240fc71db543b79c638766280c625a425bd0a2390989c4
+    env_file:
+      - ${VETA_ENV_FILE:-${HOME}/.config/veta/.env}
+    environment:
+      POSTGRES_DB: veta
+    volumes:
+      - pgdata:/var/lib/postgresql
+      # Solo el archivo: montar la carpeta completa taparía el script de PostGIS de la imagen.
+      - ./docker/db/initdb/20_veta.sh:/docker-entrypoint-initdb.d/20_veta.sh:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d veta"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # Con el rol dueño (veta_owner): aplica las migraciones, siembra los catálogos cerrados, las fuentes y los
+  # conjuntos, y programa las
+  # tareas fijas (despachador del outbox). Los tres pasos son idempotentes. Luego termina (ADR-025).
+  migrar:
+    <<: *app
+    image: veta-web:local
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+      target: web
+    command:
+      - sh
+      - -c
+      - python manage.py migrate --noinput && python manage.py cargar_catalogos && python manage.py cargar_fuentes && python manage.py cargar_territorio_base && python manage.py cargar_indicadores && python manage.py cargar_estado && python manage.py programar_tareas && python manage.py asegurar_rol_respaldo
+    environment:
+      DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE:-config.settings.demo}
+      VETA_DB_HOST: db
+      VETA_DB_PORT: "5432"
+      VETA_DB_ROL: owner
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    <<: *app
+    image: veta-web:local
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+      target: web
+    command:
+      - gunicorn
+      - config.wsgi:application
+      - --bind=0.0.0.0:8000
+      - --workers=3
+      # Sin registro de acceso de gunicorn: cada petición la registra VETA en JSON y sin la cadena de
+      # consulta (ADR-029).
+    volumes:
+      - bronce:/datos/bronce
+      - tiles:/datos/tiles:ro
+      - exportaciones:/datos/exportaciones:ro
+      # Carpeta de entrada de M-08: el panel escribe ahí la ficha de cada archivo (ADR-013).
+      - ${HOME}/veta-entrada:/datos/entrada
+      # Datos reales de actores (cierre de E8): fuera de git y de OneDrive; solo lectura.
+      - ${VETA_PRIVADO:-${HOME}/veta-privado}:/privado:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/salud', timeout=4).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    depends_on:
+      migrar:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    image: veta-worker:local
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+      target: worker
+    command: ["python", "manage.py", "qcluster"]
+    volumes:
+      - bronce:/datos/bronce
+      - tiles:/datos/tiles
+      - exportaciones:/datos/exportaciones
+      - respaldos:/datos/respaldos
+      # Clave privada de age (E6, ADR-032): solo la lee la prueba de restauración; solo lectura.
+      - ${HOME}/.config/veta/age:/run/veta/age:ro
+      # Carpeta de entrada de M-08: la tarea revisar_entrada registra lo que trae ficha.
+      - ${HOME}/veta-entrada:/datos/entrada
+      # Datos reales de actores (cierre de E8): los lee la recolección y entran al respaldo `privado`.
+      - ${VETA_PRIVADO:-${HOME}/veta-privado}:/privado:ro
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "qcluster"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      migrar:
+        condition: service_completed_successfully
+
+  # E10, sesión 4: cola nocturna de transcripción (un video a la vez, de 22:30 a 1:45 por omisión). Límite de
+  # memoria para no ahogar al equipo; el audio vive en /tmp del contenedor y se borra al terminar.
+  transcriptor:
+    <<: *app
+    image: veta-transcriptor:local
+    build:
+      context: .
+      dockerfile: docker/app/Dockerfile
+      target: transcriptor
+    command: ["python", "manage.py", "qcluster"]
+    environment:
+      DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE:-config.settings.demo}
+      VETA_DB_HOST: db
+      VETA_DB_PORT: "5432"
+      Q_CLUSTER_NAME: transcriptor
+      HF_HUB_OFFLINE: "1"
+      VETA_PRIVADO_DIR: /privado
+    mem_limit: 3g
+    volumes:
+      - bronce:/datos/bronce
+      - modelos:/datos/modelos
+      # El vocabulario de Whisper con nombres reales (cierre de E8).
+      - ${VETA_PRIVADO:-${HOME}/veta-privado}:/privado:ro
+    healthcheck:
+      test: ["CMD", "pgrep", "-f", "qcluster"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    depends_on:
+      migrar:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
+  bronce:
+  tiles:
+  exportaciones:
+  respaldos:
+  modelos:

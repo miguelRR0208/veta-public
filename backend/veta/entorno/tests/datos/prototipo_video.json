@@ -1,0 +1,59 @@
+{
+ "generado_con": "recoleccion/ (prototipo) sobre datos sintéticos; no editar a mano",
+ "id_de": [
+  {
+   "url": "https://www.youtube.com/watch?v=cd9u71UccOg",
+   "id": "yt-cd9u71UccOg"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=cd9u71UccOg&t=95s",
+   "id": "yt-cd9u71UccOg"
+  },
+  {
+   "url": "https://youtu.be/AbCdEfGhI_k?si=xyz",
+   "id": "yt-AbCdEfGhI_k"
+  },
+  {
+   "url": "https://m.youtube.com/watch?feature=share&v=Zz-9_aaBbCc",
+   "id": "yt-Zz-9_aaBbCc"
+  },
+  {
+   "url": "https://www.youtube.com/shorts/Q1w2E3r4T5y",
+   "id": "yt-Q1w2E3r4T5y"
+  },
+  {
+   "url": "https://www.youtube.com/live/L1v3StR3am0?feature=shared",
+   "id": "yt-L1v3StR3am0"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=cd9u71UccOg&list=PL1234567890",
+   "id": "yt-cd9u71UccOg"
+  },
+  {
+   "url": "https://www.youtube.com/playlist?list=PL1234567890",
+   "id": "v-95cc90f8f4fe"
+  },
+  {
+   "url": "https://www.youtube.com/@canalzacatecas",
+   "id": "v-8a58c6c335c1"
+  },
+  {
+   "url": "https://www.facebook.com/watch/?v=123456789",
+   "id": "v-894a92ff7915"
+  }
+ ],
+ "vtt_a_texto": [
+  {
+   "vtt": "WEBVTT\nKind: captions\nLanguage: es\n\n00:00:01.000 --> 00:00:03.500 align:start position:0%\nbuenas tardes<00:00:01.500><c> a</c><00:00:02.000><c> todos</c>\n\n00:00:03.500 --> 00:00:03.510 align:start position:0%\nbuenas tardes a todos\n \n\n00:00:03.510 --> 00:00:06.000 align:start position:0%\nbuenas tardes a todos\nvamos a hablar<00:00:04.000><c> del</c><00:00:05.000><c> campo</c>\n\n00:00:06.000 --> 00:00:09.000 align:start position:0%\nvamos a hablar del campo\ny  del   agua en Fresnillo\n\n00:01:02.000 --> 00:01:05.000\ny del agua en Fresnillo\nbuenas tardes a todos\n",
+   "texto": "[00:00:01] buenas tardes a todos\n[00:00:03] vamos a hablar del campo\n[00:00:06] y del agua en Fresnillo"
+  },
+  {
+   "vtt": "WEBVTT\n\n00:00:00.000 --> 00:00:02.000\nPrimera línea.\n\n00:00:02.000 --> 00:00:04.000\n<c></c>\n\n00:00:04.000 --> 00:00:06.000\nSegunda línea.\nTercera línea.\n\nnota sin tiempo\n\n01:02:03.250 --> 01:02:05.000\nCuarta línea.\n",
+   "texto": "[00:00:00] Primera línea.\n[00:00:04] Segunda línea.\n[00:00:04] Tercera línea.\n[01:02:03] Cuarta línea."
+  },
+  {
+   "vtt": "",
+   "texto": ""
+  }
+ ]
+}

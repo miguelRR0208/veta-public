@@ -1,0 +1,41 @@
+clave,institucion,siglas,nivel,confiabilidad,licencia,atribucion,removible,notas
+F-01,Instituto Nacional de Estadística y Geografía,INEGI,federal,alta,Términos de libre uso de la información del INEGI (https://www.inegi.org.mx/inegi/terminos.html),,false,
+F-02,Consejo Nacional de Población,CONAPO,federal,alta,"Creative Commons Atribución 4.0 (Términos de Uso de Datos.gob.mx, https://www.datos.gob.mx); confirmar la licencia de la ficha de cada conjunto","Fuente: Consejo Nacional de Población (CONAPO), vía datos.gob.mx.",false,
+F-03,Instituto Mexicano del Seguro Social,IMSS,federal,alta,Uso libre no comercial (verificada por el operador el 15 nov 2026),,true,"Confiabilidad: solo empleo formal Fuente removible (RT-16, L-16): la licencia no permite uso comercial; sus datos se retiran si VETA se vende."
+F-04,Banco de México,Banxico,federal,alta,"Banxico: se puede reproducir citando la fuente, la dirección de internet del Banco de México y la fecha de obtención; información «tal cual», sin garantía (aviso legal de Banxico Contigo y salvedad de uso del SIE; términos propios del SIE por confirmar)","Fuente: Banco de México (https://www.banxico.org.mx), Sistema de Información Económica; fecha de consulta: la de la versión.",false,
+F-05,Secretaría de Hacienda y Crédito Público,SHCP,federal,alta,por_verificar,,false,
+F-06,Servicio de Administración Tributaria,SAT,federal,alta,por_verificar,,false,
+F-07,Secretaría de Economía,SE,federal,alta,por_verificar,,false,
+F-08,Secretaría del Trabajo y Previsión Social / CONASAMI,STPS,federal,alta,por_verificar,,false,
+F-09,Comisión Nacional Bancaria y de Valores,CNBV,federal,alta,por_verificar,,true,Sin permiso: los términos de gob.mx solo autorizan uso personal no comercial. Se trata como dato removible; solo se incluiría con autorización escrita de la CNBV o si la base aparece en datos.gob.mx (CC BY 4.0).
+F-10,Servicio de Información Agroalimentaria y Pesquera (SADER),SIAP,federal,alta,"Creative Commons Atribución 4.0 (Términos de Uso de Datos.gob.mx, https://www.datos.gob.mx); confirmar la licencia de la ficha de cada conjunto","Fuente: Servicio de Información Agroalimentaria y Pesquera (SIAP), vía datos.gob.mx.",false,
+F-11,Registro Agrario Nacional,RAN,federal,alta,"Creative Commons Atribución 4.0 (Términos de Uso de Datos.gob.mx, https://www.datos.gob.mx); confirmar la licencia de la ficha de cada conjunto","Fuente: Registro Agrario Nacional (RAN), vía datos.gob.mx.",false,
+F-12,Comisión Nacional del Agua / Servicio Meteorológico Nacional,CONAGUA,federal,alta,Términos y condiciones de uso de datos del SMN (https://smn.conagua.gob.mx/es/terminos-y-condiciones): uso abierto con crédito; subproductos comercializables solo con valor agregado; no simular canal oficial; respetar ciclos de actualización,"Fuente: Servicio Meteorológico Nacional / CONAGUA. Producto elaborado por VETA, no es un canal oficial.",false,
+F-13,Comisión Reguladora de Telecomunicaciones,CRT,federal,alta,"Creative Commons Atribución 4.0 (Términos de Uso de Datos.gob.mx, https://www.datos.gob.mx) para los conjuntos publicados en datos.gob.mx; los datos del BIT son datos públicos y abiertos de la CRT para descarga y uso libre (https://bit.crt.gob.mx/); confirmar la licencia de la ficha de cada conjunto","Fuente: Comisión Reguladora de Telecomunicaciones (CRT), vía datos.gob.mx y Banco de Información de Telecomunicaciones (BIT).",false,Confiabilidad: reportes obligatorios de operadores
+F-14,Agencia de Transformación Digital y Telecomunicaciones,ATDT,federal,,por_verificar,,false,Confiabilidad por evaluar
+F-15,"Secretaría de Infraestructura, Comunicaciones y Transportes",SICT,federal,alta,"Creative Commons Atribución 4.0 (Términos de Uso de Datos.gob.mx, https://www.datos.gob.mx); confirmar la licencia de la ficha de cada conjunto","Fuente: Secretaría de Infraestructura, Comunicaciones y Transportes (SICT), vía datos.gob.mx.",false,
+F-16,Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública,SESNSP,federal,media,"Creative Commons Atribución 4.0 (Términos de Uso de Datos.gob.mx, https://www.datos.gob.mx); confirmar la licencia de la ficha de cada conjunto","Fuente: Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública (SESNSP), vía datos.gob.mx.",false,
+F-17,Comisión Nacional de Búsqueda (Segob),CNB,federal,baja,por_verificar,,false,Confiabilidad baja a media; se registra la más baja
+F-18,Instituto Nacional Electoral,INE,federal,alta,Libre uso: términos y condiciones del INE (https://igualdad.ine.mx/sobre-este-sitio-web/terminos-y-condiciones/),,false,
+F-19,Instituto Electoral del Estado de Zacatecas,IEEZ,estatal,alta,Libre uso: Reglamento de Transparencia y Acceso a la Información Pública del IEEZ (https://ieez.org.mx/MJ/2024/Reglamentos/Reglamento_de_Transparencia_y_Acceso_a_la_Informacion_Publica_del_IEEZ_15_Dic_2022.htm),,false,
+F-20,Tribunal Electoral del Poder Judicial de la Federación / Tribunal de Justicia Electoral de Zacatecas,TEPJF / TRIJEZ,federal,alta,por_verificar,,false,
+F-21,Comisión Nacional de los Derechos Humanos,CNDH,federal,alta,por_verificar,,false,
+F-22,Comisión de Derechos Humanos del Estado de Zacatecas,CDHEZ,estatal,alta,por_verificar,,false,
+F-23,"Secretaría de Desarrollo Agrario, Territorial y Urbano",SEDATU,federal,media,por_verificar,,false,Confiabilidad: fragmentada
+F-24,Secretaría de Finanzas de Zacatecas,Sefin,estatal,alta,por_verificar,,false,
+F-25,Secretaría de Bienestar,Bienestar,federal,media,por_verificar,,false,
+F-26,Servicio Geológico Mexicano,SGM,federal,alta,por_verificar,,false,
+F-27,Unidad de Política Migratoria (Segob),UPM,federal,alta,por_verificar,,false,
+F-28,Instituto de los Mexicanos en el Exterior,IME,federal,media,por_verificar,,false,
+F-29,Secretaría de Turismo (DataTur),Sectur,federal,media,por_verificar,,false,
+F-30,Secretaría de Salud (DGIS),SSA,federal,alta,Uso libre no comercial (verificada por el operador el 15 nov 2026),,true,"Fuente removible (RT-16, L-16): la licencia no permite uso comercial; sus datos se retiran si VETA se vende."
+F-31,Secretaría de Educación Pública,SEP,federal,alta,Uso libre no comercial (verificada por el operador el 15 nov 2026),,true,"Fuente removible (RT-16, L-16): la licencia no permite uso comercial; sus datos se retiran si VETA se vende."
+F-32,Auditoría Superior de la Federación / Auditoría Superior del Estado,ASF / ASE,federal,alta,por_verificar,,false,Agrupa una institución federal y una estatal
+F-33,Programa de las Naciones Unidas para el Desarrollo,PNUD,internacional,alta,por_verificar,,false,
+F-34,Oficina del Censo de EUA (American Community Survey),ACS,internacional,alta,por_verificar,,false,
+F-35,Iniciativa para la Transparencia de las Industrias Extractivas,EITI,internacional,media,por_verificar,,false,
+F-36,Data Cívica,Data Cívica,civil,media,por_verificar,,false,
+F-37,"Organizaciones civiles de seguridad y gobierno (IMCO, México Evalúa, Observatorio Nacional Ciudadano, Causa en Común)",OSC,civil,media,por_verificar,,false,
+F-38,"Organismos operadores de agua (por ejemplo, JIAPAZ)",JIAPAZ y otros,municipal,,por_verificar,,false,Confiabilidad por evaluar
+F-39,Plataforma Nacional de Transparencia,PNT,federal,alta,por_verificar,,false,
+F-40,Elaboración propia: análisis de discurso (paquete de VETA),,propio,,Uso interno: los textos citados son de sus autores y no se republican,,false,Contrato de datos 1.1; los dichos se citan con medio fecha y localizador

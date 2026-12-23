@@ -1,0 +1,48 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a>
+  &rsaquo; <a href="{% url 'admin:ingesta_version_changelist' %}">Versiones</a>
+  &rsaquo; Registrar archivo
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <p>
+    Elige un archivo de la carpeta de entrada (en WSL, <code>~/veta-entrada</code>) y llena su ficha.
+    La ficha se guarda junto al archivo y el sistema lo registra en su siguiente revisión (cada 5 minutos):
+    antes revisa el permiso del conjunto y que no traiga columnas de datos personales.
+  </p>
+  {% if sin_archivos %}
+    <p><strong>No hay archivos sin ficha en la carpeta de entrada.</strong></p>
+  {% else %}
+    <form method="get" class="module">
+      <p>
+        Si el archivo es un paquete del INEGI con metadatos, elígelo y lee sus metadatos: se prellenan la
+        versión, la licencia, las fechas y la URL. Revísalos antes de guardar.
+      </p>
+      {{ formulario.archivo }}
+      <input type="submit" value="Leer metadatos del paquete">
+    </form>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ formulario.non_field_errors }}
+      <fieldset class="module aligned">
+        {% for campo in formulario %}
+          <div class="form-row">
+            {{ campo.errors }}
+            {{ campo.label_tag }} {{ campo }}
+            {% if campo.help_text %}<div class="help">{{ campo.help_text }}</div>{% endif %}
+          </div>
+        {% endfor %}
+      </fieldset>
+      <div class="submit-row">
+        <input type="submit" class="default" value="Guardar ficha">
+      </div>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

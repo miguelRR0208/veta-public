@@ -1,0 +1,204 @@
+tarjeta,orden,serie,categoria,indicador
+piramide,1,Hombres,0-4,I-001.PCN_P_0A4_M
+piramide,2,Hombres,5-9,I-001.PCN_P_5A9_M
+piramide,3,Hombres,10-14,I-001.PCN_P_10A14_M
+piramide,4,Hombres,15-19,I-001.PCN_P_15A19_M
+piramide,5,Hombres,20-24,I-001.PCN_P_20A24_M
+piramide,6,Hombres,25-29,I-001.PCN_P_25A29_M
+piramide,7,Hombres,30-34,I-001.PCN_P_30A34_M
+piramide,8,Hombres,35-39,I-001.PCN_P_35A39_M
+piramide,9,Hombres,40-44,I-001.PCN_P_40A44_M
+piramide,10,Hombres,45-49,I-001.PCN_P_45A49_M
+piramide,11,Hombres,50-54,I-001.PCN_P_50A54_M
+piramide,12,Hombres,55-59,I-001.PCN_P_55A59_M
+piramide,13,Hombres,60-64,I-001.PCN_P_60A64_M
+piramide,14,Hombres,65-69,I-001.PCN_P_65A69_M
+piramide,15,Hombres,70-74,I-001.PCN_P_70A74_M
+piramide,16,Hombres,75 y más,I-001.PCN_P_75YMAS_M
+piramide,17,Mujeres,0-4,I-001.PCN_P_0A4_F
+piramide,18,Mujeres,5-9,I-001.PCN_P_5A9_F
+piramide,19,Mujeres,10-14,I-001.PCN_P_10A14_F
+piramide,20,Mujeres,15-19,I-001.PCN_P_15A19_F
+piramide,21,Mujeres,20-24,I-001.PCN_P_20A24_F
+piramide,22,Mujeres,25-29,I-001.PCN_P_25A29_F
+piramide,23,Mujeres,30-34,I-001.PCN_P_30A34_F
+piramide,24,Mujeres,35-39,I-001.PCN_P_35A39_F
+piramide,25,Mujeres,40-44,I-001.PCN_P_40A44_F
+piramide,26,Mujeres,45-49,I-001.PCN_P_45A49_F
+piramide,27,Mujeres,50-54,I-001.PCN_P_50A54_F
+piramide,28,Mujeres,55-59,I-001.PCN_P_55A59_F
+piramide,29,Mujeres,60-64,I-001.PCN_P_60A64_F
+piramide,30,Mujeres,65-69,I-001.PCN_P_65A69_F
+piramide,31,Mujeres,70-74,I-001.PCN_P_70A74_F
+piramide,32,Mujeres,75 y más,I-001.PCN_P_75YMAS_F
+ingresos,1,Impuestos,,I-150.ING_IMPUESTOS
+ingresos,2,"Derechos, productos y aprovechamientos",,I-150.ING_DERECHOS_PRODUCTOS
+ingresos,3,Participaciones federales,,I-150.ING_PARTICIPACIONES
+ingresos,4,Aportaciones federales,,I-150.ING_APORTACIONES
+ingresos,5,Financiamiento,,I-150.ING_FINANCIAMIENTO
+incidencia,1,Homicidio doloso,,I-155.CARPETAS_HOMICIDIO_DOLOSO
+incidencia,2,Extorsión,,I-155.CARPETAS_EXTORSION
+incidencia,3,Robo,,I-155.CARPETAS_ROBO
+incidencia,4,Violencia familiar,,I-155.CARPETAS_VIOLENCIA_FAMILIAR
+incidencia,5,Daño a la propiedad,,I-155.CARPETAS_DANO_PROPIEDAD
+carencia,1,Carencia por acceso a servicios de salud,,I-154
+pobreza,1,Pobreza moderada,,I-153.POB_MODERADA
+pobreza,2,Pobreza extrema,,I-153.POB_EXTREMA
+imss,1,Puestos afiliados,,I-099
+composicion,1,Ingresos,Impuestos,I-150.ING_IMPUESTOS
+composicion,2,Ingresos,"Derechos, productos y aprovechamientos",I-150.ING_DERECHOS_PRODUCTOS
+composicion,3,Ingresos,Participaciones federales,I-150.ING_PARTICIPACIONES
+composicion,4,Ingresos,Aportaciones federales,I-150.ING_APORTACIONES
+composicion,5,Ingresos,Financiamiento,I-150.ING_FINANCIAMIENTO
+egresos,1,Egresos,Servicios personales,I-151.EGR_PCT_SERVICIOS_PERSONALES
+egresos,2,Egresos,Materiales y suministros,I-151.EGR_PCT_MATERIALES
+egresos,3,Egresos,Servicios generales,I-151.EGR_PCT_SERVICIOS_GENERALES
+egresos,4,Egresos,"Transferencias, asignaciones, subsidios y otras ayudas",I-151.EGR_PCT_TRANSFERENCIAS
+egresos,5,Egresos,"Bienes muebles, inmuebles e intangibles",I-151.EGR_PCT_BIENES
+egresos,6,Egresos,Inversión pública,I-151.EGR_PCT_INVERSION_PUBLICA
+egresos,7,Egresos,Inversiones financieras y otras provisiones,I-151.EGR_PCT_INVERSIONES_FINANCIERAS
+egresos,8,Egresos,Recursos asignados a municipios,I-151.EGR_PCT_MUNICIPIOS
+egresos,9,Egresos,Deuda pública,I-151.EGR_PCT_DEUDA
+egresos,10,Egresos,Disponibilidad final,I-151.EGR_PCT_DISPONIBILIDAD_FINAL
+empresas,1,Prevalencia,Extorsión,I-152.ENVE_EXTORSION
+empresas,2,Prevalencia,Robo hormiga,I-152.ENVE_ROBO_HORMIGA
+empresas,3,Prevalencia,Robo o asalto de bienes o dinero,I-152.ENVE_ROBO_ASALTO
+empresas,4,Prevalencia,Fraude,I-152.ENVE_FRAUDE
+empresas,5,Prevalencia,Robo de mercancía en tránsito,I-152.ENVE_ROBO_MERCANCIA
+empresas,6,Prevalencia,Actos de corrupción,I-152.ENVE_CORRUPCION
+empresas,7,Prevalencia,"Daños a instalaciones, maquinaria o equipo",I-152.ENVE_DANOS
+empresas,8,Prevalencia,Robo total o parcial de vehículo,I-152.ENVE_ROBO_VEHICULO
+empresas,9,Prevalencia,Delito informático,I-152.ENVE_DELITO_INFORMATICO
+unidades,1,Primer nivel,IMSS-Bienestar,I-156.UM_IMB_N1
+unidades,2,Primer nivel,Secretaría de Salud,I-156.UM_SSA_N1
+unidades,3,Primer nivel,IMSS,I-156.UM_IMS_N1
+unidades,4,Primer nivel,IMSS Régimen Bienestar,I-156.UM_IMO_N1
+unidades,5,Primer nivel,ISSSTE,I-156.UM_IST_N1
+unidades,6,Primer nivel,DIF,I-156.UM_DIF_N1
+unidades,7,Primer nivel,Otras públicas,I-156.UM_OTRAS_N1
+unidades,8,Segundo nivel,IMSS-Bienestar,I-156.UM_IMB_N2
+unidades,9,Segundo nivel,Secretaría de Salud,I-156.UM_SSA_N2
+unidades,10,Segundo nivel,IMSS,I-156.UM_IMS_N2
+unidades,11,Segundo nivel,IMSS Régimen Bienestar,I-156.UM_IMO_N2
+unidades,12,Segundo nivel,ISSSTE,I-156.UM_IST_N2
+unidades,13,Segundo nivel,DIF,I-156.UM_DIF_N2
+unidades,14,Segundo nivel,Otras públicas,I-156.UM_OTRAS_N2
+unidades,15,Tercer nivel,IMSS-Bienestar,I-156.UM_IMB_N3
+unidades,16,Tercer nivel,Secretaría de Salud,I-156.UM_SSA_N3
+unidades,17,Tercer nivel,IMSS,I-156.UM_IMS_N3
+unidades,18,Tercer nivel,IMSS Régimen Bienestar,I-156.UM_IMO_N3
+unidades,19,Tercer nivel,ISSSTE,I-156.UM_IST_N3
+unidades,20,Tercer nivel,DIF,I-156.UM_DIF_N3
+unidades,21,Tercer nivel,Otras públicas,I-156.UM_OTRAS_N3
+unidades,22,No aplica,IMSS-Bienestar,I-156.UM_IMB_NA
+unidades,23,No aplica,Secretaría de Salud,I-156.UM_SSA_NA
+unidades,24,No aplica,IMSS,I-156.UM_IMS_NA
+unidades,25,No aplica,IMSS Régimen Bienestar,I-156.UM_IMO_NA
+unidades,26,No aplica,ISSSTE,I-156.UM_IST_NA
+unidades,27,No aplica,DIF,I-156.UM_DIF_NA
+unidades,28,No aplica,Otras públicas,I-156.UM_OTRAS_NA
+escuelas,1,Escuelas y planteles,Federal,I-157.ESC_FEDERAL
+escuelas,2,Escuelas y planteles,Federal transferido,I-157.ESC_FEDERAL_TRANSFERIDO
+escuelas,3,Escuelas y planteles,Federal transferido-estatal,I-157.ESC_FEDERAL_TRANSFERIDO_ESTATAL
+escuelas,4,Escuelas y planteles,Estatal,I-157.ESC_ESTATAL
+escuelas,5,Escuelas y planteles,Autónomo,I-157.ESC_AUTONOMO
+escuelas,6,Escuelas y planteles,Subsidio,I-157.ESC_SUBSIDIO
+escuelas,7,Escuelas y planteles,Privado,I-157.ESC_PRIVADO
+escuelas,8,Escuelas y planteles,Otros,I-157.ESC_OTROS
+urbana,1,Población,Urbana,I-158.PCT_URBANA
+urbana,2,Población,Rural,I-158.PCT_RURAL
+confianza,1,Confía mucho o algo,Familiares,I-160.CONF_FAMILIARES
+confianza,2,Confía mucho o algo,Universidades públicas,I-160.CONF_UNIVERSIDADES
+confianza,3,Confía mucho o algo,Escuelas públicas de nivel básico,I-160.CONF_ESCUELAS
+confianza,4,Confía mucho o algo,Compañeros(as) del trabajo,I-160.CONF_COMPANEROS
+confianza,5,Confía mucho o algo,Vecinos(as),I-160.CONF_VECINOS
+confianza,6,Confía mucho o algo,Hospitales públicos,I-160.CONF_HOSPITALES
+confianza,7,Confía mucho o algo,Organismos autónomos públicos,I-160.CONF_ORGANISMOS
+confianza,8,Confía mucho o algo,Ejército y Marina,I-160.CONF_EJERCITO_MARINA
+confianza,9,Confía mucho o algo,Instituciones religiosas,I-160.CONF_RELIGIOSAS
+confianza,10,Confía mucho o algo,Organizaciones de la sociedad civil,I-160.CONF_OSC
+confianza,11,Confía mucho o algo,Guardia Nacional,I-160.CONF_GUARDIA_NACIONAL
+confianza,12,Confía mucho o algo,Comisiones de derechos humanos,I-160.CONF_DERECHOS_HUMANOS
+confianza,13,Confía mucho o algo,Institutos electorales,I-160.CONF_ELECTORALES
+confianza,14,Confía mucho o algo,Presidencia de la República y Secretarías,I-160.CONF_PRESIDENCIA
+confianza,15,Confía mucho o algo,Servidores(as) públicos(as),I-160.CONF_SERVIDORES
+confianza,16,Confía mucho o algo,Medios de comunicación,I-160.CONF_MEDIOS
+confianza,17,Confía mucho o algo,Empresarios(as),I-160.CONF_EMPRESARIOS
+confianza,18,Confía mucho o algo,Presidencias municipales,I-160.CONF_MUNICIPIOS
+confianza,19,Confía mucho o algo,Gobernatura de su estado,I-160.CONF_GOBERNATURA
+confianza,20,Confía mucho o algo,Jueces y magistrados,I-160.CONF_JUECES
+confianza,21,Confía mucho o algo,Policías,I-160.CONF_POLICIAS
+confianza,22,Confía mucho o algo,Sindicatos,I-160.CONF_SINDICATOS
+confianza,23,Confía mucho o algo,Ministerio Público o Fiscalía Estatal,I-160.CONF_MINISTERIO_PUBLICO
+confianza,24,Confía mucho o algo,Cámaras de Diputados y Senadores,I-160.CONF_CAMARAS
+confianza,25,Confía mucho o algo,Partidos políticos,I-160.CONF_PARTIDOS
+frecuencia,1,Percibe corrupción frecuente o muy frecuente,,I-161.FRECUENCIA_CORRUPCION
+servicios,1,Agua potable,,I-162.SAT_AGUA
+servicios,2,Drenaje y alcantarillado,,I-162.SAT_DRENAJE
+servicios,3,Alumbrado público,,I-162.SAT_ALUMBRADO
+servicios,4,Recolección de basura,,I-162.SAT_BASURA
+servicios,5,Calles y avenidas,,I-162.SAT_CALLES
+servicios,6,Policía,,I-162.SAT_POLICIA
+problemas,1,Problemas,Inseguridad y delincuencia,I-163.PROB_INSEGURIDAD
+problemas,2,Problemas,Corrupción,I-163.PROB_CORRUPCION
+problemas,3,Problemas,Mal desempeño del gobierno,I-163.PROB_GOBIERNO
+problemas,4,Problemas,Desempleo,I-163.PROB_DESEMPLEO
+problemas,5,Problemas,Mala atención en centros de salud y hospitales públicos,I-163.PROB_SALUD
+problemas,6,Problemas,Pobreza,I-163.PROB_POBREZA
+problemas,7,Problemas,Mala aplicación de la ley,I-163.PROB_LEY
+problemas,8,Problemas,Baja calidad de la educación pública,I-163.PROB_EDUCACION
+problemas,9,Problemas,Falta de coordinación entre niveles de gobierno,I-163.PROB_COORDINACION
+problemas,10,Problemas,Falta de rendición de cuentas,I-163.PROB_RENDICION
+problemas,11,Problemas,Desastres naturales,I-163.PROB_DESASTRES
+victimas,1,Total,,I-164.PREV_TOTAL
+victimas,2,Hombres,,I-164.PREV_HOMBRES
+victimas,3,Mujeres,,I-164.PREV_MUJERES
+percepcion,1,Se siente inseguro,Total,I-165.PER_INSEGURO_TOTAL
+desocupacion,1,Tasa de desocupación,,I-166.DESOCUPACION_TOTAL
+desocupacion,2,Tasa de informalidad laboral,,I-166.INFORMALIDAD_TOTAL
+sector,1,Hombres,"Agricultura, ganadería, silvicultura, caza y pesca",I-166.SECTOR_AGROPECUARIO_HOMBRES
+sector,2,Mujeres,"Agricultura, ganadería, silvicultura, caza y pesca",I-166.SECTOR_AGROPECUARIO_MUJERES
+sector,3,Hombres,Industria extractiva y de la electricidad,I-166.SECTOR_EXTRACTIVA_HOMBRES
+sector,4,Mujeres,Industria extractiva y de la electricidad,I-166.SECTOR_EXTRACTIVA_MUJERES
+sector,5,Hombres,Industria manufacturera,I-166.SECTOR_MANUFACTURERA_HOMBRES
+sector,6,Mujeres,Industria manufacturera,I-166.SECTOR_MANUFACTURERA_MUJERES
+sector,7,Hombres,Construcción,I-166.SECTOR_CONSTRUCCION_HOMBRES
+sector,8,Mujeres,Construcción,I-166.SECTOR_CONSTRUCCION_MUJERES
+sector,9,Hombres,Comercio,I-166.SECTOR_COMERCIO_HOMBRES
+sector,10,Mujeres,Comercio,I-166.SECTOR_COMERCIO_MUJERES
+sector,11,Hombres,Restaurantes y servicios de alojamiento,I-166.SECTOR_RESTAURANTES_HOMBRES
+sector,12,Mujeres,Restaurantes y servicios de alojamiento,I-166.SECTOR_RESTAURANTES_MUJERES
+sector,13,Hombres,"Transportes, comunicaciones, correo y almacenamiento",I-166.SECTOR_TRANSPORTES_HOMBRES
+sector,14,Mujeres,"Transportes, comunicaciones, correo y almacenamiento",I-166.SECTOR_TRANSPORTES_MUJERES
+sector,15,Hombres,"Servicios profesionales, financieros y corporativo",I-166.SECTOR_PROFESIONALES_HOMBRES
+sector,16,Mujeres,"Servicios profesionales, financieros y corporativo",I-166.SECTOR_PROFESIONALES_MUJERES
+sector,17,Hombres,Servicios sociales,I-166.SECTOR_SOCIALES_HOMBRES
+sector,18,Mujeres,Servicios sociales,I-166.SECTOR_SOCIALES_MUJERES
+sector,19,Hombres,Servicios diversos,I-166.SECTOR_DIVERSOS_HOMBRES
+sector,20,Mujeres,Servicios diversos,I-166.SECTOR_DIVERSOS_MUJERES
+sector,21,Hombres,Gobierno y organismos internacionales,I-166.SECTOR_GOBIERNO_HOMBRES
+sector,22,Mujeres,Gobierno y organismos internacionales,I-166.SECTOR_GOBIERNO_MUJERES
+sector,23,Hombres,Sector no especificado,I-166.SECTOR_NO_ESPECIFICADO_HOMBRES
+sector,24,Mujeres,Sector no especificado,I-166.SECTOR_NO_ESPECIFICADO_MUJERES
+posicion,1,Población ocupada,Trabajadores subordinados y remunerados,I-166.POSICION_SUBORDINADOS_TOTAL
+posicion,2,Población ocupada,Empleadores,I-166.POSICION_EMPLEADORES_TOTAL
+posicion,3,Población ocupada,Trabajadores por cuenta propia,I-166.POSICION_CUENTA_PROPIA_TOTAL
+posicion,4,Población ocupada,Trabajadores no remunerados,I-166.POSICION_NO_REMUNERADOS_TOTAL
+ingreso,1,Hombres,Hasta un salario mínimo,I-166.INGRESO_HASTA_1_HOMBRES
+ingreso,2,Mujeres,Hasta un salario mínimo,I-166.INGRESO_HASTA_1_MUJERES
+ingreso,3,Hombres,Más de 1 hasta 2 salarios mínimos,I-166.INGRESO_1_A_2_HOMBRES
+ingreso,4,Mujeres,Más de 1 hasta 2 salarios mínimos,I-166.INGRESO_1_A_2_MUJERES
+ingreso,5,Hombres,Más de 2 hasta 3 salarios mínimos,I-166.INGRESO_2_A_3_HOMBRES
+ingreso,6,Mujeres,Más de 2 hasta 3 salarios mínimos,I-166.INGRESO_2_A_3_MUJERES
+ingreso,7,Hombres,Más de 3 hasta 5 salarios mínimos,I-166.INGRESO_3_A_5_HOMBRES
+ingreso,8,Mujeres,Más de 3 hasta 5 salarios mínimos,I-166.INGRESO_3_A_5_MUJERES
+ingreso,9,Hombres,Más de 5 salarios mínimos,I-166.INGRESO_MAS_DE_5_HOMBRES
+ingreso,10,Mujeres,Más de 5 salarios mínimos,I-166.INGRESO_MAS_DE_5_MUJERES
+ingreso,11,Hombres,No recibe ingresos,I-166.INGRESO_SIN_HOMBRES
+ingreso,12,Mujeres,No recibe ingresos,I-166.INGRESO_SIN_MUJERES
+ingreso,13,Hombres,Ingreso no especificado,I-166.INGRESO_NO_ESPECIFICADO_HOMBRES
+ingreso,14,Mujeres,Ingreso no especificado,I-166.INGRESO_NO_ESPECIFICADO_MUJERES
+pea,1,Hombres,Población económicamente activa,I-166.PEA_HOMBRES
+pea,2,Mujeres,Población económicamente activa,I-166.PEA_MUJERES
+pea,3,Hombres,Población no económicamente activa,I-166.PNEA_HOMBRES
+pea,4,Mujeres,Población no económicamente activa,I-166.PNEA_MUJERES

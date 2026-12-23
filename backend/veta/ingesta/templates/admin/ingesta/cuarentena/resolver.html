@@ -1,0 +1,59 @@
+{% extends "admin/base_site.html" %}
+{% comment %}UI-11, cuarentena (decisión del 6 nov): corregir a mano, descartar con motivo o reprocesar la versión.{% endcomment %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a> ›
+  <a href="{% url 'admin:ingesta_cuarentena_changelist' %}">Cuarentena</a> › {{ c.pk }}
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <p>
+    <strong>{{ c.validacion.carga.version.conjunto.fuente.clave }} · {{ c.validacion.carga.version.conjunto.nombre }}</strong>
+    — <a href="{% url 'admin:ingesta_version_change' c.validacion.carga.version_id %}">versión {{ c.validacion.carga.version_id }}</a>,
+    fila {{ c.validacion.fila_origen|default:"(todo el archivo)" }}
+  </p>
+  <p><strong>{{ c.validacion.regla_id }}</strong>: {{ c.validacion.detalle }}</p>
+  <p>Estado: {{ c.estado }}{% if c.motivo %} — {{ c.motivo }}{% endif %}{% if c.correccion %} — corrección: {{ c.correccion }}{% endif %}</p>
+
+  {% if incidencias %}
+    <ul class="errorlist">
+      {% for i in incidencias %}<li>{{ i.regla }}{% if i.columna %} ({{ i.columna }}){% endif %}: {{ i.detalle }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if pendiente %}
+    <form method="post">{% csrf_token %}
+      <fieldset class="module aligned">
+        <h2>Registro original{% if corregible %} (edita lo que haga falta){% endif %}</h2>
+        {% for clave, valor in registro %}
+          <div class="form-row">
+            <label for="campo-{{ forloop.counter }}">{{ clave }}</label>
+            <input id="campo-{{ forloop.counter }}" type="text" name="campo:{{ clave }}" value="{{ valor }}"{% if not corregible %} readonly{% endif %}>
+          </div>
+        {% endfor %}
+      </fieldset>
+      <div class="submit-row">
+        {% if corregible %}
+          <button type="submit" name="accion" value="corregir" class="default">Corregir y validar</button>
+        {% else %}
+          <p class="help">Este conjunto no admite corregir a mano: reprocesa la versión o descarta la fila.</p>
+        {% endif %}
+        <button type="submit" name="accion" value="reprocesar" class="button">Reprocesar la versión</button>
+      </div>
+    </form>
+
+    <form method="post">{% csrf_token %}
+      <fieldset class="module aligned">
+        <h2>Descartar</h2>
+        {{ descarte.as_div }}
+      </fieldset>
+      <div class="submit-row">
+        <button type="submit" name="accion" value="descartar" class="deletelink">Descartar la fila</button>
+      </div>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

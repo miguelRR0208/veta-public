@@ -1,0 +1,41 @@
+{% extends "admin/change_list.html" %}
+
+{% block content_title %}
+  <h1>Posibles contrastes</h1>
+  <p>Temas donde el candidato y un rival proponen (propuestas y afirmaciones de propuesta por consolidar). Lee lo de
+  cada lado y decide: si difieren, escribe en qué (sin números que no estén en lo citado) y nace un hallazgo
+  «contraste» en borrador para revisar en la bandeja; si no, descártalo. Un par descartado vuelve solo si cambia lo
+  que propone alguno de los dos.</p>
+  {% if sin_campana %}<p class="errornote">Elige una campaña activa para ver sus posibles contrastes.</p>{% endif %}
+  <h2>Pendientes ({{ pendientes|length }})</h2>
+  {% for p in pendientes %}
+    <form method="post" action="{{ decidir }}" class="module">{% csrf_token %}
+      <h3>{{ p.posible.tema }}: {{ p.posible.candidato }} y {{ p.posible.rival }}</h3>
+      <input type="hidden" name="tema" value="{{ p.posible.tema_id }}">
+      <input type="hidden" name="rival" value="{{ p.posible.rival_id }}">
+      <input type="hidden" name="huella" value="{{ p.posible.huella }}">
+      <div class="results"><table>
+        <caption>{{ p.posible.candidato }}</caption>
+        <thead><tr><th scope="col">Clave</th><th scope="col">Concreción</th><th scope="col">Fecha</th><th scope="col">Texto</th></tr></thead>
+        <tbody>{% for x in p.posible.del_candidato %}<tr><td>{{ x.clave }}</td><td>{{ x.concrecion }}</td><td>{{ x.fecha|default:"—" }}</td><td>{{ x.texto|truncatechars:240 }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <div class="results"><table>
+        <caption>{{ p.posible.rival }}</caption>
+        <thead><tr><th scope="col">Clave</th><th scope="col">Concreción</th><th scope="col">Fecha</th><th scope="col">Texto</th></tr></thead>
+        <tbody>{% for x in p.posible.del_rival %}<tr><td>{{ x.clave }}</td><td>{{ x.concrecion }}</td><td>{{ x.fecha|default:"—" }}</td><td>{{ x.texto|truncatechars:240 }}</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <div class="form-row">
+        <label for="oracion-{{ forloop.counter }}">En qué difieren (la oración del hallazgo)</label>
+        {% if p.sugerencia %}<p class="help">Sugerido por IA: revísalo antes de confirmar.</p>{% endif %}
+        <textarea id="oracion-{{ forloop.counter }}" name="oracion" rows="3" maxlength="{{ oracion_maxima }}" style="width: 100%; max-width: 60em;">{{ p.sugerencia|default:"" }}</textarea>
+      </div>
+      <div class="submit-row">
+        <button type="submit" name="accion" value="confirmar" class="default">Confirmar contraste</button>
+        <button type="submit" name="accion" value="descartar">Descartar</button>
+      </div>
+    </form>
+  {% empty %}
+    {% if not sin_campana %}<p>No hay posibles contrastes pendientes.</p>{% endif %}
+  {% endfor %}
+  <h2>Ya decididos</h2>
+{% endblock %}

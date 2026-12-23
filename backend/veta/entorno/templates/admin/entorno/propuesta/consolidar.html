@@ -1,0 +1,30 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<p>Elige afirmaciones del mismo actor. La estrategia electoral se queda en afirmaciones; si el tema es electoral
+o no tiene ámbito, confírmalo. Los municipios de la propuesta son los de sus afirmaciones.</p>
+<form method="get" class="module"><label for="actor">Actor (clave)</label>
+  <input id="actor" name="actor" value="{{ actor }}"> <input type="submit" value="Filtrar"></form>
+<form method="post">{% csrf_token %}
+  {% if formulario.non_field_errors %}<ul class="errorlist">{% for e in formulario.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <div class="results"><table id="result_list">
+    <caption>Afirmaciones por consolidar ({{ pendientes|length }})</caption>
+    <thead><tr><th scope="col">Elegir</th><th scope="col">Afirmación</th><th scope="col">Actor</th><th scope="col">Tipo</th><th scope="col">Tema</th><th scope="col">Concreción</th><th scope="col">Texto</th></tr></thead>
+    <tbody>
+    {% for clave, actor_fila, tipo, tema, concrecion, texto in pendientes %}
+      <tr><td><input type="checkbox" name="afirmacion" value="{{ clave }}" id="af-{{ clave }}" aria-label="Elegir {{ clave }}" {% if clave in elegidas %}checked{% endif %}></td>
+        <td><label for="af-{{ clave }}">{{ clave }}</label></td><td>{{ actor_fila }}</td><td>{{ tipo }}</td><td>{{ tema }}</td><td>{{ concrecion }}</td><td>{{ texto|truncatechars:160 }}</td></tr>
+    {% empty %}
+      <tr><td colspan="7">No hay afirmaciones por consolidar.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <fieldset class="module aligned">
+  {% for campo in formulario %}
+    <div class="form-row">{{ campo.errors }}{{ campo.label_tag }} {{ campo }}</div>
+  {% endfor %}
+  </fieldset>
+  <div class="submit-row"><input type="submit" class="default" value="Consolidar"></div>
+</form>
+{% endblock %}

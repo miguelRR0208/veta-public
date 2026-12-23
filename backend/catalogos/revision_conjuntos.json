@@ -1,0 +1,170 @@
+[
+  {
+    "fuente": "F-04",
+    "nombre": "Ingresos por remesas por municipio de Zacatecas (cuadro CE166 del SIE)",
+    "configuracion": {
+      "api": "banxico",
+      "series": [
+        "SE29701",
+        "SE43616",
+        "SE43617",
+        "SE43618",
+        "SE43619",
+        "SE43620",
+        "SE43621",
+        "SE43622",
+        "SE43623",
+        "SE43624",
+        "SE43625",
+        "SE43626",
+        "SE43627",
+        "SE43628",
+        "SE43629",
+        "SE43630",
+        "SE43631",
+        "SE43632",
+        "SE43633",
+        "SE43634",
+        "SE43635",
+        "SE43636",
+        "SE43637",
+        "SE43638",
+        "SE43639",
+        "SE43640",
+        "SE43641",
+        "SE43642",
+        "SE43643",
+        "SE43644",
+        "SE43645",
+        "SE43646",
+        "SE43647",
+        "SE43648",
+        "SE43649",
+        "SE43650",
+        "SE43651",
+        "SE43652",
+        "SE43653",
+        "SE43654",
+        "SE43655",
+        "SE43656",
+        "SE43657",
+        "SE43658",
+        "SE43659",
+        "SE43660",
+        "SE43661",
+        "SE43662",
+        "SE43663",
+        "SE43664",
+        "SE43665",
+        "SE43666",
+        "SE43667",
+        "SE43668",
+        "SE43669",
+        "SE43670",
+        "SE43671",
+        "SE43672",
+        "SE43673",
+        "SE43674"
+      ]
+    },
+    "secreto_token": "VETA_TOKEN_BANXICO",
+    "desfase_publicacion_dias": 40
+  },
+  {
+    "fuente": "F-09",
+    "nombre": "Base de Datos de Inclusión Financiera (trimestral, por municipio)",
+    "configuracion": {
+      "pagina": "https://www.cnbv.gob.mx/Inclusi%C3%B3n/Paginas/Bases-de-Datos.aspx",
+      "patron_enlace": "Base_de_Datos_de_Inclusion_Financiera_(\\d{6})\\.xlsx$",
+      "elegir": "mayor"
+    }
+  },
+  {
+    "fuente": "F-12",
+    "nombre": "Monitor de Sequía de México, municipios con sequía (serie histórica)",
+    "configuracion": {
+      "url": "https://smn.conagua.gob.mx/tools/RESOURCES/Monitor%20de%20Sequia%20en%20Mexico/MunicipiosSequia.xlsx"
+    }
+  },
+  {
+    "fuente": "F-16",
+    "nombre": "Incidencia delictiva municipal (DataStore de datos.gob.mx), Zacatecas",
+    "configuracion": {
+      "api": "datastore",
+      "resource_id": "57fbd692-3e5c-4b1b-8621-694cb3a33035",
+      "filtros": {
+        "Clave_Ent": "32"
+      }
+    },
+    "rupturas": [
+      "2026-01-01"
+    ]
+  },
+  {
+    "fuente": "F-01",
+    "nombre": "Directorio Estadístico Nacional de Unidades Económicas (DENUE), Zacatecas",
+    "configuracion": {
+      "api": "denue",
+      "areas": ["32001", "32002", "32003", "32004", "32005", "32006", "32007", "32008", "32009", "32010", "32011", "32012", "32013", "32014", "32015", "32016", "32017", "32018", "32019", "32020", "32021", "32022", "32023", "32024", "32025", "32026", "32027", "32028", "32029", "32030", "32031", "32032", "32033", "32034", "32035", "32036", "32037", "32038", "32039", "32040", "32041", "32042", "32043", "32044", "32045", "32046", "32047", "32048", "32049", "32050", "32051", "32052", "32053", "32054", "32055", "32056", "32057", "32058"],
+      "actividad": "0",
+      "estrato": "0"
+    },
+    "secreto_token": "VETA_TOKEN_DENUE"
+  },
+  {
+    "fuente": "F-11",
+    "nombre": "Estructura de la propiedad social por municipio (RAN)",
+    "configuracion": {
+      "url": "https://datos.ran.gob.mx/filescd/dgos/ran_da_dgos_phina_estructura_propiedad_social.csv"
+    }
+  },
+  {
+    "fuente": "F-01",
+    "nombre": "Encuesta Nacional de Victimización y Percepción sobre Seguridad Pública (ENVIPE) 2026, Zacatecas",
+    "configuracion": {
+      "url": "https://www.inegi.org.mx/contenidos/programas/envipe/2026/doc/envipe2026_zac.pdf"
+    }
+  },
+  {
+    "fuente": "F-01",
+    "nombre": "Encuesta Nacional sobre Disponibilidad y Uso de Tecnologías de la Información en los Hogares (ENDUTIH) 2025, Zacatecas",
+    "configuracion": {
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/endutih/ENDUTIH_25.pdf"
+    }
+  },
+  {
+    "fuente": "F-13",
+    "nombre": "Servicio fijo de acceso a internet, accesos por municipio (BIT)",
+    "configuracion": {
+      "pagina": "https://bit.crt.gob.mx/BitWebApp/descargaDatos.xhtml"
+    }
+  },
+  {
+    "fuente": "F-01",
+    "nombre": "Encuesta Nacional de Victimización de Empresas (ENVE), tabulados por entidad",
+    "configuracion": {
+      "tablas": ["t1_4.csv"]
+    }
+  },
+  {
+    "fuente": "F-01",
+    "nombre": "Pobreza multidimensional, indicadores de pobreza por entidad federativa",
+    "configuracion": {
+      "tablas": ["Zac."]
+    }
+  },
+  {
+    "fuente": "F-03",
+    "nombre": "Memoria Estadística del IMSS, cuadro I.1 (puestos de trabajo afiliados por OOAD)",
+    "configuracion": {
+      "tablas": ["I.1", "I.2"]
+    }
+  },
+  {
+    "fuente": "F-01",
+    "nombre": "ENCIG, tabulados predefinidos, sección IV (corrupción)",
+    "configuracion": {
+      "tablas": ["4.1"]
+    }
+  }
+]

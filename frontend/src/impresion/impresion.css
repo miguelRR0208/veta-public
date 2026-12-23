@@ -1,0 +1,301 @@
+/* Vistas de impresión (E5, sesión 3; decisiones de diseño del 5 nov).
+   Sobrio: carbón y blanco, el color de marca solo en acentos; legible en blanco y negro. Mínimo 12 px.
+   En pantalla (PNG de 390 px y vista previa de UI-12) una columna; en la carta, dos columnas donde cabe. */
+
+@page {
+  size: letter;
+}
+
+body:has(.imp) {
+  background: var(--tarjeta);
+}
+
+.imp {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--tinta);
+  background: var(--tarjeta);
+}
+
+.imp-franja {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--grafito);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.imp-franja-arriba {
+  margin-bottom: 14px;
+}
+.imp-franja-abajo {
+  margin-top: 16px;
+}
+
+.imp-cabeza {
+  border-bottom: 3px solid var(--marca);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+.imp-entregable {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.imp h1 {
+  font-size: 22px;
+  line-height: 1.2;
+  margin: 2px 0 0;
+}
+.imp h2 {
+  font-size: 15px;
+  margin: 0 0 4px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--borde-2);
+}
+
+.imp-estimado,
+.imp-marca {
+  color: var(--aviso-texto);
+}
+.imp-estimado {
+  margin-top: 4px;
+  font-size: 12px;
+}
+.imp-marca {
+  display: inline-block;
+  border: 1px solid var(--aviso-texto);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 1.3;
+  margin-left: 2px;
+}
+
+.imp-seccion {
+  margin-top: 12px;
+  break-inside: auto;
+}
+
+.imp-basicos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin: 0;
+}
+.imp-basicos dt {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.imp-basicos dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.imp-lista,
+.imp-hallazgos,
+.imp-citas,
+.imp-fuentes ul,
+.imp-segmentos,
+.imp-prioritarios {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.imp-lista li,
+.imp-prioritarios li {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--borde);
+}
+.imp-prioritarios {
+  counter-reset: lugar;
+}
+.imp-prioritarios li::before {
+  counter-increment: lugar;
+  content: counter(lugar) ". ";
+  font-weight: 700;
+}
+
+.imp-hallazgo {
+  padding: 5px 0 5px 8px;
+  border-left: 3px solid var(--grafito);
+  margin-bottom: 6px;
+  break-inside: avoid;
+}
+.imp-oracion {
+  font-weight: 500;
+}
+.imp-meta,
+.imp-citas,
+.imp-mas,
+.imp-vacio {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.imp-citas li::before {
+  content: "↳ ";
+}
+.imp-mas {
+  margin-top: 2px;
+  font-style: italic;
+}
+
+.imp-nota,
+.imp-leyenda {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-left: 3px solid var(--marca);
+  background: var(--lienzo);
+}
+.imp-leyenda {
+  font-weight: 700;
+}
+.imp-marcador {
+  font-family: var(--font-titulo);
+  font-size: 22px;
+  font-weight: 800;
+  margin: 8px 0 2px;
+}
+
+.imp-segmentos li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.imp-supuestos {
+  margin: 0;
+}
+.imp-supuestos div {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--borde);
+}
+.imp-supuestos dt {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.imp-supuestos dd {
+  margin: 0;
+}
+
+.imp-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.imp-tabla th,
+.imp-tabla td {
+  text-align: left;
+  padding: 3px 4px;
+  border-bottom: 1px solid var(--borde);
+  vertical-align: top;
+}
+.imp-tabla thead th {
+  border-bottom: 2px solid var(--grafito);
+}
+.imp-tabla tbody th {
+  font-weight: 500;
+}
+.imp-tabla tr {
+  break-inside: avoid;
+}
+
+.imp-fuentes li {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+
+@media (min-width: 640px) {
+  .imp-basicos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .imp-dos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+}
+
+/* En la carta, la marca va en el encabezado y el pie de cada página (lo pone el exportador): la franja del
+   documento se oculta para no repetirla. */
+@media print {
+  .imp {
+    max-width: none;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .imp-franja {
+    display: none;
+  }
+  .imp h1 {
+    font-size: 20px;
+  }
+  .imp h2 {
+    font-size: 14px;
+  }
+  .imp-seccion {
+    margin-top: 7px;
+  }
+  .imp h2 {
+    margin-bottom: 2px;
+  }
+  .imp-cabeza {
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+  }
+  .imp-lista li,
+  .imp-prioritarios li {
+    padding: 1px 0;
+  }
+  .imp-hallazgo {
+    padding: 2px 0 2px 6px;
+    margin-bottom: 4px;
+  }
+  /* Las fuentes, en un párrafo corrido. */
+  .imp-fuentes li {
+    display: inline;
+  }
+  .imp-fuentes li + li::before {
+    content: "; ";
+  }
+  .imp-basicos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .imp-dos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+}
+
+/* E9, sesión 4: reporte semanal y ficha de rival */
+.imp-citas-conversacion {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+}
+.imp-citas-conversacion li {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--borde);
+}
+.imp-cita-texto {
+  margin: 0;
+}
+.imp-rival + .imp-rival {
+  margin-top: 10px;
+}
+.imp-rival h3 {
+  font-size: 14px;
+  margin: 6px 0 2px;
+}
+.imp a {
+  color: inherit;
+  text-decoration: underline;
+}

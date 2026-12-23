@@ -1,0 +1,20 @@
+indicador,nombre,ambito,presentacion,motivo,fuente
+I-012,Puestos de trabajo afiliados al IMSS (empleo formal),economico,sin_dato,Portal de datos abiertos del IMSS en 503 (P-07); sin archivo municipal en inventario,F-03
+I-013,Salario base de cotización promedio,economico,sin_dato,Portal de datos abiertos del IMSS en 503 (P-07); sin archivo municipal en inventario,F-03
+I-014,Patrones registrados en el IMSS,economico,sin_dato,Portal de datos abiertos del IMSS en 503 (P-07); sin archivo municipal en inventario,F-03
+I-017,"Sucursales, cajeros, corresponsales y cuentas por cada 10 mil adultos",economico,sin_dato,Sin permiso de la CNBV (F-09); fuera por ahora,F-09
+I-018,Indicador trimestral de la actividad económica estatal (ITAEE),economico,estatal,Solo existe a nivel estatal (ITAEE); se muestra como dato estatal,F-01
+I-019,Tasa de informalidad laboral,economico,estatal,Solo existe a nivel estatal (ENOE informalidad); se muestra como dato estatal,F-01
+I-025,Cruce: unidades económicas contra hogares con internet y cobertura móvil,economico,sin_dato,Derivado (DENUE + EIC + CRT); para después,F-01
+I-042,Defunciones por homicidio (registros de mortalidad),seguridad,sin_dato,Sin archivo en inventario; la descarga EDR del INEGI queda pendiente de la operadora,F-01
+I-043,Personas desaparecidas y no localizadas,seguridad,sin_dato,Solo tablero manual del RNPDNO con confiabilidad baja; sin captura todavía,F-17
+I-046,Percepción de inseguridad en la ciudad,seguridad,sin_dato,ENSU solo cubre ciudades (Zacatecas y Fresnillo); no cubre los 58 municipios,F-01
+I-048,Quejas y recomendaciones,seguridad,sin_dato,Informes CDHEZ por verificar; sin archivo municipal,F-22
+I-054,Almacenamiento de presas,agua,sin_dato,SINA rechaza el acceso automático (403); sin archivo de presas,F-12
+I-062,Emigrantes internacionales 2020-2025 y migrantes de retorno,migracion,sin_dato,Emigrantes 2020-2025 solo a nivel estatal; fuera del corte MVP,F-01
+I-064,Eventos de repatriación desde EUA,migracion,sin_dato,Solo a nivel estatal (UPM); sin dato municipal,F-27
+I-065,Matrículas consulares por municipio de origen,migracion,sin_dato,Matrículas por consulado no por municipio de origen; sin dato municipal,F-28
+I-073,Beneficiarios de Producción para el Bienestar (solo totales),campo,sin_dato,V1 en catálogo fuera del corte MVP confirmado el 2026-11-08; totales solo con apoyos sin identificador o transparencia (P-10),F-25
+I-080,Distribución del Fondo Minero por municipio y año,mineria_energia,sin_dato,Fondo Minero sin dataset abierto territorial; fuera del MVP,F-23
+I-081,Valor y volumen de la producción minera,mineria_energia,sin_dato,Producción minera solo por estado (Anuario SGM); sin dato municipal,F-26
+I-095,Cobertura móvil en escuelas y centros de salud,conectividad,sin_dato,V1 en catálogo fuera del corte MVP confirmado el 2026-11-08; requiere cruce con catálogo SEP y CLUES,F-13

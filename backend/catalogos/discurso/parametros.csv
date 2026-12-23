@@ -1,0 +1,32 @@
+parametro,valor,descripcion
+tejas_k,5,Palabras por teja para comparar textos (p3_depurar K)
+umbral_misma_pieza,0.80,Contención desde la que dos textos son la misma pieza (boletín)
+umbral_derivada,0.50,Contención desde la que un texto es derivado de otro (se marca; no se agrupa)
+min_palabras_comparar,80,Palabras mínimas para comparar un texto contra otros
+min_repeticiones_plantilla,3,Notas del mismo dominio en que debe repetirse una línea para ser plantilla
+menciones_protagonista,3,Menciones del actor que lo hacen protagonista
+menciones_con_inicio,2,Menciones que lo hacen protagonista si una está al inicio
+parrafos_inicio,2,Párrafos que cuentan como inicio de la nota
+carpetas_columna,opinion;columna;columnas;editorial,Carpetas de la URL que indican una columna de opinión
+min_palabras_texto,60,Palabras mínimas de un texto extraído (menos: texto corto)
+max_intentos,3,Intentos de extracción de una nota antes de dejarla en lectura manual
+palabras_lote,9000,Tamaño objetivo de un lote de captura en palabras
+niveles_lote,protagonista;mencionado,Relevancia de algún actor contendiente que mete una nota a un lote (se lee una vez con todos)
+pausa_bloque_seg,1.2,Pausa en segundos que corta un bloque de video
+max_bloque_seg,45,Duración máxima de un bloque de video en segundos
+umbral_dudoso,-1.0,avg_logprob por debajo del cual un segmento se marca dudoso
+umbral_cita,0.9,Coincidencia mínima de una cita directa con su fragmento
+dias_tramo,7,Días por tramo de búsqueda en Google News
+grupos_rotacion_demanda,6,Grupos de municipios de las búsquedas de demanda (E11): cada semana corre uno
+ventana_inicio,22:30,Hora en que empieza la ventana nocturna de transcripción (HH:MM)
+ventana_fin,01:45,Hora en que termina la ventana nocturna; lo que no acabó se reanuda la noche siguiente
+revisar_cola_min,15,Minutos entre revisiones de la cola de transcripción dentro de la ventana
+pausa_entre_videos_seg,60,Pausa mínima en segundos entre descargas de audio (ADR-034: pocas y espaciadas)
+modelo_whisper,small,Modelo de faster-whisper por omisión (v3_transcribir; CPU e int8)
+modelos_whisper,base;small;medium,Modelos que el operador puede elegir para un video
+beam_size,5,Haz de búsqueda de faster-whisper (v3_transcribir)
+minutos_por_hora_audio,60,Minutos de cómputo por hora de audio para estimar la cola (30 a 60 en el prototipo; se toma el alto)
+max_mb_audio,1024,Tamaño máximo en MB de un audio o video propio
+max_mb_documento,10,Tamaño máximo en MB de un documento propio (PDF; texto o docx)
+max_correos_documento,5,Correos distintos desde los que un documento propio parece una lista de personas (se rechaza)
+max_telefonos_documento,5,Teléfonos distintos desde los que un documento propio parece una lista de personas (se rechaza)

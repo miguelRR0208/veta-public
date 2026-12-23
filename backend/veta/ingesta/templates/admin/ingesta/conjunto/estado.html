@@ -1,0 +1,80 @@
+{% extends "admin/base_site.html" %}
+{% comment %}UI-11, estado de las fuentes (decisión del 6 nov): cola de errores arriba; una fila por conjunto.
+Legible a 390 px: las tablas se desplazan a lo ancho sin tapar nada.{% endcomment %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a> ›
+  <a href="{% url 'admin:ingesta_conjunto_changelist' %}">Conjuntos</a> › Estado de las fuentes
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <p>Recolección de discurso: <a href="{% url 'admin:entorno_recoleccioncampana_changelist' %}">resultado por
+  campaña y «Lanzar corrida»</a> · <a href="{% url 'admin:entorno_lecturamanual_changelist' %}">cola de lectura
+  manual</a>.</p>
+  <h2>Cola de errores</h2>
+  {% if cola %}
+    <p>Agotaron sus reintentos. «Reintentar» los devuelve al planificador.</p>
+    <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Conjunto</th><th>Intentos</th><th>Último error</th><th></th></tr></thead>
+      <tbody>
+      {% for f in cola %}
+        <tr>
+          <td>{{ f.fuente }} · {{ f.nombre }}</td>
+          <td>{{ f.intentos }}</td>
+          <td>{{ f.error|default:"—" }}</td>
+          <td>
+            <form method="post" action="{% url 'admin:ingesta_conjunto_reintentar' f.id %}">{% csrf_token %}
+              <button type="submit" class="button">Reintentar</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  {% else %}
+    <p>Vacía: ninguna revisión agotó sus reintentos.</p>
+  {% endif %}
+
+  <h2>Todas las fuentes</h2>
+  <div style="overflow-x:auto">
+  <table>
+    <thead>
+      <tr>
+        <th>Conjunto</th><th>Mecanismo</th><th>Estado</th><th>Último dato</th><th>Última revisión</th>
+        <th>Próxima revisión</th><th>Fallas ({{ dias_fallas }} días)</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for f in filas %}
+      <tr>
+        <td><a href="{% url 'admin:ingesta_conjunto_change' f.id %}">{{ f.fuente }} · {{ f.nombre }}</a></td>
+        <td>{{ f.mecanismo }}</td>
+        <td>{{ f.estado_nombre }}</td>
+        <td>{{ f.ultimo_dato|date:"Y-m-d"|default:"—" }}</td>
+        <td>
+          {% if f.ultima_revision %}{{ f.ultima_revision|date:"Y-m-d H:i" }} · {{ f.resultado }}{% else %}—{% endif %}
+          {% if f.error %}<div class="help">{{ f.error }}</div>{% endif %}
+        </td>
+        <td>{{ f.proxima_revision|date:"Y-m-d"|default:"—" }}</td>
+        <td>{{ f.fallas }}</td>
+        <td>
+          {% if f.se_revisa_solo %}
+            <form method="post" action="{% url 'admin:ingesta_conjunto_revisar' f.id %}">{% csrf_token %}
+              <button type="submit" class="button">Revisar ahora</button>
+            </form>
+          {% else %}
+            <span class="help">No se revisa solo</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+# Lo que nunca entra al contexto de construcción de las imágenes
+.git
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+backend/staticfiles
+backend/spa
+.env
+.env.*
+!.env.example

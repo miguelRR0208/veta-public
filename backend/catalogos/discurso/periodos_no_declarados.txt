@@ -1,0 +1,5 @@
+# Textos de `periodo_referido` que no dicen el periodo: se toma el último periodo oficial completo y la cifra
+# lleva la marca «periodo no declarado» (E8). Uno por línea; se compara sin acentos ni mayúsculas, y también
+# cuando el texto empieza así («anual (incluye efectivo)»).
+anual
+actual

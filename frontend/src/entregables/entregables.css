@@ -1,0 +1,491 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · redesign: full
+ * paper: oklch(98.4% 0.003 248) · accent: oklch(41% 0.1 158) · display: Manrope · body: DM Sans
+ * nav: kept · signature: las siete tarjetas de entregable con su contenido real y la hoja en blanco que espera la vista previa · states: sin campaña, vacío, cargando, error, lleno
+ * axes: lienzo frío/Manrope/marino para la vista previa · posture: workbench · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, la paleta es la de VETA a propósito; el verde marca lo elegido y la acción Exportar */
+/* Hallmark · waive 24b · .entg-formulario, .entg-paso, .entg-campo, .entg-fila, .entg-boton · el espaciado de 6, 10, 14 y 22 px es el del armazón y de Hallazgos; las tarjetas del entregable y las filas del registro deben alinear con las demás pantallas */
+
+/* Exportación (UI-12; rediseño C-50). Formulario en tres pasos, vista previa con encabezado marino y
+   registro en filas. Prefijo entg- (ent- ya lo usa Encuestas). Mínimo 12 px y zonas de toque de 44 px. */
+
+.entg {
+  --entg-radio: 10px;
+}
+.entg-aviso {
+  margin: 16px 0 0;
+}
+.entg-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(320px, 520px) minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 18px;
+  align-items: start;
+}
+
+/* Formulario y pasos */
+.entg-formulario {
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+}
+.entg-paso {
+  min-width: 0;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--entg-radio);
+  padding: 16px;
+}
+.entg-paso-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.entg-numero {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--marino);
+  color: var(--blanco);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.entg-vacio {
+  margin: 0;
+  color: var(--tinta-2);
+}
+
+/* Tarjetas-radio del entregable */
+.entg-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.entg-tarjeta,
+.entg-formato {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+.entg-tarjeta input,
+.entg-formato input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.entg-tarjeta-cuerpo {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  min-height: 44px;
+  padding: 12px 36px 12px 12px;
+  border: 1px solid var(--borde-2);
+  border-radius: var(--entg-radio);
+  background: var(--tarjeta);
+}
+.entg-tarjeta-nombre {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--tinta);
+}
+.entg-tarjeta-detalle {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--tinta-2);
+}
+.entg-palomita {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: none;
+}
+.entg-palomita circle {
+  fill: var(--ok);
+}
+.entg-palomita path {
+  fill: none;
+  stroke: var(--blanco);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.entg-tarjeta input:hover + .entg-tarjeta-cuerpo,
+.entg-formato input:hover + .entg-formato-cuerpo {
+  border-color: var(--tinta-3);
+}
+.entg-tarjeta input:checked + .entg-tarjeta-cuerpo {
+  border-color: var(--ok);
+  background: var(--ok-fondo);
+  box-shadow: inset 0 0 0 1px var(--ok);
+}
+.entg-tarjeta input:checked + .entg-tarjeta-cuerpo .entg-palomita {
+  display: block;
+}
+.entg-tarjeta input:focus-visible + .entg-tarjeta-cuerpo,
+.entg-formato input:focus-visible + .entg-formato-cuerpo {
+  outline: 3px solid var(--ambar);
+  outline-offset: 2px;
+}
+
+/* Campos */
+.entg-campo {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 14px;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.entg-campo:last-child {
+  margin-bottom: 0;
+}
+.entg-campo > label,
+.entg-etiqueta,
+.entg-campo legend {
+  font-weight: 600;
+}
+.entg-campo select,
+.entg-campo input[type="search"],
+.entg-campo input:not([type]) {
+  min-height: 44px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--borde-2);
+  border-radius: 8px;
+  font: inherit;
+  background: var(--tarjeta);
+  color: var(--tinta);
+}
+.entg-opcion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.entg-opcion input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--verde);
+}
+.entg-hallazgos .entg-opcion {
+  align-items: flex-start;
+  padding: 6px 0;
+  border-top: 1px solid var(--borde);
+}
+.entg-hallazgos .entg-opcion input {
+  margin-top: 2px;
+}
+.entg-resultados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Formatos como píldoras */
+.entg-formatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.entg-formato-cuerpo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--borde-2);
+  border-radius: 999px;
+  font-size: 14px;
+  background: var(--tarjeta);
+  color: var(--tinta);
+}
+.entg-formato input:checked + .entg-formato-cuerpo {
+  border-color: var(--ok);
+  background: var(--ok-fondo);
+  color: var(--ok);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--ok);
+}
+
+/* Acciones */
+.entg-error {
+  margin: 0;
+}
+.entg-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.entg-boton {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--verde);
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.entg-boton-principal {
+  background: var(--verde);
+  color: var(--blanco);
+}
+.entg-boton-principal:hover {
+  background: var(--marino);
+  border-color: var(--marino);
+}
+.entg-boton-secundario {
+  background: var(--tarjeta);
+  color: var(--verde);
+}
+.entg-boton-secundario:hover {
+  background: var(--ok-fondo);
+}
+.entg-boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Vista previa */
+.entg-vista {
+  min-width: 0;
+  border: 1px solid var(--borde);
+  border-radius: var(--entg-radio);
+  background: var(--lienzo);
+  overflow: hidden;
+}
+.entg-vista-cabecera {
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--marino);
+  color: var(--blanco);
+  font-size: 15px;
+  font-weight: 700;
+}
+.entg-vista-cuerpo {
+  max-height: 80vh;
+  overflow: auto;
+  padding: 14px;
+}
+.entg-vista-cuerpo .imp {
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--grafito) 12%, transparent);
+}
+.entg-vacia {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 12px 0 6px;
+  text-align: center;
+  color: var(--tinta-2);
+}
+.entg-vacia p {
+  margin: 0;
+  max-width: 45ch;
+}
+.entg-hoja {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 240px);
+  aspect-ratio: 8.5 / 11;
+  padding: 22px 20px;
+  align-content: start;
+  border: 1px solid var(--borde-2);
+  border-radius: 4px;
+  background: var(--tarjeta);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--grafito) 10%, transparent);
+}
+.entg-hoja span {
+  display: block;
+  border-radius: 3px;
+  background: var(--borde);
+}
+.entg-hoja .entg-hoja-titulo {
+  width: 60%;
+  height: 14px;
+  background: var(--borde-2);
+}
+.entg-hoja-linea {
+  height: 7px;
+}
+.entg-hoja-corta {
+  width: 70%;
+}
+.entg-hoja-bloque {
+  height: 44px;
+  margin-top: 4px;
+}
+
+/* Lo que ya se exportó */
+.entg-registro {
+  margin-top: 22px;
+  min-width: 0;
+}
+.entg-registro h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.entg-ayuda {
+  margin: 2px 0 12px;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.entg-filas {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.entg-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 14px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--entg-radio);
+}
+.entg-fila p {
+  margin: 0;
+}
+.entg-fila-nombre {
+  font-weight: 700;
+}
+.entg-fila-para {
+  font-size: 14px;
+}
+.entg-fila-fecha {
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.entg-fila-estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.entg-chip,
+.entg-pildora {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid var(--borde-2);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tinta-2);
+  background: var(--lienzo);
+}
+.entg-pildora[data-estado="encolada"] {
+  border-color: var(--aviso-borde);
+  background: var(--aviso-fondo);
+  color: var(--aviso-texto);
+}
+.entg-pildora[data-estado="lista"] {
+  border-color: var(--ok);
+  background: var(--ok-fondo);
+  color: var(--ok);
+}
+.entg-pildora[data-estado="fallida"] {
+  border-color: var(--critico-borde);
+  background: var(--critico-fondo);
+  color: var(--critico);
+}
+.entg-motivo {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: var(--critico);
+  overflow-wrap: anywhere;
+}
+.entg-descargar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--verde);
+  border-radius: 8px;
+  font-weight: 700;
+  color: var(--verde);
+  background: var(--tarjeta);
+  text-decoration: none;
+}
+.entg-descargar:hover {
+  background: var(--ok-fondo);
+}
+.entg-huella {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+.entg-huella summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.entg-huella p {
+  margin: 0 0 4px;
+}
+.entg-huella code {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .entg-cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entg-vista-cuerpo {
+    max-height: none;
+  }
+}
+
+/* En el teléfono: una tarjeta por columna y cada fila del registro apilada. */
+@media (max-width: 600px) {
+  .entg-tarjetas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entg-paso {
+    padding: 14px;
+  }
+  .entg-fila {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entg-descargar {
+    justify-self: stretch;
+  }
+  .entg-boton {
+    flex: 1 1 140px;
+  }
+}
+
+.entg-registro h2,
+.entg-paso-titulo {
+  text-wrap: balance;
+}
+.entg-boton:active:not(:disabled),
+.entg-descargar:active {
+  transform: translateY(1px);
+}
+.entg-tarjeta input:active + .entg-tarjeta-cuerpo,
+.entg-formato input:active + .entg-formato-cuerpo {
+  background: var(--ok-fondo);
+}
+@media (prefers-reduced-motion: reduce) {
+  .entg-boton:active:not(:disabled),
+  .entg-descargar:active {
+    transform: none;
+  }
+}

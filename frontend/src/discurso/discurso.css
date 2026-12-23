@@ -1,0 +1,234 @@
+/* «Lo que se dice», «Visitas» y el visor de evidencia (UI-04). Paleta y tipografía de la guía de diseño;
+   texto de 12 px como mínimo y zonas de toque de 44 px. El medio propio y la fecha de publicación se dicen con
+   texto e ícono, nunca solo con color. */
+.dis-resumen {
+  margin: 12px 0 4px;
+  color: var(--tinta);
+}
+.dis-actores {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+.dis-actores li {
+  padding: 2px 0;
+}
+.dis-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dis-item {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--tarjeta);
+}
+.dis-item header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.dis-item blockquote,
+.vis-cita {
+  margin: 6px 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--borde-2);
+  color: var(--tinta);
+  font-size: 13px;
+}
+.dis-fecha {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--tinta);
+}
+.dis-fuente {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--tinta-2);
+  overflow-wrap: anywhere;
+}
+.dis-insignia {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--borde-2);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--tinta-2);
+  background: var(--lienzo);
+}
+.dis-propio {
+  border-color: var(--aviso-texto);
+  color: var(--aviso-texto);
+  background: var(--aviso-fondo);
+}
+.dis-boton {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--verde);
+  border-radius: 8px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--verde);
+}
+.dis-boton:hover {
+  background: #004a2c;
+}
+.dis-boton-suave {
+  color: var(--verde);
+  background: var(--tarjeta);
+}
+.dis-boton-suave:hover {
+  background: var(--ok-fondo);
+}
+
+/* Visor: panel lateral sobre la ficha; en el teléfono, pantalla completa. */
+.vis-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgb(26 34 45 / 0.4);
+}
+.vis-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 51;
+  width: min(460px, 100vw);
+  padding: 20px 18px 24px;
+  overflow-y: auto;
+  background: var(--tarjeta);
+  border-left: 1px solid var(--borde);
+  box-shadow: -6px 0 24px rgb(26 34 45 / 0.18);
+}
+.vis-clave {
+  margin: 2px 0 8px;
+  padding-right: 40px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.vis-panel h3 {
+  margin-top: 16px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+.vis-titulo {
+  margin: 4px 0 0;
+  font-weight: 600;
+  color: var(--tinta);
+}
+.vis-fragmentos {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.vis-fragmentos li {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-left: 4px solid var(--borde);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  color: var(--tinta-2);
+}
+.vis-fragmentos li[data-destacado="true"] {
+  border-left-color: var(--marca);
+  background: var(--lienzo);
+  color: var(--tinta);
+}
+.vis-fragmentos p {
+  margin: 4px 0 0;
+}
+.vis-loc {
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tinta-3);
+}
+.vis-marca {
+  border-color: var(--marca);
+  color: var(--marca);
+}
+.vis-datos {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.vis-datos > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 40%) 1fr;
+  gap: 8px;
+}
+.vis-datos dt {
+  color: var(--tinta-3);
+}
+.vis-datos dd {
+  margin: 0;
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+.vis-relacionadas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 767px) {
+  .vis-panel {
+    width: 100vw;
+    border-left: none;
+  }
+  .vis-datos > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* «Lo que se pide» (E10, sesión 2): selector de periodo y lista por tema. */
+.dis-periodo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+.dis-periodo-boton {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--borde-2);
+  border-radius: 8px;
+  background: var(--tarjeta);
+  color: var(--tinta);
+  font-weight: 600;
+}
+.dis-periodo-boton[aria-pressed="true"] {
+  border-color: var(--verde);
+  background: var(--ok-fondo);
+  color: var(--verde);
+}
+.dis-tema {
+  padding: 8px 0;
+  border-top: 1px solid var(--borde);
+}
+.dis-tema .dis-fuente {
+  display: block;
+}
+
+/* E11 (sesión 4): línea de cobertura del candidato en «Visitas»; el color de la clase nunca va solo. */
+.dis-cobertura {
+  padding: 8px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--lienzo);
+}
+.dis-clase {
+  white-space: nowrap;
+  font-weight: 600;
+}

@@ -1,0 +1,35 @@
+fuente,etiqueta,tema,nota
+SIL,Salud,salud,"Equivalencias entre el tema que asigna una fuente oficial (columna tema_fuente del contrato 1.4) y el catálogo de temas del discurso. La pantalla agrupa por la etiqueta de la fuente; el tema del catálogo sirve para cruzar con el discurso. Tema vacío: sin equivalente en el catálogo. Se compara sin acentos ni mayúsculas."
+SIL,Educación y Cultura,educacion,
+SIL,Seguridad Pública,seguridad,
+SIL,Seguridad Pública y Justicia,seguridad,
+SIL,Seguridad Nacional,seguridad,
+SIL,Justicia,seguridad,El ámbito de datos es «Seguridad, justicia y derechos humanos»
+SIL,Laboral,derechos_laborales,
+SIL,Hacienda Pública,finanzas_publicas,
+SIL,Transparencia y Rendición de Cuentas,corrupcion_transparencia,
+SIL,Medio Ambiente,medio_ambiente,
+SIL,Economía,economia_empleo,
+SIL,Sistema Financiero,economia_empleo,
+SIL,Comunicaciones y Transportes,infraestructura,Las telecomunicaciones del SIL caen aquí; la regla de palabras las separa en «conectividad»
+SIL,Electoral,proceso_electoral,
+SIL,Energía,energia,
+SIL,Migración,migracion,
+SIL,Campo,campo,
+SIL,Protección Civil,proteccion_civil,
+SIL,Vivienda,vivienda,
+SIL,Derechos Humanos,,Sin equivalente en el catálogo del discurso
+SIL,Reformas constitucionales,,Clasificación por tipo de reforma, no por tema
+SIL,Poder Legislativo,,
+SIL,Poder Ejecutivo,,
+SIL,Poder Judicial,,
+SIL,Desarrollo Social,,
+SIL,Relaciones exteriores,,
+SIL,Gobernación,,
+SIL,Desarrollo Democrático,,
+SIL,Ordenamiento territorial,,
+SIL,Indígenas,,
+SIL,Población y Asuntos Religiosos,,
+SIL,Federalismo,,
+SIL,Gobernabilidad,,
+SIL,Trámites Legislativos,,

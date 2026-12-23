@@ -1,0 +1,131 @@
+/* UI-08, conversación (E9, sesión 5). Sin barras fijas encima de controles (axe target-size a 390 px). */
+
+.conv-vistas {
+  display: inline-flex;
+  margin: 8px 0 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.conv-vistas button {
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 600;
+  color: var(--tinta-2);
+  background: var(--tarjeta);
+}
+.conv-vistas button[aria-pressed="true"] {
+  color: var(--blanco);
+  background: var(--grafito);
+}
+
+.conv {
+  display: grid;
+  gap: 12px;
+}
+.conv h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.conv h3 {
+  margin: 12px 0 4px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+.conv-bloque {
+  padding: 12px 16px;
+}
+.conv-aviso {
+  margin: 0;
+}
+.conv-base {
+  margin: 0;
+  font-size: 14px;
+}
+
+.conv-citas {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.conv-cita {
+  padding: 8px 0 8px 12px;
+  border-left: 3px solid var(--borde-2);
+}
+.conv-cita p,
+.conv-cita blockquote {
+  margin: 0 0 4px;
+}
+.conv-cita blockquote {
+  font-style: italic;
+}
+.conv-cita a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.conv-mas,
+.conv-exportar {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--borde-2);
+  border-radius: 8px;
+  font-weight: 600;
+  background: var(--tarjeta);
+}
+.conv-exportar {
+  color: var(--blanco);
+  border-color: var(--marca);
+  background: var(--marca);
+}
+
+/* Matriz y narrativas: la tabla se desplaza dentro de su caja; la columna del tema queda fija (sin controles). */
+.conv-matriz th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 140px;
+  background: var(--tarjeta);
+}
+.conv-matriz td,
+.conv-matriz th[scope="row"] {
+  vertical-align: top;
+}
+.conv-etiqueta {
+  display: inline-block;
+  margin: 4px 4px 0 0;
+}
+.conv-alerta {
+  border-color: var(--ambar);
+  background: var(--aviso-fondo);
+  color: var(--aviso-texto);
+}
+.conv-cambio {
+  display: block;
+  font-size: 12px;
+  color: var(--tinta-2);
+}
+
+/* Volumen de notas sin captura (C-38): el pico se dice con símbolo y texto, no solo con color. */
+.vol-rotulo {
+  margin: 0;
+}
+.vol-pico {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+}
+/* El bloque es hijo de una rejilla: sin esto crecería al ancho de su tabla en vez de dejarla desplazarse. */
+.vol-bloque {
+  min-width: 0;
+}
+.vol-vistas {
+  flex-wrap: wrap;
+  max-width: 100%;
+}

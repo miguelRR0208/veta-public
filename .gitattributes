@@ -1,0 +1,9 @@
+# Fin de línea LF en todo el repositorio (se edita desde Windows y se ejecuta en Linux)
+* text=auto eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+*.xlsx binary

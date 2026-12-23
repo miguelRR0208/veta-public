@@ -1,0 +1,8 @@
+{
+  "url": "https://www.banxico.org.mx/SieAPIRest/service/v1/series/SE29701,SE43616,SE43617,SE43618,SE43619,SE43620,SE43621,SE43622,SE43623,SE43624,SE43625,SE43626,SE43627,SE43628,SE43629,SE43630,SE43631,SE43632,SE43633,SE43634/datos",
+  "codigo": 200,
+  "encabezados": {
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "grabada": "2026-11-06"
+}

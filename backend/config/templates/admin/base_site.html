@@ -1,0 +1,26 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+{% comment %}
+Igual a la base_site.html de Django 5.2, más las listas buscables del panel (C-58). Vive en config/templates porque
+django.contrib.admin va antes que los módulos de VETA en INSTALLED_APPS: desde una app no se podría reemplazar.
+{% endcomment %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">{{ site_header|default:_('Django administration') }}</a></div>
+{% if user.is_anonymous %}
+  {% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
+
+{% block footer %}{{ block.super }}
+<script src="{% static 'plataforma/listas_buscables.js' %}" defer
+  data-jquery="{% static 'admin/js/vendor/jquery/jquery.min.js' %}"
+  data-select2="{% static 'admin/js/vendor/select2/select2.full.min.js' %}"
+  data-es="{% static 'admin/js/vendor/select2/i18n/es.js' %}"
+  data-css="{% static 'admin/css/vendor/select2/select2.min.css' %}"
+  data-css-admin="{% static 'admin/css/autocomplete.css' %}"></script>
+{% endblock %}

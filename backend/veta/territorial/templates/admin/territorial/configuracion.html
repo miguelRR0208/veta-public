@@ -1,0 +1,33 @@
+{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a> &rsaquo; Configuración electoral de la campaña
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <p>
+    Valores de cálculo de la campaña activa (UI-02). Los segmentos, la prioridad y los escenarios describen
+    patrones agregados de resultados publicados: no son pronóstico ni encuesta.
+    {% if version %}Versión vigente: {{ version }}.{% else %}Todavía sin guardar: se muestran los valores por defecto.{% endif %}
+  </p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ formulario.non_field_errors }}
+    <fieldset class="module aligned">
+      {% for campo in formulario %}
+        <div class="form-row">
+          {{ campo.errors }}
+          {{ campo.label_tag }} {{ campo }}
+          {% if campo.help_text %}<div class="help">{{ campo.help_text }}</div>{% endif %}
+        </div>
+      {% endfor %}
+    </fieldset>
+    <div class="submit-row">
+      <input type="submit" class="default" value="Guardar">
+    </div>
+  </form>
+</div>
+{% endblock %}

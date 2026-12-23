@@ -1,0 +1,51 @@
+{% extends "admin/change_form.html" %}
+{% comment %}UI-11: ficha de la versión y lo que depende de ella (decisión del 6 nov).{% endcomment %}
+
+{% block after_field_sets %}
+{{ block.super }}
+<fieldset class="module">
+  <h2>Ficha</h2>
+  <div style="overflow-x:auto">
+  <table>
+    {% for clave, valor in ficha %}
+      <tr><th>{{ clave }}</th><td>{{ valor }}</td></tr>
+    {% empty %}
+      <tr><td>Sin ficha.</td></tr>
+    {% endfor %}
+  </table>
+  </div>
+</fieldset>
+
+<fieldset class="module">
+  <h2>Cargas a plata</h2>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>Carga</th><th>Estado</th><th>Vigente</th><th>Leídas</th><th>Cargadas</th><th>Detenidas</th><th>Reglas</th><th>Procesador</th></tr></thead>
+    <tbody>
+    {% for c in cargas %}
+      <tr>
+        <td>{{ c.pk }}</td><td>{{ c.estado_id }}</td><td>{{ c.vigente|yesno:"sí,no" }}</td>
+        <td>{{ c.filas_leidas|default:"—" }}</td><td>{{ c.filas_cargadas|default:"—" }}</td>
+        <td>{% if c.filas_detenidas %}<a href="{% url 'admin:ingesta_cuarentena_changelist' %}?estado__clave__exact=pendiente">{{ c.filas_detenidas }}</a>{% else %}0{% endif %}</td>
+        <td>{{ c.regla_version }}</td><td>{{ c.procesador_version }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="8">Todavía no se procesa.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</fieldset>
+
+<fieldset class="module">
+  <h2>Lo que depende de esta versión</h2>
+  {% for titulo, filas in dependientes %}
+    <h3>{{ titulo }}</h3>
+    {% if filas %}
+      <ul>{% for tabla, n in filas %}<li><code>{{ tabla }}</code>: {{ n }}</li>{% endfor %}</ul>
+    {% else %}
+      <p class="help">Nada.</p>
+    {% endif %}
+  {% endfor %}
+</fieldset>
+{% endblock %}

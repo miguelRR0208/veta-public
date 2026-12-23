@@ -1,0 +1,7 @@
+actor,vinculado,tipo,desde,hasta,nota
+lalo,pri,militante_de,,,Partido de config/actores.csv del prototipo
+marisa_ortega,morena,militante_de,,,Partido de config/actores.csv del prototipo (Morena-PVEM); la coalición se agrega en el panel cuando se registre
+villegas,pan,militante_de,,,Partido de config/actores.csv del prototipo
+renteria,mc,militante_de,,,Partido de config/actores.csv del prototipo
+solano,pt,militante_de,,,Partido de config/actores.csv del prototipo
+tono_mora,mc,militante_de,,,Partido de config/actores.csv del prototipo

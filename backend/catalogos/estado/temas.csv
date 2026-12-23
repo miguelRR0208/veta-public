@@ -1,0 +1,23 @@
+clave,padre,titulo,descripcion,icono,ambito,orden,titular_indicador,titular_etiqueta,reserva_indicador,reserva_etiqueta,resumen
+anticorrupcion,,Anticorrupción,,lupa,finanzas_publicas,1,I-160.CONF_GOBERNATURA,Confianza en la gobernatura de su estado,,,problemas;frecuencia
+anticorrupcion-st0,anticorrupcion,Percepción de corrupción,Qué problemas pesan más y dónde se percibe corrupción,lupa,,1,,,,,
+anticorrupcion-st1,anticorrupcion,Confianza y servicios,Calificaciones de 0 a 10 que da la población,estrella,,2,,,,,
+empleo,,Empleo,,maletin,empleo,2,I-166.INFORMALIDAD_TOTAL,Tasa de informalidad laboral,I-010.PCN_PEA,Población de 12 años y más económicamente activa,desocupacion;imss
+empleo-st0,empleo,Ocupación,"Quién trabaja, en qué sector y en qué condiciones",maletin,,1,,,,,
+empleo-st1,empleo,Ingreso y empleo formal,Cuánto se gana y cuántos puestos están registrados,moneda,,2,,,,,
+seguridad,,Seguridad,,escudo,seguridad,3,I-165.PER_INSEGURO_TOTAL,Población que se siente insegura en su estado,I-047.PCN_DESP_INSEG,Hogares con algún integrante desplazado por inseguridad o violencia,percepcion;victimas
+seguridad-st0,seguridad,Victimización,Lo que la gente y las empresas dicen haber vivido (encuestas),escudo,,1,,,,,
+seguridad-st1,seguridad,Delitos registrados y percepción,Lo que se denuncia y cómo se siente vivir aquí,doc,,2,,,,,
+educacion,,Educación,,libro,educacion,4,,,I-090.PCN_VPH_INTER,Viviendas con internet,escuelas
+educacion-st0,educacion,Matrícula y permanencia,Cuántos estudian y cuántos dejan la escuela,libro,,1,,,,,
+educacion-st1,educacion,Escuelas y alfabetismo,Quién sostiene los planteles y quién no sabe leer ni escribir,escuela,,2,,,,,
+salud,,Salud,,cruz,salud,5,I-156.UM_TOTAL,Unidades médicas públicas,,,carencia
+salud-st0,salud,Infraestructura y acceso,Dónde se atiende la gente y quién se queda fuera,cruz,,1,,,,,
+bienestar,,Bienestar,,corazon,desarrollo_social,6,,,I-050.PCN_VPH_AGUADV,Viviendas con agua entubada,programas
+bienestar-st0,bienestar,Programas para el Bienestar,"Monto anual por programa, solo años completos",corazon,,1,,,,,
+finanzas,,Finanzas,,moneda,finanzas_publicas,7,I-150.ING_PCT_FEDERAL,Ingreso estatal de origen federal,,,composicion;egresos
+finanzas-st0,finanzas,Ingresos,De dónde viene el dinero del gobierno estatal,entra,,1,,,,,
+finanzas-st1,finanzas,Egresos,En qué se gasta,sale,,2,,,,,
+poblacion,,Población,,personas,poblacion,8,I-153.POB_POBREZA,Población en situación de pobreza,I-003.PCN_POB_IND,Población que se considera indígena,urbana
+poblacion-st0,poblacion,Estructura,"Cuántos somos, de qué edad y dónde vivimos",personas,,1,,,,,
+poblacion-st1,poblacion,Condiciones de vida y actividad,Pobreza y participación en el trabajo,casa,,2,,,,,

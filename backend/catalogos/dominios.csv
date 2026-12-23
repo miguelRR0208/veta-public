@@ -1,0 +1,492 @@
+catalogo,clave,nombre,orden
+dom_cargo,gubernatura,Gubernatura,1
+dom_cargo,ayuntamiento,Ayuntamiento,2
+dom_cargo,diputacion_local,Diputación local,3
+dom_cargo,presidencia,Presidencia,4
+dom_cargo,senaduria,Senaduría,5
+dom_cargo,diputacion_federal,Diputación federal,6
+dom_rol_usuario,operador,Operador,1
+dom_rol_usuario,analista,Analista de campaña,2
+dom_rol_usuario,administrador,Administrador de campaña,3
+dom_rol_actor,candidato,Candidato,1
+dom_rol_actor,rival,Rival,2
+dom_rol_actor,referente,Referente,3
+dom_etapa_campana,precampana,Precampaña,1
+dom_etapa_campana,campana,Campaña,2
+dom_estado_campana,activa,Activa,1
+dom_estado_campana,cerrada,Cerrada,2
+dom_estado_campana,borrada,Borrada,3
+dom_accion_bitacora,acceso,Acceso,1
+dom_accion_bitacora,alta,Alta,2
+dom_accion_bitacora,cambio,Cambio,3
+dom_accion_bitacora,baja,Baja,4
+dom_accion_bitacora,exportacion,Exportación,5
+dom_accion_bitacora,revision,Revisión,6
+dom_accion_bitacora,configuracion,Configuración,7
+dom_accion_bitacora,rechazo,Rechazo de un archivo,8
+dom_accion_bitacora,respaldo,Respaldo,9
+dom_accion_bitacora,restauracion,Prueba de restauración,10
+dom_tipo_aviso,fuente_retrasada,Fuente retrasada,1
+dom_tipo_aviso,cambio_formato,Cambio de formato,2
+dom_tipo_aviso,descarga_asistida,Descarga asistida pendiente,3
+dom_tipo_aviso,transparencia_por_vencer,Solicitud de transparencia por vencer,4
+dom_tipo_aviso,hallazgo_caducado,Hallazgo caducado,5
+dom_tipo_aviso,alerta_conversacion,Alerta de conversación,6
+dom_tipo_aviso,respaldo_sin_prueba,Respaldo sin prueba de restauración,7
+dom_tipo_aviso,tarea_fallida,Tarea fallida,8
+dom_tipo_aviso,archivo_rechazado,Archivo rechazado en la entrada,9
+dom_tipo_aviso,carga_detenida,Carga detenida en plata,10
+dom_tipo_aviso,hallazgos_importados,Hallazgos del paquete importados,11
+dom_tipo_aviso,hallazgos_generados,Hallazgos nuevos de las reglas,12
+dom_tipo_aviso,datos_citables_por_revisar,Datos citables por revisar,13
+dom_tipo_aviso,configuracion_incompleta,Configuración incompleta de una fuente,14
+dom_tipo_aviso,respaldo_atrasado,Respaldo atrasado,15
+dom_tipo_aviso,acceso_no_permitido,Acceso no permitido a una fuente,16
+dom_tipo_aviso,tablas_pdf_por_revisar,Tablas de un PDF por revisar,17
+dom_tipo_aviso,ambito_sin_llenar,Ámbito de localidades sin llenar,18
+dom_tipo_aviso,tesela_sin_generar,Tesela sin generar,19
+dom_tipo_aviso,lecturas_por_revisar,Oraciones de Mi estado por revisar,20
+dom_estado_aviso,nuevo,Nuevo,1
+dom_estado_aviso,visto,Visto,2
+dom_estado_aviso,resuelto,Resuelto,3
+dom_resultado_tarea,ok,Correcta,1
+dom_resultado_tarea,fallo,Fallida,2
+dom_resultado_tarea,parcial,Parcial,3
+dom_decision_ia,aceptado,Aceptado,1
+dom_decision_ia,corregido,Corregido,2
+dom_decision_ia,rechazado,Rechazado,3
+dom_mecanismo,M-01,Descarga directa por URL fija,1
+dom_mecanismo,M-02,API,2
+dom_mecanismo,M-03,Catálogo con descarga asistida,3
+dom_mecanismo,M-04,Página con adjuntos,4
+dom_mecanismo,M-05,PDF,5
+dom_mecanismo,M-06,Captura manual,6
+dom_mecanismo,M-07,Solicitud de transparencia,7
+dom_mecanismo,M-08,Archivo aportado,8
+dom_ritmo,semanal,Semanal,1
+dom_ritmo,quincenal,Quincenal,2
+dom_ritmo,mensual,Mensual,3
+dom_ritmo,trimestral,Trimestral,4
+dom_ritmo,semestral,Semestral,5
+dom_ritmo,anual,Anual,6
+dom_ritmo,quinquenal,Quinquenal,7
+dom_ritmo,decenal,Decenal,8
+dom_ritmo,por_eleccion,Por elección,9
+dom_ritmo,por_evento,Por evento,10
+dom_estado_version,recibida,Recibida,1
+dom_estado_version,rechazada_filtro,Rechazada por el filtro,2
+dom_estado_version,procesada,Procesada,3
+dom_estado_version,cuarentena,En cuarentena,4
+dom_estado_version,retirada,Retirada (fuente removible),5
+dom_regla_validacion,valor_ilegible,Valor ilegible,1
+dom_regla_validacion,columna_faltante,Columna faltante,2
+dom_regla_validacion,clave_inexistente,Clave inexistente,3
+dom_regla_validacion,territorio_faltante_o_duplicado,Territorio faltante o duplicado,4
+dom_regla_validacion,valor_imposible,Valor imposible,5
+dom_regla_validacion,suma_fuera_tolerancia,Suma fuera de tolerancia,6
+dom_regla_validacion,ficha_faltante,Ficha faltante,7
+dom_regla_validacion,padron_o_campo_personal,Padrón o campo personal,8
+dom_regla_validacion,cambio_brusco,Cambio brusco,9
+dom_regla_validacion,ruptura_metodologica,Ruptura metodológica,10
+dom_regla_validacion,precision_baja,Precisión baja,11
+dom_regla_validacion,fuente_retrasada,Fuente retrasada,12
+dom_regla_validacion,localizador_inexistente,Localizador inexistente,13
+dom_regla_validacion,cita_no_coincide,La cita no coincide,14
+dom_regla_validacion,valor_fuera_catalogo,Valor fuera de catálogo,15
+dom_regla_validacion,persona_publico,Persona del público,16
+dom_regla_validacion,conjunto_no_permitido,Conjunto no permitido,17
+dom_regla_validacion,formato_no_admitido,Formato sin lector de encabezados,18
+dom_regla_validacion,proyeccion_inesperada,Proyección distinta de la esperada,19
+dom_regla_validacion,dato_reservado,Dato reservado por confidencialidad,20
+dom_regla_validacion,registro_duplicado,Registro duplicado,21
+dom_regla_validacion,seccion_fuera_del_marco,Sección fuera del marco electoral,22
+dom_regla_validacion,columna_copiada,Columna copiada de otra,23
+dom_regla_validacion,columna_reservada_con_votos,Columna de reserva con votos,24
+dom_regla_validacion,municipio_no_coincide,El municipio no coincide con el del marco,25
+dom_regla_validacion,casilla_anulada,Casilla anulada por el tribunal,26
+dom_regla_validacion,cambio_formato,Cambio de formato contra la versión anterior,27
+dom_accion_validacion,detener,Se detiene,1
+dom_accion_validacion,marcar,Pasa con marca,2
+dom_accion_validacion,avisar,Aviso,3
+dom_alcance_validacion,valor,Valor,1
+dom_alcance_validacion,registro,Registro,2
+dom_alcance_validacion,archivo,Archivo,3
+dom_formato_archivo,csv,CSV,1
+dom_formato_archivo,xlsx,Excel (XLSX),2
+dom_formato_archivo,json,JSON,3
+dom_formato_archivo,gpkg,GeoPackage,4
+dom_formato_archivo,shp,Shapefile,5
+dom_formato_archivo,kml,KML,6
+dom_formato_archivo,pdf,PDF,7
+dom_formato_archivo,zip,ZIP,8
+dom_nivel_fuente,federal,Federal,1
+dom_nivel_fuente,estatal,Estatal,2
+dom_nivel_fuente,municipal,Municipal,3
+dom_nivel_fuente,privado,Privado,4
+dom_estado_carga,en_curso,En curso,1
+dom_estado_carga,completa,Completa,2
+dom_estado_carga,parcial,Parcial,3
+dom_estado_carga,detenida,Detenida,4
+dom_estado_cuarentena,pendiente,Pendiente,1
+dom_estado_cuarentena,corregido,Corregido,2
+dom_estado_cuarentena,descartado,Descartado,3
+dom_tipo_marca,precision_baja,Precisión baja (CV de 30% o más),1
+dom_tipo_marca,cambio_brusco,Cambio brusco,2
+dom_tipo_marca,suma_fuera_tolerancia,Suma fuera de tolerancia,3
+dom_tipo_marca,ruptura_metodologica,Ruptura metodológica,4
+dom_tipo_marca,dato_viejo,Dato viejo,5
+dom_tipo_marca,cuestionado,Cuestionado,6
+dom_tipo_marca,censo_completo,Censo completo (sin error de muestra),7
+dom_tipo_marca,reservado,Reservado por confidencialidad,8
+dom_tipo_marca,identificador_repetido,Identificador repetido con contenido distinto,9
+dom_tipo_marca,corregido_a_mano,Corregido a mano desde la cuarentena,10
+dom_confianza,alta,Alta,1
+dom_confianza,media,Media,2
+dom_confianza,baja,Baja,3
+dom_nivel_territorial,entidad,Entidad,1
+dom_nivel_territorial,municipio,Municipio,2
+dom_nivel_territorial,localidad,Localidad,3
+dom_nivel_territorial,seccion,Sección electoral,4
+dom_sentido_indicador,mas_es_mejor,Más es mejor,1
+dom_sentido_indicador,mas_es_peor,Más es peor,2
+dom_sentido_indicador,neutro,Neutro,3
+dom_origen_valor,publicado,Publicado por la fuente,1
+dom_origen_valor,calculado,Calculado por VETA,2
+dom_unidad_indicador,porcentaje,Porcentaje,1
+dom_unidad_indicador,personas,Personas,2
+dom_unidad_indicador,pesos,Pesos,3
+dom_unidad_indicador,tasa_100mil,Tasa por 100 mil habitantes,4
+dom_unidad_indicador,conteo,Conteo,5
+dom_unidad_indicador,hectareas,Hectáreas,6
+dom_unidad_indicador,promedio,Promedio,7
+dom_unidad_indicador,anios,Años,8
+dom_unidad_indicador,otro,Otro,9
+dom_ambito_localidad,urbana,Urbana,1
+dom_ambito_localidad,rural,Rural,2
+dom_nivel_fuente,internacional,Internacional,5
+dom_nivel_fuente,civil,Organización civil,6
+dom_estado_verificacion,verificado,Verificado,1
+dom_estado_verificacion,por_verificar_audio,Por verificar contra el audio,2
+dom_estado_verificacion,por_verificar_fuente,Por verificar contra la fuente,3
+dom_estado_verificacion,contradicho,Contradicho,4
+dom_tipo_afirmacion,vision,Visión,1
+dom_tipo_afirmacion,diagnostico,Diagnóstico,2
+dom_tipo_afirmacion,propuesta,Propuesta,3
+dom_tipo_afirmacion,compromiso,Compromiso,4
+dom_tipo_afirmacion,ataque,Ataque,5
+dom_tipo_afirmacion,defensa,Defensa,6
+dom_tipo_afirmacion,alianza,Alianza,7
+dom_tipo_afirmacion,dato_citado,Dato citado,8
+dom_tipo_afirmacion,otro,Otro,9
+dom_concrecion,idea_general,Idea general,1
+dom_concrecion,propuesta,Propuesta,2
+dom_concrecion,compromiso_cifra_fecha,Compromiso con cifra y fecha,3
+dom_forma_afirmacion,cita_directa,Cita directa,1
+dom_forma_afirmacion,parafrasis,Paráfrasis,2
+dom_confianza_hablante,alta,Alta,1
+dom_confianza_hablante,media,Media,2
+dom_confianza_hablante,baja,Baja,3
+dom_confianza_hablante,na,No aplica,4
+dom_tipo_actor,contendiente,Contendiente,1
+dom_tipo_actor,referente,Referente,2
+dom_tipo_actor,partido_coalicion,Partido o coalición,3
+dom_tipo_actor,opcion,Opción de encuesta,4
+dom_tipo_documento,prensa,Prensa,1
+dom_tipo_documento,video,Video,2
+dom_tipo_documento,legislativo,Legislativo,3
+dom_tipo_documento,encuesta,Encuesta,4
+dom_tipo_documento,otro,Otro,5
+dom_tipo_documento,redes,Redes sociales,6
+dom_formato_documento,nota,Nota,1
+dom_formato_documento,columna,Columna,2
+dom_formato_documento,entrevista,Entrevista,3
+dom_formato_documento,podcast,Podcast,4
+dom_formato_documento,contenido_propio,Contenido propio,5
+dom_formato_documento,registro_oficial,Registro oficial,6
+dom_formato_documento,publicacion,Publicación en redes,7
+dom_estado_cifra,por_verificar,Por verificar,1
+dom_estado_cifra,coincide,Coincide,2
+dom_estado_cifra,difiere,Difiere,3
+dom_estado_cifra,sin_fuente_oficial,Sin fuente oficial,4
+dom_estado_cifra,inconsistente_consigo_mismo,Inconsistente consigo mismo,5
+dom_metodo_encuesta,vivienda,En vivienda,1
+dom_metodo_encuesta,telefonica,Telefónica,2
+dom_metodo_encuesta,app,Por aplicación,3
+dom_metodo_encuesta,en_linea,En línea,4
+dom_metrica_encuesta,intencion_bruta,Intención de voto bruta,1
+dom_metrica_encuesta,intencion_efectiva,Intención de voto efectiva,2
+dom_metrica_encuesta,intencion_interna,Intención en elección interna,3
+dom_metrica_encuesta,preferencia_partido,Preferencia por partido,4
+dom_metrica_encuesta,rechazo_partido,Rechazo a partido,5
+dom_metrica_encuesta,conocimiento,Conocimiento,6
+dom_metrica_encuesta,opinion_buena,Opinión buena,7
+dom_metrica_encuesta,opinion_mala,Opinión mala,8
+dom_metrica_encuesta,saldo_publicado,Saldo de opinión publicado,9
+dom_metrica_encuesta,aprobacion,Aprobación,10
+dom_metrica_encuesta,desaprobacion,Desaprobación,11
+dom_metrica_encuesta,principal_problema,Principal problema,12
+dom_metrica_encuesta,preferencia_alternancia,Preferencia por alternancia,13
+dom_metrica_encuesta,preferencia_genero_gobernante,Preferencia de género del gobernante,14
+dom_metrica_encuesta,disposicion_voto_si,Disposición a votar: sí,15
+dom_metrica_encuesta,disposicion_voto_no,Disposición a votar: no,16
+dom_metrica_encuesta,conformidad_si,Conformidad: sí,17
+dom_metrica_encuesta,conformidad_no,Conformidad: no,18
+dom_tipo_evento,gira,Gira,1
+dom_tipo_evento,mitin,Mitin,2
+dom_tipo_evento,entrevista,Entrevista,3
+dom_tipo_evento,reunion,Reunión,4
+dom_tipo_evento,evento_partido,Evento de partido,5
+dom_tipo_evento,acto_gobierno,Acto de gobierno,6
+dom_tipo_evento,acto_legislativo,Acto legislativo,7
+dom_tipo_trayectoria,iniciativa,Iniciativa,1
+dom_tipo_trayectoria,punto_acuerdo,Punto de acuerdo,2
+dom_tipo_trayectoria,votacion,Votación,3
+dom_tipo_trayectoria,cargo,Cargo,4
+dom_tipo_trayectoria,comision,Comisión,5
+dom_tipo_trayectoria,candidatura,Candidatura,6
+dom_tipo_hallazgo,oportunidad,Oportunidad,1
+dom_tipo_hallazgo,riesgo,Riesgo,2
+dom_tipo_hallazgo,contraste,Contraste,3
+dom_tipo_hallazgo,tema_vacio,Tema vacío,4
+dom_tipo_hallazgo,tema_exclusivo,Tema exclusivo,5
+dom_tipo_hallazgo,tema_disputado,Tema disputado,6
+dom_tipo_hallazgo,inconsistencia,Inconsistencia,7
+dom_tipo_hallazgo,alerta,Alerta,8
+dom_tipo_hallazgo,cifra_titular,Cifra titular,9
+dom_tipo_hallazgo,extremo_estatal,Extremo en el estado,10
+dom_tipo_hallazgo,cambio_fuerte,Cambio fuerte,11
+dom_tipo_hallazgo,ataque_nuevo,Ataque nuevo,12
+dom_tipo_hallazgo,prioritario_sin_atencion,Prioritario sin atención,13
+dom_tipo_hallazgo,coincidencia_demanda,Coincidencia de demanda e indicador,14
+dom_tipo_hallazgo,cambio_de_cifra,La cifra cambió con el tiempo,15
+dom_tipo_hallazgo,ataque_intensificado,Ataque intensificado,16
+dom_tipo_hallazgo,dolor_sin_voz,Dolor sin voz,17
+dom_tipo_hallazgo,dolor_persistente,Dolor persistente,18
+dom_tipo_hallazgo,dolor_que_crece,Dolor que crece,19
+dom_tipo_hallazgo,discurso_contra_demanda,Discurso contra demanda,20
+dom_tipo_hallazgo,percepcion_por_emisor,Percepción por emisor,21
+dom_tipo_hallazgo,le_disputan_su_tema,Le disputan su tema,22
+dom_tipo_hallazgo,vacio_del_actor,Vacío del actor,23
+dom_tipo_hallazgo,casas_no_coinciden,Casas que no coinciden,24
+dom_tipo_hallazgo,tendencia_misma_casa,Tendencia en la misma casa,25
+dom_estado_revision,borrador,Borrador,1
+dom_estado_revision,revisado,Revisado,2
+dom_estado_revision,descartado,Descartado,3
+dom_registrada_ante,ieez,IEEZ,1
+dom_registrada_ante,ine,INE,2
+dom_registrada_ante,no,No registrada,3
+dom_registrada_ante,por_verificar,Por verificar,4
+dom_autoria,propia,Propia,1
+dom_autoria,suscriptor,Suscriptor,2
+dom_autoria,adhesion,Adhesión,3
+dom_sentido_voto,a_favor,A favor,1
+dom_sentido_voto,en_contra,En contra,2
+dom_sentido_voto,abstencion,Abstención,3
+dom_sentido_voto,ausente,Ausente,4
+dom_tipo_evidencia,afirmacion,Afirmación,1
+dom_tipo_evidencia,encuesta,Encuesta,2
+dom_tipo_evidencia,encuesta_resultado,Resultado de encuesta,3
+dom_tipo_evidencia,cifra_citada,Cifra citada,4
+dom_tipo_evidencia,evento,Evento,5
+dom_tipo_evidencia,trayectoria,Trayectoria,6
+dom_tipo_evidencia,propuesta,Propuesta,7
+dom_tipo_evidencia,indicador_valor,Valor de indicador,8
+dom_tipo_evidencia,resultado_electoral,Resultado electoral,9
+dom_tipo_evidencia,demanda_ciudadana,Señal de demanda ciudadana,10
+dom_tipo_evidencia,percepcion,Percepción (lo que se dice de un actor),11
+dom_tipo_blanco,actor,Actor,1
+dom_tipo_blanco,partido,Partido,2
+dom_tipo_blanco,gobierno,Gobierno,3
+dom_tipo_blanco,legislativo,Legislativo,4
+dom_tipo_blanco,otro,Otro,5
+dom_metodo_medio,wp_api,API de WordPress,1
+dom_metodo_medio,web,Página web,2
+dom_metodo_medio,google_news,Google News,3
+dom_metodo_medio,manual,Lectura manual,4
+dom_origen_registro,regla,Regla,1
+dom_origen_registro,persona,Persona,2
+dom_origen_registro,importado,Importado del prototipo,3
+dom_tipo_vinculo,militante_de,Militante de,1
+dom_tipo_vinculo,postulado_por,Postulado por,2
+dom_tipo_vinculo,integra,Integra,3
+dom_nivel_fuente,propio,Elaboración propia,7
+dom_tipo_opcion_boleta,partido,Partido,1
+dom_tipo_opcion_boleta,combinacion,Combinación de coalición,2
+dom_tipo_opcion_boleta,independiente,Candidatura independiente,3
+dom_tipo_opcion_boleta,no_registrado,Candidaturas no registradas,4
+dom_tipo_opcion_boleta,nulo,Votos nulos,5
+dom_tipo_casilla,basica,Básica,1
+dom_tipo_casilla,contigua,Contigua,2
+dom_tipo_casilla,extraordinaria,Extraordinaria,3
+dom_tipo_casilla,especial,Especial,4
+dom_tipo_casilla,voto_anticipado,Voto anticipado,5
+dom_tipo_casilla,extranjero,Voto desde el extranjero,6
+dom_segmento,base,Base,1
+dom_segmento,disputa,Disputa,2
+dom_segmento,recuperable,Recuperable,3
+dom_segmento,perdida,Perdida,4
+dom_cobertura,atendido,Atendido,1
+dom_cobertura,solo_de_paso,Solo de paso,2
+dom_cobertura,solo_de_palabra,Solo de palabra,3
+dom_cobertura,ignorado,Ignorado,4
+dom_estado_fuente,al_dia,Al día,1
+dom_estado_fuente,retrasada,Retrasada,2
+dom_estado_fuente,fallando,Fallando,3
+dom_estado_fuente,pausada,Pausada,4
+dom_estado_fuente,manual,Manual,5
+dom_resultado_revision,sin_cambios,Sin cambios,1
+dom_resultado_revision,descargada,Descargada,2
+dom_resultado_revision,repetida,Repetida (misma huella),3
+dom_resultado_revision,fallo,Falló,4
+dom_resultado_revision,pausada,Pausada,5
+dom_resultado_revision,asistida,Descarga asistida,6
+dom_estado_descarga,pendiente,Pendiente,1
+dom_estado_descarga,recibida,Recibida,2
+dom_estado_descarga,descartada,Descartada,3
+dom_estado_solicitud,enviada,Enviada,1
+dom_estado_solicitud,prorroga,En prórroga,2
+dom_estado_solicitud,respondida,Respondida,3
+dom_estado_solicitud,incompleta,Respuesta incompleta,4
+dom_estado_solicitud,recurso,En recurso de revisión,5
+dom_estado_tabla_pdf,pendiente,Pendiente de revisión,1
+dom_estado_tabla_pdf,aprobada,Aprobada,2
+dom_estado_tabla_pdf,descartada,Descartada,3
+dom_mecanismo_discurso,google_news,Google News (RSS por tramos),1
+dom_mecanismo_discurso,wordpress,API de WordPress del medio,2
+dom_mecanismo_discurso,lectura_manual,Lectura manual,3
+dom_mecanismo_discurso,youtube,Video de YouTube (bandeja manual),4
+dom_mecanismo_discurso,archivo_propio,Archivo propio del operador,5
+dom_mecanismo_discurso,sitl,SITL de la Cámara de Diputados,6
+dom_mecanismo_discurso,gaceta,Gaceta Parlamentaria,7
+dom_estado_texto,pendiente,Pendiente,1
+dom_estado_texto,ok,Texto extraído,2
+dom_estado_texto,manual,Pegado a mano,3
+dom_estado_texto,bloqueado,"Bloqueado (401, 403, verificación humana o medio marcado)",4
+dom_estado_texto,sin_url,Sin URL del medio,5
+dom_estado_texto,texto_corto,Texto corto,6
+dom_estado_texto,error,Error,7
+dom_origen_texto,automatico,Extraído automáticamente,1
+dom_origen_texto,manual,Pegado a mano,2
+dom_origen_texto,archivo,Archivo propio,3
+dom_origen_texto,transcripcion,Transcripción,4
+dom_tipo_pieza,nota,Nota,1
+dom_tipo_pieza,columna,Columna,2
+dom_tipo_pieza,entrevista,Entrevista,3
+dom_tipo_pieza,encuesta,Encuesta,4
+dom_relevancia,protagonista,Protagonista,1
+dom_relevancia,mencionado,Mencionado,2
+dom_relevancia,ruido,Ruido,3
+dom_relevancia,protagonista_sin_texto,Protagonista sin texto,4
+dom_relevancia,por_revisar,Por revisar,5
+dom_tipo_lote,prensa,Prensa,1
+dom_tipo_lote,video,Video,2
+dom_tipo_lote,trayectoria,Trayectoria,3
+dom_tipo_lote,archivo,Archivo propio,4
+dom_estado_lote,pendiente,Pendiente,1
+dom_estado_lote,en_captura,En captura,2
+dom_estado_lote,capturado,Capturado,3
+dom_estado_lote,revisado,Revisado,4
+dom_estado_lectura_manual,pendiente,Pendiente,1
+dom_estado_lectura_manual,pegada,Pegada,2
+dom_estado_lectura_manual,descartada,Descartada,3
+dom_estado_lectura_manual,no_recuperable,No recuperable,4
+dom_estado_video,pendiente,Pendiente,1
+dom_estado_video,descargando,Descargando el audio,2
+dom_estado_video,transcribiendo,Transcribiendo,3
+dom_estado_video,transcrito,Transcrito,4
+dom_estado_video,descartado,Descartado,5
+dom_estado_video,error,Error,6
+dom_estado_video,cancelado,Cancelado,7
+dom_tipo_video,discurso,Discurso,1
+dom_tipo_video,entrevista,Entrevista,2
+dom_tipo_video,panel,Panel,3
+dom_tipo_video,rueda_prensa,Rueda de prensa,4
+dom_tipo_video,nota_tv,Nota de TV,5
+dom_tipo_video,contenido_propio,Contenido propio,6
+dom_tipo_video,columna,Columna,7
+dom_tipo_busqueda,actor,Por actor,1
+dom_tipo_busqueda,municipio_tema,Por municipio y tema,2
+dom_tipo_busqueda,termino_sitio,Término en un sitio (WordPress),3
+dom_tipo_senal,queja,Queja,1
+dom_tipo_senal,peticion,Petición,2
+dom_tipo_senal,problema_reportado,Problema reportado,3
+dom_formula_senal,ciudadania,Ciudadanía,1
+dom_formula_senal,organizacion,"Organización (colectivos, productores, sindicatos)",2
+dom_formula_senal,autoridad,Autoridad,3
+dom_formula_senal,medio,El medio,4
+dom_formula_senal,no_se_sabe,No se sabe,5
+dom_prioridad,alta,Alta,1
+dom_prioridad,media,Media,2
+dom_prioridad,baja,Baja,3
+dom_estado_documento_lote,pendiente,Pendiente,1
+dom_estado_documento_lote,capturado,Capturado,2
+dom_estado_documento_lote,sin_afirmaciones,Leído sin afirmaciones,3
+dom_estado_valor_propuesto,pendiente,Pendiente,1
+dom_estado_valor_propuesto,aceptado,Aceptado,2
+dom_estado_valor_propuesto,rechazado,Rechazado,3
+dom_motivo_lectura_manual,no_relevante,No es relevante,1
+dom_motivo_lectura_manual,duplicada,Duplicada,2
+dom_motivo_lectura_manual,no_es_nota,No es una nota,3
+dom_motivo_lectura_manual,pagina_caida,Página caída o borrada,4
+dom_motivo_lectura_manual,muro_de_pago,Muro de pago,5
+dom_motivo_lectura_manual,otro,Otro,6
+dom_motivo_descarte_video,no_relevante,No es relevante,1
+dom_motivo_descarte_video,duplicado,Duplicado,2
+dom_motivo_descarte_video,sin_audio_util,Sin audio útil,3
+dom_motivo_descarte_video,no_disponible,No disponible (privado o borrado),4
+dom_motivo_descarte_video,otro,Otro,5
+dom_procedencia_archivo,operador,Lo obtuvo el operador,1
+dom_procedencia_archivo,equipo_campana,Equipo de campaña,2
+dom_procedencia_archivo,medio,Un medio,3
+dom_procedencia_archivo,sitio_publico,Sitio público,4
+dom_procedencia_archivo,otro,Otro,5
+dom_estado_archivo,pendiente,En cola de transcripción,1
+dom_estado_archivo,transcribiendo,Transcribiendo,2
+dom_estado_archivo,listo,Texto listo,3
+dom_estado_archivo,error,Error,4
+dom_estado_archivo,cancelado,Cancelado,5
+dom_coincidencia_medio,si,Coincide,1
+dom_coincidencia_medio,no,No coincide,2
+dom_coincidencia_medio,por_verificar,Por verificar,3
+dom_coincidencia_medio,sin_medio,Sin medio: solo la fuente primaria,4
+dom_grupo_metrica,candidato,Candidato,1
+dom_grupo_metrica,partido,Partido o coalición,2
+dom_grupo_metrica,opinion,Opinión,3
+dom_grupo_metrica,otra,Otra (solo en la ficha),4
+dom_relacion_trayectoria,respalda,La respalda,1
+dom_relacion_trayectoria,contradice,La contradice,2
+dom_relacion_trayectoria,relacionada,Relacionada,3
+dom_motivo_no_comparable,sin_liga,Sin indicador ligado todavía,1
+dom_motivo_no_comparable,sin_registro_publico,No hay registro oficial público de ese dato,2
+dom_motivo_no_comparable,definicion_distinta,El dato oficial mide otra cosa,3
+dom_motivo_no_comparable,territorio_distinto,El dato oficial es de otro territorio,4
+dom_motivo_no_comparable,periodo_distinto,No hay dato oficial del mismo periodo,5
+dom_motivo_no_comparable,periodo_sin_leer,El periodo citado no se pudo leer,6
+dom_motivo_no_comparable,ruptura_serie,La serie oficial cambió de metodología en ese periodo,7
+dom_motivo_no_comparable,fuente_no_cargada,La fuente oficial no está cargada en VETA,8
+dom_motivo_no_comparable,cifra_de_encuesta,Cifra de una encuesta: se coteja contra la encuesta,9
+dom_origen_estado_cifra,paquete,Paquete del prototipo,1
+dom_origen_estado_cifra,calculado,Calculado por VETA,2
+dom_origen_estado_cifra,persona,Fijado por una persona,3
+dom_agregacion_cifra,unico,Un valor del mismo periodo,1
+dom_agregacion_cifra,suma,Suma de periodos,2
+dom_agregacion_cifra,diferencia,Diferencia entre cierres,3
+dom_tipo_marca_revision,posible_desinformacion,Posible desinformación,1
+dom_tipo_marca_revision,posible_actividad_coordinada,Posible actividad coordinada,2
+dom_motivo_marca_revision,dato_contradicho,Dato contradicho por una fuente oficial,1
+dom_motivo_marca_revision,cita_fuera_de_contexto,Cita inventada o sacada de contexto,2
+dom_motivo_marca_revision,contenido_alterado,"Imagen, audio o video alterado",3
+dom_motivo_marca_revision,fuente_suplantada,Fuente inexistente o suplantada,4
+dom_motivo_marca_revision,mismo_texto_varios_medios,Mismo texto en varios medios en poco tiempo,5
+dom_motivo_marca_revision,otro,Otro motivo (en la nota),6
+dom_estado_marca_revision,marcada,Marcada para revisión,1
+dom_estado_marca_revision,descartada,Descartada tras revisar,2
+dom_plataforma_anuncio,facebook,Facebook,1
+dom_plataforma_anuncio,instagram,Instagram,2
+dom_plataforma_anuncio,messenger,Messenger,3
+dom_plataforma_anuncio,audience_network,Audience Network,4
+dom_plataforma_anuncio,otra,Otra,5
+dom_regla_validacion,preliminar,Cifra preliminar de la fuente,28
+dom_regla_validacion,cifra_no_aparece,La cifra no aparece en el documento citado,29
+dom_tipo_marca,preliminar,Cifra preliminar,11
+dom_tipo_aviso,hallazgo_atencion,Hallazgo escrito por una persona por revisar,21

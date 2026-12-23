@@ -1,0 +1,27 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>Inventariar SITL</h1>
+<p>Lee las iniciativas, los puntos de acuerdo y las votaciones nominales de un diputado en una legislatura del
+Sistema de Información Legislativa (Cámara de Diputados). Corre en segundo plano; el resultado queda en la
+bitácora y como versión de «Registros legislativos» en el Centro de datos. Los registros salen de la semilla
+<code>registro_legislativo.csv</code>: si un actor fue diputado en otra legislatura, agrégalo ahí.</p>
+{% if registros %}
+<div class="results">
+<table>
+  <thead><tr><th>Registro</th><th>Actor</th><th>Legislatura</th><th>Sitio</th><th>Id</th><th></th></tr></thead>
+  <tbody>
+  {% for r in registros %}
+    <tr>
+      <td>{{ r.clave }}</td><td>{{ r.actor }}</td><td>{{ r.legislatura }}</td><td>{{ r.base_url }}</td><td>{{ r.dipt }}</td>
+      <td><form method="post">{% csrf_token %}<input type="hidden" name="registro" value="{{ r.clave }}">
+        <button type="submit" class="button">Inventariar</button></form></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>La semilla no tiene registros legislativos.</p>
+{% endif %}
+{% endblock %}

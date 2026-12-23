@@ -1,0 +1,31 @@
+{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Inicio</a>
+  &rsaquo; <a href="{% url 'admin:entorno_archivopropio_changelist' %}">Archivos propios</a>
+  &rsaquo; Subir
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <p>Audio y video van a la cola de transcripción de la noche (su copia se borra al transcribir); los documentos
+  pasan directo a texto. Un documento con CURP, claves de elector, RFC de personas o listas de correos o
+  teléfonos se rechaza. Las hojas de cálculo entran por la carpeta de entrada.</p>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {{ formulario.non_field_errors }}
+    <fieldset class="module aligned">
+      {% for campo in formulario %}
+        <div class="form-row">
+          {{ campo.errors }}
+          {{ campo.label_tag }} {{ campo }}
+          {% if campo.help_text %}<div class="help">{{ campo.help_text }}</div>{% endif %}
+        </div>
+      {% endfor %}
+    </fieldset>
+    <div class="submit-row"><button type="submit" class="default">Guardar</button></div>
+  </form>
+</div>
+{% endblock %}
